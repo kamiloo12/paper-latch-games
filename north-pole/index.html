@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operation North Pole · Phone lock · Paper Latch Games</title>
+<meta name="description" content="The phone lock for Operation North Pole, a printable family escape room by Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paper Latch Games</a>
+  <header style="display:grid;gap:6px">
+    <span class="eyebrow">Family escape room · Ages 6+</span>
+    <h1>Operation North Pole</h1>
+    <p class="lede">The Head Elf locked the sleigh key in a five-lock chest and left for holiday. Solve the paper puzzles, type each code here, and get the sleigh flying before midnight.</p>
+  </header>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>The sleigh is flying!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <p class="sub">Fill in the certificate on the last page and write your team's time on it.</p>
+  </section>
+
+  <footer>
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking. © 2026 Paper Latch Games.</p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "north-pole", salt: "OPNP-", minutes: 60,
+  locks: [
+    { title: "The Gift Tag Lock", sub: "3 digits · envelope A", ph: "e.g. 123", numeric: true,
+      hash: "c93dc8d65abe3632c16b9e3c4244221699997271d7288eee30cfa2191b03267e",
+      hint: "Each picture on the gift tags stands for one number. Solve the tag with only one kind of picture first.",
+      reveal: "Click! Inside: a stable plan with eight stalls and a note: “The reindeer always line up the same way.” Open envelope B." },
+    { title: "The Stable Lock", sub: "5 letters · envelope B", ph: "a word",
+      hash: "fa8ea2664553b88335fa6bd9378aa511a81b6124808ddaf9b1d79b64b7ece140",
+      hint: "Put the reindeer in their stalls first. Then read the letters on the starred stalls from left to right.",
+      reveal: "A warm smell drifts out. Under the cocoa tin is a card covered in frost. Open envelope C." },
+    { title: "The Frost Lock", sub: "7 letters · envelope C", ph: "a word",
+      hash: "47f36830f25fd467619d908f8c5827d1e9c817b7f6bb3e62179dc40e253555bf",
+      hint: "Find each frosty shape on the decoder card. The letter in the same spot is your letter. A dot means the grid with dots.",
+      reveal: "Something rattles in the chimney: a rolled-up song sheet. Open envelope D." },
+    { title: "The Carol Lock", sub: "3 digits · envelope D", ph: "e.g. 123", numeric: true,
+      hash: "758690046eef1cfed327539f1553c8bd7547876542816b0a375130430bb25f97",
+      hint: "Count every gift the true love gives on all twelve days, not just on day twelve. The table on the sheet helps.",
+      reveal: "The last box creaks open. Inside is the Head Elf's village map and flight plan. Open envelope E." },
+    { title: "The Sleigh Lock", sub: "9 letters · envelope E", ph: "the final word",
+      hash: "64516b1ea92c8188a9e3f58f8c965566978f1e759542298a75e1c53fd016fd61",
+      hint: "Fly between the places named after your four answers, in the same order you opened the locks. Write down the stars on each path.",
+      reveal: "The sleigh key turns. Bells ring across the North Pole." }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+</body>
+</html>
