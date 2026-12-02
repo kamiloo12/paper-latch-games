@@ -6,17 +6,24 @@
 <title>Operation North Pole · Phone lock · Paper Latch Games</title>
 <meta name="description" content="The phone lock for Operation North Pole, a printable family escape room by Paper Latch Games.">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#0E1A2F">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 </head>
 <body>
-<div class="wrap">
-  <a class="brand" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Paper Latch Games</a>
-  <header style="display:grid;gap:6px">
-    <span class="eyebrow">Family escape room · Ages 6+</span>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Christmas · family escape room</span>
     <h1>Operation North Pole</h1>
-    <p class="lede">The Head Elf locked the sleigh key in a five-lock chest and left for holiday. Solve the paper puzzles, type each code here, and get the sleigh flying before midnight.</p>
+    <p class="lede">The Head Elf locked the sleigh key in a five-lock chest and left for holiday. Solve the paper puzzles, type each code here and get the sleigh flying before midnight.</p>
+    <ul class="facts"><li>Ages 6+</li><li>2–8 players</li><li>45–60 min</li></ul>
   </header>
 
   <div class="bar" role="region" aria-label="Timer">
@@ -33,15 +40,30 @@
     <h2>The sleigh is flying!</h2>
     <p id="finalTime">You beat the clock.</p>
     <p class="sub">Fill in the certificate on the last page and write your team's time on it.</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
   </section>
 
-  <footer>
+  <div class="controls">
     <div class="row">
       <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
       <button class="ghost" id="resetBtn" type="button">Reset game</button>
     </div>
     <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
-    <p>Nothing you type leaves this device. No cookies, no tracking. © 2026 Paper Latch Games.</p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a></p>
   </footer>
 </div>
 <script>
@@ -72,5 +94,7 @@ window.GAME = {
 };
 </script>
 <script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "north-pole" });</script>
 </body>
 </html>

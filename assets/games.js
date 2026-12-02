@@ -1,0 +1,86 @@
+/* Paper Latch Games: one catalogue for the whole site.
+   Add a game here and it appears on the home page and in "More adventures" on every game page.
+   status: "live" (lock page exists) or "soon". buyUrl: Etsy listing, or null until it is listed. */
+window.PL_GAMES = [
+  {
+    id: "north-pole", path: "north-pole/", status: "live", buyUrl: null,
+    title: "Operation North Pole",
+    tagline: "The Head Elf locked the sleigh key in a five-lock chest. Get the sleigh flying before midnight.",
+    ages: "Ages 6+", players: "2–8 players", time: "45–60 min", season: "Christmas",
+    art: "northpole"
+  },
+  {
+    id: "new-year", path: "new-year/", status: "soon", buyUrl: null,
+    title: "The New Year's Countdown",
+    tagline: "Someone stole the fireworks code. Crack it in the last hour of the year.",
+    ages: "Ages 10+", players: "2–10 players", time: "60 min", season: "New Year's Eve",
+    art: "newyear"
+  },
+  {
+    id: "birthday-vault", path: "birthday-vault/", status: "soon", buyUrl: null,
+    title: "The Birthday Vault",
+    tagline: "The birthday presents are locked in a vault. Only the party guests can open it.",
+    ages: "Ages 8–12", players: "3–12 players", time: "45 min", season: "All year",
+    art: "birthday"
+  }
+];
+
+/* Inline SVG art, drawn in code so it scales and stays crisp. */
+window.PL_ART = {
+  northpole: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <defs><linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1830"/><stop offset="1" stop-color="#1C3558"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#np-sky)"/>
+    <circle cx="258" cy="42" r="20" fill="#F6E3B4"/><circle cx="266" cy="36" r="18" fill="#0F1E38"/>
+    <g fill="#fff" opacity=".85"><circle cx="30" cy="30" r="1.4"/><circle cx="80" cy="18" r="1"/><circle cx="130" cy="40" r="1.3"/><circle cx="190" cy="22" r="1"/><circle cx="215" cy="60" r="1.2"/><circle cx="300" cy="90" r="1"/><circle cx="60" cy="70" r="1"/></g>
+    <path d="M0 140 Q60 118 120 136 T240 130 T320 138 V180 H0Z" fill="#E9F0F8"/>
+    <path d="M0 152 Q80 138 160 150 T320 148 V180 H0Z" fill="#fff"/>
+    <g transform="translate(130 66)"><path d="M14 30 V20 a16 16 0 0 1 32 0 V30" fill="none" stroke="#E7B54A" stroke-width="7" stroke-linecap="round"/>
+    <rect x="0" y="28" width="60" height="46" rx="9" fill="#E7B54A"/><circle cx="30" cy="47" r="6" fill="#0B1830"/><rect x="27" y="49" width="6" height="14" rx="2" fill="#0B1830"/>
+    <path d="M2 30 q8 -6 16 0 q8 -6 16 0 q8 -6 16 0 q6 -5 10 0" fill="#fff"/></g>
+  </svg>`,
+  newyear: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <rect width="320" height="180" fill="#120F2A"/>
+    <g stroke="#E7B54A" stroke-width="2" stroke-linecap="round" opacity=".9">
+      <path d="M70 60 l0 -18 M70 60 l14 -12 M70 60 l18 0 M70 60 l14 12 M70 60 l0 18 M70 60 l-14 12 M70 60 l-18 0 M70 60 l-14 -12"/>
+    </g>
+    <g stroke="#E4572E" stroke-width="2" stroke-linecap="round" opacity=".85">
+      <path d="M250 50 l0 -14 M250 50 l10 -10 M250 50 l14 0 M250 50 l10 10 M250 50 l0 14 M250 50 l-10 10 M250 50 l-14 0 M250 50 l-10 -10"/>
+    </g>
+    <circle cx="160" cy="100" r="50" fill="#1E1A40" stroke="#E7B54A" stroke-width="5"/>
+    <g stroke="#F4F7FB" stroke-width="5" stroke-linecap="round"><path d="M160 100 V66"/><path d="M160 100 L176 112"/></g>
+    <circle cx="160" cy="100" r="5" fill="#E7B54A"/>
+    <rect x="150" y="38" width="20" height="10" rx="3" fill="#E7B54A"/>
+  </svg>`,
+  birthday: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <rect width="320" height="180" fill="#1A2034"/>
+    <g opacity=".9"><circle cx="50" cy="40" r="4" fill="#E4572E"/><circle cx="280" cy="34" r="4" fill="#6CCB8B"/><circle cx="90" cy="140" r="3" fill="#E7B54A"/><circle cx="250" cy="146" r="3" fill="#7FB3E0"/><rect x="230" y="80" width="6" height="6" fill="#E7B54A" transform="rotate(30 233 83)"/><rect x="70" y="86" width="6" height="6" fill="#7FB3E0" transform="rotate(20 73 89)"/></g>
+    <rect x="105" y="45" width="110" height="100" rx="10" fill="#2A3352" stroke="#E7B54A" stroke-width="4"/>
+    <circle cx="160" cy="95" r="26" fill="none" stroke="#E7B54A" stroke-width="5"/>
+    <g stroke="#E7B54A" stroke-width="4" stroke-linecap="round"><path d="M160 69 v-8 M160 121 v8 M134 95 h-8 M186 95 h8"/></g>
+    <circle cx="160" cy="95" r="6" fill="#E7B54A"/>
+  </svg>`
+};
+
+/* Render game cards into a container. opts.exclude = id to skip, opts.base = path prefix ("" on home, "../" on game pages) */
+window.PL_renderGames = function (el, opts) {
+  opts = opts || {};
+  const base = opts.base || "";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  el.innerHTML = window.PL_GAMES.filter(g => g.id !== opts.exclude).map(g => {
+    const live = g.status === "live";
+    const buy = g.buyUrl
+      ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">Get the printable</a>`
+      : `<span class="btn muted" aria-disabled="true">${live ? "On Etsy soon" : "Coming soon"}</span>`;
+    const lock = live ? `<a class="btn line" href="${base}${g.path}">I have it: open the lock</a>` : "";
+    return `<article class="card${live ? "" : " is-soon"}">
+      <div class="card-art">${window.PL_ART[g.art] || ""}${live ? "" : '<span class="ribbon">Coming soon</span>'}</div>
+      <div class="card-body">
+        <span class="kicker">${esc(g.season)}</span>
+        <h3>${esc(g.title)}</h3>
+        <p>${esc(g.tagline)}</p>
+        <ul class="facts"><li>${esc(g.ages)}</li><li>${esc(g.players)}</li><li>${esc(g.time)}</li></ul>
+        <div class="card-cta">${buy}${lock}</div>
+      </div>
+    </article>`;
+  }).join("");
+};
