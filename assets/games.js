@@ -6,7 +6,7 @@ window.PL_GAMES = [
     id: "north-pole", path: "north-pole/", status: "live", buyUrl: null,
     title: "Operation North Pole",
     tagline: "The Head Elf locked the sleigh key in a five-lock chest. Get the sleigh flying before midnight.",
-    ages: "Ages 6+", players: "2–8 players", time: "45–60 min", season: "Christmas",
+    ages: "Ages 6+", players: "2–8 players", time: "3 levels · 40–75 min", season: "Christmas",
     art: "northpole"
   },
   {

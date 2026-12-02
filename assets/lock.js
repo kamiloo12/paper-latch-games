@@ -1,5 +1,5 @@
 /* Paper Latch Games: shared phone-lock engine.
-   Each game page defines window.GAME = { id, salt, minutes, finaleTitle, finaleNote, locks: [{title, sub, ph, numeric, hash, hint, reveal}] }
+   Each game page defines window.GAME = { id, salt, minutes, levels?: [{id, name, minutes, hintPenalty (min), note}], locks: [{title, sub, ph, numeric, hash, hint, reveal}] }
    Answers are stored only as salted SHA-256 hashes. Nothing typed leaves the device; progress is kept in localStorage. */
 (function () {
   const G = window.GAME;
@@ -9,8 +9,11 @@
     set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
     clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
   };
-  const fresh = s => ({ open: [], startedAt: null, finishedAt: null, hints: [], sound: s === undefined ? true : s });
-  let state = store.get() || fresh();
+  const LEVELS = G.levels || [{ id: "classic", name: "Classic", minutes: G.minutes || 60, hintPenalty: 0 }];
+  const DEFAULT_LEVEL = (LEVELS.find(l => l.default) || LEVELS[0]).id;
+  const fresh = s => ({ open: [], startedAt: null, finishedAt: null, hints: [], penalty: 0, level: DEFAULT_LEVEL, sound: s === undefined ? true : s });
+  let state = Object.assign(fresh(), store.get() || {});
+  const level = () => LEVELS.find(l => l.id === state.level) || LEVELS[0];
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -55,7 +58,7 @@
             <button class="primary" type="submit">Try it</button>
           </form>
           <p class="msg" id="msg-${i}" aria-live="polite"></p>
-          ${state.hints.includes(i) ? `<p class="hint">${esc(L.hint)}</p>` : `<button class="ghost" type="button" data-hint="${i}">Show a hint</button>`}`
+          ${state.hints.includes(i) ? `<p class="hint">${esc(L.hint)}</p>` : `<button class="ghost" type="button" data-hint="${i}">${level().hintPenalty ? `Show a hint (−${level().hintPenalty} min)` : "Show a hint"}</button>`}`
         : `<p class="sub">Opens after lock ${i}.</p>`}`;
       root.appendChild(el);
     });
@@ -63,10 +66,11 @@
     $("total").textContent = G.locks.length;
     $("finale").hidden = state.open.length < G.locks.length;
     if (state.finishedAt && state.startedAt) {
-      const s = Math.round((state.finishedAt - state.startedAt) / 1000);
-      $("finalTime").textContent = `Your time: ${Math.floor(s / 60)} min ${s % 60} s.`;
+      const s = Math.round((state.finishedAt - state.startedAt + (state.penalty || 0)) / 1000);
+      $("finalTime").textContent = `${level().name} level · your time: ${Math.floor(s / 60)} min ${s % 60} s${state.penalty ? " (with hint penalties)" : ""}.`;
     }
     $("startBtn").hidden = !!state.startedAt;
+    renderLevels();
   }
 
   document.addEventListener("submit", async e => {
@@ -90,20 +94,34 @@
   });
   document.addEventListener("click", e => {
     const h = e.target.closest("[data-hint]"); if (!h) return;
-    state.hints.push(+h.dataset.hint); store.set(state); render();
+    state.hints.push(+h.dataset.hint);
+    if (state.startedAt && level().hintPenalty) state.penalty = (state.penalty || 0) + level().hintPenalty * 60000;
+    store.set(state); render(); tick();
   });
   $("startBtn").onclick = () => { state.startedAt = Date.now(); store.set(state); tone([440, 660]); render(); const c = $("code-0"); if (c) c.focus(); };
   const syncSound = () => { $("soundBtn").textContent = "Sound: " + (state.sound ? "on" : "off"); $("soundBtn").setAttribute("aria-pressed", state.sound); };
   $("soundBtn").onclick = () => { state.sound = !state.sound; store.set(state); syncSound(); };
   $("resetBtn").onclick = () => { $("resetConfirm").hidden = false; };
   $("resetNo").onclick = () => { $("resetConfirm").hidden = true; };
-  $("resetYes").onclick = () => { state = fresh(state.sound); store.clear(); $("resetConfirm").hidden = true; render(); tick(); };
+  $("resetYes").onclick = () => { const keep = state.level; state = fresh(state.sound); state.level = keep; store.clear(); $("resetConfirm").hidden = true; render(); tick(); };
 
-  const LIMIT = (G.minutes || 60) * 60000;
+  function renderLevels() {
+    const box = $("levels"); if (!box) return;
+    if (LEVELS.length < 2) { box.hidden = true; return; }
+    const locked = !!state.startedAt;
+    box.innerHTML = `<p class="levels-label">${locked ? "Level" : "Choose your level"}</p><div class="levels" role="radiogroup" aria-label="Difficulty level">` +
+      LEVELS.map(l => `<button type="button" role="radio" class="level${l.id === state.level ? " on" : ""}" data-level="${l.id}" aria-checked="${l.id === state.level}" ${locked && l.id !== state.level ? "disabled" : ""}>
+        <b>${esc(l.name)}</b><span>${l.minutes} min${l.hintPenalty ? ` · hints −${l.hintPenalty} min` : ""}</span>${l.note ? `<small>${esc(l.note)}</small>` : ""}</button>`).join("") + `</div>` +
+      (locked ? `<p class="sub">To change the level, reset the game.</p>` : "");
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-level]"); if (!b || state.startedAt) return;
+    state.level = b.dataset.level; store.set(state); render(); tick();
+  });
   function tick() {
-    const clock = $("clock");
-    if (!state.startedAt) { clock.textContent = String(G.minutes || 60).padStart(2, "0") + ":00"; clock.classList.remove("low"); return; }
-    const left = Math.max(0, LIMIT - ((state.finishedAt || Date.now()) - state.startedAt));
+    const clock = $("clock"), LIMIT = level().minutes * 60000;
+    if (!state.startedAt) { clock.textContent = String(level().minutes).padStart(2, "0") + ":00"; clock.classList.remove("low"); return; }
+    const left = Math.max(0, LIMIT - ((state.finishedAt || Date.now()) - state.startedAt) - (state.penalty || 0));
     const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60;
     clock.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     clock.classList.toggle("low", left < 5 * 60000);

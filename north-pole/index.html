@@ -23,8 +23,10 @@
     <span class="eyebrow">Christmas · family escape room</span>
     <h1>Operation North Pole</h1>
     <p class="lede">The Head Elf locked the sleigh key in a five-lock chest and left for holiday. Solve the paper puzzles, type each code here and get the sleigh flying before midnight.</p>
-    <ul class="facts"><li>Ages 6+</li><li>2–8 players</li><li>45–60 min</li></ul>
+    <ul class="facts"><li>Ages 6+</li><li>2–8 players</li><li>40–75 min</li><li>3 levels</li></ul>
   </header>
+
+  <div id="levels"></div>
 
   <div class="bar" role="region" aria-label="Timer">
     <div>
@@ -69,6 +71,11 @@
 <script>
 window.GAME = {
   id: "north-pole", salt: "OPNP-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Elf Cadet", minutes: 75, hintPenalty: 0, note: "Ages 6–8. Use the helper cards." },
+    { id: "classic", name: "Sleigh Crew", minutes: 60, hintPenalty: 0, note: "Families. Free hints.", default: true },
+    { id: "expert", name: "Head Elf", minutes: 40, hintPenalty: 3, note: "Teens & adults. Hints cost time." }
+  ],
   locks: [
     { title: "The Gift Tag Lock", sub: "3 digits · envelope A", ph: "e.g. 123", numeric: true,
       hash: "c93dc8d65abe3632c16b9e3c4244221699997271d7288eee30cfa2191b03267e",
