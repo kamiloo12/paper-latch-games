@@ -10,10 +10,10 @@ window.PL_GAMES = [
     art: "northpole"
   },
   {
-    id: "new-year", path: "new-year/", status: "soon", buyUrl: null,
+    id: "new-year", path: "new-year/", status: "live", buyUrl: null,
     title: "The New Year's Countdown",
-    tagline: "Someone stole the fireworks code. Crack it in the last hour of the year.",
-    ages: "Ages 10+", players: "2–10 players", time: "60 min", season: "New Year's Eve",
+    tagline: "The Clockmaker locked the fireworks launch code in a five-lock vault. Crack it before midnight.",
+    ages: "Ages 10+", players: "2–10 players", time: "3 levels · 40–75 min", season: "New Year's Eve",
     art: "newyear"
   },
   {

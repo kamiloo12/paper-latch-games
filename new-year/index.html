@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The New Year's Countdown · Phone lock · Paper Latch Games</title>
+<meta name="description" content="The phone lock for The New Year's Countdown, a printable escape room by Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#0E1A2F">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">New Year's Eve · escape room</span>
+    <h1>The New Year's Countdown</h1>
+    <p class="lede">The Clockmaker locked the fireworks launch code in a vault with five locks. Solve the paper puzzles, type each code here and launch the fireworks before midnight.</p>
+    <ul class="facts"><li>Ages 10+</li><li>2–10 players</li><li>40–75 min</li><li>3 levels</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Happy New Year!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <p class="sub">Fill in the certificate on the last page and write your team's time on it.</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "new-year", salt: "NYCD-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Party Guest", minutes: 75, hintPenalty: 0, note: "Ages 8–10. Use the helper cards." },
+    { id: "classic", name: "Countdown Crew", minutes: 60, hintPenalty: 0, note: "Families & friends. Free hints.", default: true },
+    { id: "expert", name: "Midnight Master", minutes: 40, hintPenalty: 3, note: "Teens & adults. Hints cost time." }
+  ],
+  locks: [
+    { title: "The Rocket Lock", sub: "3 digits · envelope A", ph: "e.g. 123", numeric: true,
+      hash: "8908fd85051ef5accc69d056fe79cdab52bbb40ac9aeb39078b1a77b4c3c4ea3",
+      hint: "Each rocket line follows its own rule: the red line doubles, the blue line adds the two rockets before. Then use only the LAST digit of each missing number.",
+      reveal: "Whoosh! The first bolt slides open. Behind it: a guest list from the Clockmaker's party. Open envelope B." },
+    { title: "The Guest List Lock", sub: "a name · envelope B", ph: "a name",
+      hash: "0a5856a8f4aec1e502b3b9cc9beec139bbc04523d53672e15a96a0f5f5a3b49f",
+      hint: "Start with who arrived when: Ben at 8 pm, Lily at 11 pm. The cake came at 9 pm. Then follow the sparklers.",
+      reveal: "Correct! Taped under the party table is a note in a strange code and a paper wheel. Open envelope C." },
+    { title: "The Code Wheel Lock", sub: "8 letters · envelope C", ph: "a word",
+      hash: "49c0ee45bc93ed5a484171b1da4b2a74206e04013834a06a7302bb10d4e1f30f",
+      hint: "The clock shows how many steps to move back. Turn the small wheel so its A sits under the big wheel's D, then read big letter → small letter.",
+      reveal: "Pop! Confetti everywhere. A frosty list of resolutions appears on the vault door. Open envelope D." },
+    { title: "The Resolution Lock", sub: "5 letters · envelope D", ph: "a word",
+      hash: "c283f86abdd188a9eba448ac957139ce7ba7e102bc57736ba442b1d7259a6699",
+      hint: "Each line is missing exactly one letter. Line 1 is “Drink more water”. Read the missing letters from top to bottom.",
+      reveal: "Cheers! The last door creaks. On it: a countdown from 8 to 1. Open envelope E." },
+    { title: "The Launch Lock", sub: "8 letters · envelope E", ph: "the launch word",
+      hash: "03917e3f1c99da6ee4bd67ab05081475e8450e88d9dd2557c34ea3d9402ad13f",
+      hint: "Answer each clue, then read only the first letters of your answers from 8 down to 1.",
+      reveal: "3… 2… 1… BOOM! The fireworks light up the sky. Happy New Year!" }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "new-year" });</script>
+</body>
+</html>
