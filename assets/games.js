@@ -17,10 +17,10 @@ window.PL_GAMES = [
     art: "newyear"
   },
   {
-    id: "birthday-vault", path: "birthday-vault/", status: "soon", buyUrl: null,
+    id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: null,
     title: "The Birthday Vault",
-    tagline: "The birthday presents are locked in a vault. Only the party guests can open it.",
-    ages: "Ages 8–12", players: "3–12 players", time: "45 min", season: "All year",
+    tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
+    ages: "Ages 8–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
     art: "birthday"
   }
 ];
