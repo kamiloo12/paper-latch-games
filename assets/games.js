@@ -13,14 +13,14 @@ window.PL_GAMES = [
     id: "new-year", path: "new-year/", status: "live", buyUrl: "https://www.etsy.com/listing/4632872135",
     title: "The New Year's Countdown",
     tagline: "The Clockmaker locked the fireworks launch code in a five-lock vault. Crack it before midnight.",
-    ages: "Ages 10+", players: "2–10 players", time: "3 levels · 40–75 min", season: "New Year's Eve",
+    ages: "Ages 8+", players: "2–10 players", time: "3 levels · 40–75 min", season: "New Year's Eve",
     art: "newyear"
   },
   {
     id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://www.etsy.com/listing/4632875875",
     title: "The Birthday Vault",
     tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
-    ages: "Ages 8–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
+    ages: "Ages 6–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
     art: "birthday"
   }
 ];
