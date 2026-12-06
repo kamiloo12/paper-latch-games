@@ -3,21 +3,21 @@
    status: "live" (lock page exists) or "soon". buyUrl: Etsy listing, or null until it is listed. */
 window.PL_GAMES = [
   {
-    id: "north-pole", path: "north-pole/", status: "live", buyUrl: "https://www.etsy.com/listing/4632503320",
+    id: "north-pole", path: "north-pole/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632503320/kerst-escape-room-voor-kinderen-en",
     title: "Operation North Pole",
     tagline: "The Head Elf locked the sleigh key in a five-lock chest. Get the sleigh flying before midnight.",
     ages: "Ages 6+", players: "2–8 players", time: "3 levels · 40–75 min", season: "Christmas",
     art: "northpole"
   },
   {
-    id: "new-year", path: "new-year/", status: "live", buyUrl: "https://www.etsy.com/listing/4632872135",
+    id: "new-year", path: "new-year/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632872135/escape-room-voor-oudejaarsavond",
     title: "The New Year's Countdown",
     tagline: "The Clockmaker locked the fireworks launch code in a five-lock vault. Crack it before midnight.",
     ages: "Ages 8+", players: "2–10 players", time: "3 levels · 40–75 min", season: "New Year's Eve",
     art: "newyear"
   },
   {
-    id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://www.etsy.com/listing/4632875875",
+    id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632875875/escape-room-voor-kinderfeestjes",
     title: "The Birthday Vault",
     tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
     ages: "Ages 6–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
