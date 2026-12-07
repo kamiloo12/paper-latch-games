@@ -10,6 +10,15 @@ window.PL_GAMES = [
     art: "northpole"
   },
   {
+    id: "christmas-quiz", path: "quiz/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4634378221",
+    lockLabel: "I have it: open the host screen",
+    title: "The Big Christmas Quiz 2026",
+    tagline: "70 questions in 7 rounds, an emoji picture round and a big-screen host page for your TV.",
+    ages: "Pubs, offices & families", players: "Any number of teams", time: "75–90 min", season: "Christmas quiz night",
+    art: "quiz"
+  }
+,
+  {
     id: "new-year", path: "new-year/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632872135/escape-room-voor-oudejaarsavond",
     title: "The New Year's Countdown",
     tagline: "The Clockmaker locked the fireworks launch code in a five-lock vault. Crack it before midnight.",
@@ -27,6 +36,15 @@ window.PL_GAMES = [
 
 /* Inline SVG art, drawn in code so it scales and stays crisp. */
 window.PL_ART = {
+  quiz: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <rect width="320" height="180" fill="#14213D"/>
+    <g fill="#fff" opacity=".8"><circle cx="30" cy="28" r="1.3"/><circle cx="290" cy="40" r="1.2"/><circle cx="270" cy="150" r="1"/><circle cx="52" cy="140" r="1"/></g>
+    <rect x="80" y="34" width="160" height="96" rx="10" fill="#0B1426" stroke="#E7B54A" stroke-width="4"/>
+    <path d="M140 140 h40 l6 12 h-52z" fill="#2A3D63"/>
+    <text x="160" y="98" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="54" fill="#E7B54A">?</text>
+    <g transform="translate(36 70)"><path d="M14 0 L28 34 H0Z" fill="#2E7D4F"/><rect x="11" y="34" width="6" height="8" fill="#8A5A2B"/><circle cx="14" cy="-2" r="3" fill="#E7B54A"/></g>
+    <g transform="translate(256 70)"><path d="M14 0 L28 34 H0Z" fill="#2E7D4F"/><rect x="11" y="34" width="6" height="8" fill="#8A5A2B"/><circle cx="14" cy="-2" r="3" fill="#E7B54A"/></g>
+  </svg>`,
   northpole: `<svg viewBox="0 0 320 180" aria-hidden="true">
     <defs><linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1830"/><stop offset="1" stop-color="#1C3558"/></linearGradient></defs>
     <rect width="320" height="180" fill="url(#np-sky)"/>
@@ -71,7 +89,7 @@ window.PL_renderGames = function (el, opts) {
     const buy = g.buyUrl
       ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">Get the printable</a>`
       : `<span class="btn muted" aria-disabled="true">${live ? "On Etsy soon" : "Coming soon"}</span>`;
-    const lock = live ? `<a class="btn line" href="${base}${g.path}">I have it: open the lock</a>` : "";
+    const lock = live ? `<a class="btn line" href="${base}${g.path}">${esc(g.lockLabel || "I have it: open the lock")}</a>` : "";
     return `<article class="card${live ? "" : " is-soon"}">
       <div class="card-art">${window.PL_ART[g.art] || ""}${live ? "" : '<span class="ribbon">Coming soon</span>'}</div>
       <div class="card-body">
