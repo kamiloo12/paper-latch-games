@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Snowman's Lost Hat · Free escape room · Paper Latch Games</title>
+<meta name="description" content="A free printable escape room for kids and families: The Snowman's Lost Hat, with a lock on your phone.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#0E1A2F">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Free printable escape room · 3 locks</span>
+    <h1>The Snowman's Lost Hat</h1>
+    <p class="lede">A cheeky winter wind locked the snowman's hat in a box with three locks. Print the free PDF, solve the puzzles and type each code here.</p>
+    <ul class="facts"><li>Free</li><li>Ages 6+</li><li>1–6 players</li><li>20–30 min</li></ul>
+  </header>
+
+  <div class="row" style="margin:4px 0 14px">
+    <a class="btn gold" href="../downloads/SnowmansLostHat-FREE-A4.pdf" download>Download PDF (A4)</a>
+    <a class="btn line" href="../downloads/SnowmansLostHat-FREE-Letter.pdf" download>US Letter</a>
+  </div>
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>The hat is back!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <p class="sub">Fill in the certificate on page 7. Liked it? Our full games have 5 locks, a story and 3 levels.</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy shop</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "snowman-starter", salt: "SNOW-", minutes: 30,
+  locks: [
+    { title: "The Odd One Out Lock", sub: "3 digits · page 4", ph: "e.g. 123", numeric: true,
+      hash: "f1df2292fe30e8a4716a274db4a750df37fefe3146f584ad6940c7513758beb3",
+      hint: "In each row, look for the picture that is different: count the snowflake arms, check the mitten patterns and count the buttons.",
+      reveal: "Crack! The first icy lock melts. Turn to page 5: the frozen letters." },
+    { title: "The Frozen Letters Lock", sub: "5 letters · page 5", ph: "a word",
+      hash: "9e76c75495717ab47d4cfa202b4e6b4374798c12e7b3d718eaaaa4c18012e2bd",
+      hint: "Cross out every letter you can find twice. Only five letters are left. Read them in order.",
+      reveal: "Drip, drip! The second lock is open. Turn to page 6: the snowy path." },
+    { title: "The Snowy Path Lock", sub: "6 letters · page 6", ph: "a word",
+      hash: "967d7dcfbc0cd4df4a5f5c9d13f0083d5dbe56e3ef5739a5162c46bffdc8142d",
+      hint: "Start on the star (C) and move one square for each arrow. The word is something orange for a snowman's nose.",
+      reveal: "The box pops open: there's the hat! The snowman says thank you." }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "snowman-starter" });</script>
+</body>
+</html>
