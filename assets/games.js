@@ -37,45 +37,48 @@ window.PL_GAMES = [
 /* Inline SVG art, drawn in code so it scales and stays crisp. */
 window.PL_ART = {
   quiz: `<svg viewBox="0 0 320 180" aria-hidden="true">
-    <rect width="320" height="180" fill="#14213D"/>
-    <g fill="#fff" opacity=".8"><circle cx="30" cy="28" r="1.3"/><circle cx="290" cy="40" r="1.2"/><circle cx="270" cy="150" r="1"/><circle cx="52" cy="140" r="1"/></g>
-    <rect x="80" y="34" width="160" height="96" rx="10" fill="#0B1426" stroke="#E7B54A" stroke-width="4"/>
-    <path d="M140 140 h40 l6 12 h-52z" fill="#2A3D63"/>
-    <text x="160" y="98" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="54" fill="#E7B54A">?</text>
-    <g transform="translate(36 70)"><path d="M14 0 L28 34 H0Z" fill="#2E7D4F"/><rect x="11" y="34" width="6" height="8" fill="#8A5A2B"/><circle cx="14" cy="-2" r="3" fill="#E7B54A"/></g>
-    <g transform="translate(256 70)"><path d="M14 0 L28 34 H0Z" fill="#2E7D4F"/><rect x="11" y="34" width="6" height="8" fill="#8A5A2B"/><circle cx="14" cy="-2" r="3" fill="#E7B54A"/></g>
+    <rect width="320" height="180" fill="#F3E6D2"/>
+    <rect y="132" width="320" height="48" fill="#E2CDB0"/>
+    <g fill="#C99A6B" opacity=".5"><circle cx="30" cy="28" r="3"/><circle cx="290" cy="40" r="2.5"/><circle cx="52" cy="120" r="2"/></g>
+    <rect x="80" y="30" width="160" height="96" rx="12" fill="#FFFBF4" stroke="#8A5530" stroke-width="5"/>
+    <path d="M140 136 h40 l6 12 h-52z" fill="#8A5530"/>
+    <text x="160" y="96" text-anchor="middle" font-family="Bungee, Impact, sans-serif" font-size="54" fill="#5F8A57">?</text>
+    <g transform="translate(34 82)"><path d="M16 0 L32 40 H0Z" fill="#7FA478"/><rect x="13" y="40" width="6" height="9" fill="#8A5530"/><circle cx="16" cy="-2" r="3.5" fill="#E2A64B"/></g>
+    <g transform="translate(254 82)"><path d="M16 0 L32 40 H0Z" fill="#7FA478"/><rect x="13" y="40" width="6" height="9" fill="#8A5530"/><circle cx="16" cy="-2" r="3.5" fill="#E2A64B"/></g>
   </svg>`,
   northpole: `<svg viewBox="0 0 320 180" aria-hidden="true">
-    <defs><linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1830"/><stop offset="1" stop-color="#1C3558"/></linearGradient></defs>
+    <defs><linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDCEC"/><stop offset="1" stop-color="#E9F3F8"/></linearGradient></defs>
     <rect width="320" height="180" fill="url(#np-sky)"/>
-    <circle cx="258" cy="42" r="20" fill="#F6E3B4"/><circle cx="266" cy="36" r="18" fill="#0F1E38"/>
-    <g fill="#fff" opacity=".85"><circle cx="30" cy="30" r="1.4"/><circle cx="80" cy="18" r="1"/><circle cx="130" cy="40" r="1.3"/><circle cx="190" cy="22" r="1"/><circle cx="215" cy="60" r="1.2"/><circle cx="300" cy="90" r="1"/><circle cx="60" cy="70" r="1"/></g>
-    <path d="M0 140 Q60 118 120 136 T240 130 T320 138 V180 H0Z" fill="#E9F0F8"/>
-    <path d="M0 152 Q80 138 160 150 T320 148 V180 H0Z" fill="#fff"/>
-    <g transform="translate(130 66)"><path d="M14 30 V20 a16 16 0 0 1 32 0 V30" fill="none" stroke="#E7B54A" stroke-width="7" stroke-linecap="round"/>
-    <rect x="0" y="28" width="60" height="46" rx="9" fill="#E7B54A"/><circle cx="30" cy="47" r="6" fill="#0B1830"/><rect x="27" y="49" width="6" height="14" rx="2" fill="#0B1830"/>
+    <circle cx="262" cy="40" r="18" fill="#FFF4DC"/>
+    <g fill="#fff"><circle cx="30" cy="30" r="2.2"/><circle cx="80" cy="18" r="1.6"/><circle cx="130" cy="44" r="2"/><circle cx="196" cy="24" r="1.6"/><circle cx="215" cy="64" r="2"/><circle cx="300" cy="92" r="1.6"/><circle cx="60" cy="74" r="1.8"/></g>
+    <g transform="translate(36 96)"><path d="M14 0 L28 38 H0Z" fill="#7FA478"/><rect x="11" y="38" width="6" height="8" fill="#8A5530"/></g>
+    <g transform="translate(262 100)"><path d="M12 0 L24 32 H0Z" fill="#6E946A"/><rect x="9" y="32" width="6" height="7" fill="#8A5530"/></g>
+    <path d="M0 140 Q60 120 120 136 T240 130 T320 138 V180 H0Z" fill="#F4F8FB"/>
+    <path d="M0 152 Q80 140 160 150 T320 148 V180 H0Z" fill="#fff"/>
+    <g transform="translate(130 64)"><path d="M14 30 V20 a16 16 0 0 1 32 0 V30" fill="none" stroke="#8A5530" stroke-width="7" stroke-linecap="round"/>
+    <rect x="0" y="28" width="60" height="46" rx="9" fill="#B57A47"/><circle cx="30" cy="47" r="6" fill="#FFF7EC"/><rect x="27" y="49" width="6" height="14" rx="2" fill="#FFF7EC"/>
     <path d="M2 30 q8 -6 16 0 q8 -6 16 0 q8 -6 16 0 q6 -5 10 0" fill="#fff"/></g>
   </svg>`,
   newyear: `<svg viewBox="0 0 320 180" aria-hidden="true">
-    <rect width="320" height="180" fill="#120F2A"/>
-    <g stroke="#E7B54A" stroke-width="2" stroke-linecap="round" opacity=".9">
+    <rect width="320" height="180" fill="#E7EFE2"/>
+    <g stroke="#E2A64B" stroke-width="3" stroke-linecap="round">
       <path d="M70 60 l0 -18 M70 60 l14 -12 M70 60 l18 0 M70 60 l14 12 M70 60 l0 18 M70 60 l-14 12 M70 60 l-18 0 M70 60 l-14 -12"/>
     </g>
-    <g stroke="#E4572E" stroke-width="2" stroke-linecap="round" opacity=".85">
+    <g stroke="#7FB3D3" stroke-width="3" stroke-linecap="round">
       <path d="M250 50 l0 -14 M250 50 l10 -10 M250 50 l14 0 M250 50 l10 10 M250 50 l0 14 M250 50 l-10 10 M250 50 l-14 0 M250 50 l-10 -10"/>
     </g>
-    <circle cx="160" cy="100" r="50" fill="#1E1A40" stroke="#E7B54A" stroke-width="5"/>
-    <g stroke="#F4F7FB" stroke-width="5" stroke-linecap="round"><path d="M160 100 V66"/><path d="M160 100 L176 112"/></g>
-    <circle cx="160" cy="100" r="5" fill="#E7B54A"/>
-    <rect x="150" y="38" width="20" height="10" rx="3" fill="#E7B54A"/>
+    <circle cx="160" cy="100" r="50" fill="#FFFBF4" stroke="#8A5530" stroke-width="6"/>
+    <g stroke="#3A2A1F" stroke-width="5" stroke-linecap="round"><path d="M160 100 V66"/><path d="M160 100 L176 112"/></g>
+    <circle cx="160" cy="100" r="5" fill="#B5502F"/>
+    <rect x="150" y="38" width="20" height="10" rx="3" fill="#8A5530"/>
   </svg>`,
   birthday: `<svg viewBox="0 0 320 180" aria-hidden="true">
-    <rect width="320" height="180" fill="#1A2034"/>
-    <g opacity=".9"><circle cx="50" cy="40" r="4" fill="#E4572E"/><circle cx="280" cy="34" r="4" fill="#6CCB8B"/><circle cx="90" cy="140" r="3" fill="#E7B54A"/><circle cx="250" cy="146" r="3" fill="#7FB3E0"/><rect x="230" y="80" width="6" height="6" fill="#E7B54A" transform="rotate(30 233 83)"/><rect x="70" y="86" width="6" height="6" fill="#7FB3E0" transform="rotate(20 73 89)"/></g>
-    <rect x="105" y="45" width="110" height="100" rx="10" fill="#2A3352" stroke="#E7B54A" stroke-width="4"/>
-    <circle cx="160" cy="95" r="26" fill="none" stroke="#E7B54A" stroke-width="5"/>
-    <g stroke="#E7B54A" stroke-width="4" stroke-linecap="round"><path d="M160 69 v-8 M160 121 v8 M134 95 h-8 M186 95 h8"/></g>
-    <circle cx="160" cy="95" r="6" fill="#E7B54A"/>
+    <rect width="320" height="180" fill="#F7E7DA"/>
+    <g><circle cx="50" cy="40" r="5" fill="#D9785A"/><circle cx="280" cy="34" r="5" fill="#7FA478"/><circle cx="90" cy="140" r="4" fill="#E2A64B"/><circle cx="250" cy="146" r="4" fill="#7FB3D3"/><rect x="230" y="80" width="8" height="8" fill="#E2A64B" transform="rotate(30 233 83)"/><rect x="70" y="86" width="8" height="8" fill="#7FB3D3" transform="rotate(20 73 89)"/></g>
+    <rect x="105" y="45" width="110" height="100" rx="12" fill="#B57A47" stroke="#8A5530" stroke-width="4"/>
+    <circle cx="160" cy="95" r="26" fill="#FFF7EC" stroke="#8A5530" stroke-width="5"/>
+    <g stroke="#FFF7EC" stroke-width="4" stroke-linecap="round"><path d="M160 64 v-8 M160 126 v8 M129 95 h-8 M191 95 h8"/></g>
+    <circle cx="160" cy="95" r="6" fill="#5F8A57"/>
   </svg>`
 };
 

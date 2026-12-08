@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Quiz Host Screen · Paper Latch Games</title>
 <meta name="description" content="The big-screen host page for Paper Latch Games printable quizzes. Type the code from your PDF to start.">
-<meta name="theme-color" content="#0E1A2F">
+<meta name="theme-color" content="#FAF3E7">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
   .gate form { display: flex; gap: 10px; flex-wrap: wrap; }
   .gate input { flex: 1 1 200px; min-width: 0; font: 400 1.4rem var(--mark); letter-spacing: .08em; text-transform: uppercase; padding: 14px 16px; border-radius: 14px; border: 2px solid var(--gold); background: var(--ink); color: var(--snow); }
   .gate .err { color: var(--red); min-height: 1.4em; margin: 0; font-weight: 700; }
-  .stage { display: none; position: fixed; inset: 0; background: radial-gradient(900px 500px at 85% -10%, rgba(231,181,74,.16), transparent 60%), linear-gradient(170deg, var(--deep), var(--ink) 75%); color: var(--snow); }
+  .stage { display: none; position: fixed; inset: 0; background: radial-gradient(900px 500px at 85% -10%, rgba(169,207,230,.45), transparent 60%), radial-gradient(800px 500px at -10% 110%, rgba(143,176,136,.30), transparent 60%), var(--night); color: var(--snow); }
   .on .stage { display: grid; grid-template-rows: auto 1fr auto; }
   .on .gate-wrap { display: none; }
   .s-top { min-height: 72px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 4vw; color: var(--muted); font-weight: 700; }
@@ -34,8 +34,8 @@
   .timer.low { color: var(--red); }
   .s-bot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 4vw 20px; flex-wrap: wrap; }
   .s-bot .grp { display: flex; gap: 8px; flex-wrap: wrap; }
-  .s-bot button { font: 700 1rem var(--body); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,.05); color: var(--snow); cursor: pointer; }
-  .s-bot button.gold { background: linear-gradient(145deg, #F3D38A, #D9A03A); color: var(--ink); border: 0; }
+  .s-bot button { font: 700 1rem var(--body); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--snow); cursor: pointer; }
+  .s-bot button.gold { background: linear-gradient(145deg, #B57A47, #8A5530); color: #FFF7EC; border: 0; }
   .s-bot .pos { color: var(--faint); font-size: .9rem; }
   .keys { color: var(--faint); font-size: .92rem; }
 </style>
