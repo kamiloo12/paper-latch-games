@@ -31,6 +31,13 @@ window.PL_GAMES = [
     tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
     ages: "Ages 6–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
     art: "birthday"
+  },
+  {
+    id: "pirate-treasure", path: "pirate-treasure/", status: "live", buyUrl: null,
+    title: "Captain Tidewell's Treasure",
+    tagline: "A pirate captain buried her treasure behind five locks. Find it before the tide comes in.",
+    ages: "Ages 6–12", players: "2–10 players", time: "3 levels · 40–75 min", season: "Pirate party · all year",
+    art: "pirate"
   }
 ];
 
@@ -71,6 +78,18 @@ window.PL_ART = {
     <g stroke="#3A2A1F" stroke-width="5" stroke-linecap="round"><path d="M160 100 V66"/><path d="M160 100 L176 112"/></g>
     <circle cx="160" cy="100" r="5" fill="#B5502F"/>
     <rect x="150" y="38" width="20" height="10" rx="3" fill="#8A5530"/>
+  </svg>`,
+  pirate: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <rect width="320" height="180" fill="#DCEBF4"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"><path d="M20 150 q10 -8 20 0 t20 0 t20 0"/><path d="M220 160 q10 -8 20 0 t20 0 t20 0"/><path d="M200 40 q10 -8 20 0 t20 0"/></g>
+    <ellipse cx="140" cy="128" rx="95" ry="26" fill="#EED9B0" stroke="#8A5530" stroke-width="3"/>
+    <path d="M92 124 q6 -40 -2 -70" stroke="#8A5530" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g fill="#6F9466"><path d="M90 54 q-30 -6 -44 14 q24 -6 44 -14z"/><path d="M90 54 q30 -12 46 6 q-26 -4 -46 -6z"/><path d="M90 54 q-8 -26 -32 -30 q16 14 32 30z"/><path d="M90 54 q16 -24 40 -22 q-22 8 -40 22z"/></g>
+    <rect x="128" y="96" width="62" height="34" rx="3" fill="#8A5530" stroke="#3A2A1F" stroke-width="2.5"/>
+    <path d="M128 98 q31 -26 62 0z" fill="#B57A47" stroke="#3A2A1F" stroke-width="2.5"/>
+    <rect x="153" y="100" width="12" height="14" rx="2" fill="#E2A64B" stroke="#3A2A1F" stroke-width="2"/>
+    <g fill="#E2A64B" stroke="#8A5530" stroke-width="1.5"><circle cx="200" cy="128" r="6"/><circle cx="212" cy="124" r="6"/><circle cx="120" cy="130" r="5"/></g>
+    <path d="M250 110 h46 l-8 14 h-30z" fill="#8A5530"/><path d="M272 110 v-46" stroke="#3A2A1F" stroke-width="3"/><path d="M274 66 q22 18 0 40z" fill="#FFFBF4" stroke="#3A2A1F" stroke-width="2"/><path d="M272 64 l-12 5 l12 5z" fill="#D9785A"/>
   </svg>`,
   birthday: `<svg viewBox="0 0 320 180" aria-hidden="true">
     <rect width="320" height="180" fill="#F7E7DA"/>

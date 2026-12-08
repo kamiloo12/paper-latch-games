@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Captain Tidewell's Treasure · Phone lock · Paper Latch Games</title>
+<meta name="description" content="The phone lock for Captain Tidewell's Treasure, a printable pirate escape room for kids by Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Pirate treasure hunt · kids escape room</span>
+    <h1>Captain Tidewell's Treasure</h1>
+    <p class="lede">Captain Tidewell buried her treasure on Mango Island and locked the chest with five locks. Solve the paper puzzles, type each code here and open the chest before the tide comes in.</p>
+    <ul class="facts"><li>Ages 6–12</li><li>2–10 players</li><li>40–75 min</li><li>3 levels</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Treasure found!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <p class="sub">Fill in the pirate certificate and share out the treasure, me hearties!</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy shop</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "pirate-treasure", salt: "PTT-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Deckhand", minutes: 75, hintPenalty: 0, note: "Ages 6–8. Use the helper cards." },
+    { id: "classic", name: "Pirate Crew", minutes: 60, hintPenalty: 0, note: "Families. Free hints.", default: true },
+    { id: "expert", name: "Captain", minutes: 40, hintPenalty: 3, note: "Teens & adults. Hints cost time." }
+  ],
+  locks: [
+    { title: "The Scales Lock", sub: "3 digits · envelope A", ph: "e.g. 123", numeric: true,
+      hash: "71122023ce8e715563bc4bc8ec6e4601376252ddd3312181f6927f323e6dd6e0",
+      hint: "Two barrels weigh 8, so one barrel weighs 4. The anchor weighs one barrel plus 3. The chest weighs one anchor plus 2. Write them in the label order.",
+      reveal: "Clunk! The first lock drops into the sand. Tied to it: a bundle of signal flags. Open envelope B." },
+    { title: "The Flag Lock", sub: "6 letters · envelope B", ph: "a word",
+      hash: "c7dd6dad88ec607a04cfd5b2cfb44b600d1de25578bfecf70caed15093c1b8e4",
+      hint: "Find each flag from the ship's line in the code book, one by one, from left to right.",
+      reveal: "Aye aye! But look, Pickles the parrot has torn up the next note… Open envelope C." },
+    { title: "The Torn Note Lock", sub: "5 letters · envelope C", ph: "a word",
+      hash: "b5a7f0065ff07b8f8125bb856752dee538406d0a624fb4d15905119f11d9ccea",
+      hint: "Count the little anchors at the bottom of each strip: put 1 anchor first, then 2, 3 and 4. Now read the note.",
+      reveal: "Splash! A wave washes up an old map of Mango Island. Open envelope D." },
+    { title: "The Map Lock", sub: "6 letters · envelope D", ph: "a word",
+      hash: "c55f9d9a811a6ed972c824ba19d8fa3d01fadd6c2d51454908dfcf7fd635ccbf",
+      hint: "For C3: find column C at the top, then go down to row 3. Do the squares in the order of the list.",
+      reveal: "Squawk! Pickles flies to the last clue: the captain's compass steps. Open envelope E." },
+    { title: "The Compass Lock", sub: "3 digits · envelope E", ph: "e.g. 123", numeric: true,
+      hash: "f4e3b100d015f1c75eca631729818469de3fc7653082bf4d7d06791a0b623964",
+      hint: "Start on the shipwreck. North is up, East is right, South is down. Count one square per step.",
+      reveal: "The chest creaks open… gold coins everywhere! You found Captain Tidewell's treasure!" }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "pirate-treasure" });</script>
+</body>
+</html>
