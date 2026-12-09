@@ -59,28 +59,77 @@
     click() { note(1400, 0, .03, "square", .05); }
   };
 
-  /* ---------- spoken game host ---------- */
+  /* ---------- spoken game host ----------
+     Warm recorded voice clips (assets/voice/<id>.mp3, listed in manifest.json) when available,
+     otherwise the device's own voice reads the same lines. */
+  const W2 = n => ["zero","one","two","three","four","five","six","seven","eight","nine","ten"][n] || String(n);
+  const NUM = { 5: "Five", 10: "Ten", 15: "Fifteen", 20: "Twenty", 25: "Twenty-five", 30: "Thirty", 35: "Thirty-five", 40: "Forty", 45: "Forty-five", 50: "Fifty", 55: "Fifty-five", 60: "Sixty", 65: "Sixty-five", 70: "Seventy", 75: "Seventy-five" };
+  const LINES = { hurry5: "Five minutes left! Quick, quick, you can do it!", min1: "One minute left! Hurry, hurry!",
+    hint_pen: "Oops! That hint cost you three minutes. Never mind, keep going!", hint_free: "Here's a little hint for you.",
+    finale: "You did it! All the locks are open. Amazing teamwork, well done everyone!",
+    timeup: "Time's up! But don't worry, you can keep playing and finish the adventure.", voice_on: "Hello! I'll be your game helper." };
+  for (const m of [10, 30, 40, 45, 60, 75]) LINES["start_" + m] = `Here we go! The clock is running. You have ${NUM[m].toLowerCase()} minutes. Good luck, team!`;
+  for (let m = 10; m <= 70; m += 5) LINES["left_" + m] = `${NUM[m]} minutes left. ${m >= 30 ? "You're doing great!" : m >= 20 ? "Keep going!" : "Nearly there!"}`;
+  for (let n = 1; n <= 5; n++) { LINES["count_" + n] = NUM[n] ? NUM[n] + "!" : W2(n)[0].toUpperCase() + W2(n).slice(1) + "!"; LINES["well_" + n] = `Hooray! Lock ${W2(n)} is open!`; }
+  ["one","two","three","four"].forEach((w, k) => { LINES["count_" + (k + 1)] = w[0].toUpperCase() + w.slice(1) + "!"; LINES["togo_" + (k + 1)] = k === 0 ? "Just one more lock to go!" : `${w[0].toUpperCase() + w.slice(1)} more locks to go.`; });
+  "ABCDE".split("").forEach(L => { LINES["env_" + L] = `Now open envelope ${L}.`; });
+
   const synth = window.speechSynthesis;
   let enVoice = null;
   function pickVoice() {
     if (!synth) return;
     const vs = synth.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang));
-    const pref = [/Google UK English Female/i, /Samantha/i, /Serena|Kate|Martha|Daniel/i, /en-GB/i, /Google US English/i, /en-US/i];
-    for (const p of pref) { const v = vs.find(v => p.test(v.name) || p.test(v.lang)); if (v) { enVoice = v; return; } }
+    const pref = [/natural|neural|premium|enhanced/i, /Ava|Serena|Libby|Sonia|Jenny|Aria|Samantha|Karen|Moira|Tessa/i, /Google UK English Female/i, /Google US English/i, /female/i, /en-GB/i, /en-US/i];
+    for (const p of pref) { const v = vs.find(v => p.test(v.name)); if (v) { enVoice = v; return; } }
     enVoice = vs[0] || null;
   }
   if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
-  function say(text, delay = 0) {
-    if (!state.voice || !state.sound || !synth || !text) return;
+
+  const VOICE_BASE = (document.currentScript && document.currentScript.src || "").replace(/lock\.js.*$/, "voice/");
+  let clips = null, clipsLoading = null; const buffers = {};
+  function loadClips() {
+    if (clipsLoading) return clipsLoading;
+    clipsLoading = fetch(VOICE_BASE + "manifest.json").then(r => r.ok ? r.json() : null).then(m => { clips = m && m.clips ? new Set(m.clips) : null; }).catch(() => { clips = null; });
+    return clipsLoading;
+  }
+  async function buffer(id) {
+    if (buffers[id]) return buffers[id];
+    const a = audio(); if (!a) return null;
+    const data = await (await fetch(VOICE_BASE + id + ".mp3")).arrayBuffer();
+    buffers[id] = await new Promise((ok, no) => a.decodeAudioData(data, ok, no));
+    return buffers[id];
+  }
+  let speakChain = Promise.resolve(), voiceEndsAt = 0;
+  // say(["well_2", "togo_3", "env_C"], delayMs): plays the lines one after another
+  function say(ids, delay = 0) {
+    if (!state.voice || !state.sound) return;
+    ids = (Array.isArray(ids) ? ids : [ids]).filter(id => LINES[id]);
+    if (!ids.length) return;
     setTimeout(() => {
-      try {
-        const u = new SpeechSynthesisUtterance(text);
-        if (enVoice) u.voice = enVoice; u.lang = enVoice ? enVoice.lang : "en-GB";
-        u.rate = 1; u.pitch = 1.05; u.volume = 1;
-        synth.speak(u);
-      } catch (e) {}
+      speakChain = speakChain.then(async () => {
+        await loadClips();
+        if (clips && ids.every(id => clips.has(id))) {
+          for (const id of ids) {
+            try {
+              const buf = await buffer(id), a = audio(); if (!buf || !a) return;
+              const src = a.createBufferSource(), g = a.createGain(); g.gain.value = 1;
+              src.buffer = buf; src.connect(g).connect(a.destination);
+              const t = Math.max(a.currentTime + .02, voiceEndsAt); src.start(t); voiceEndsAt = t + buf.duration + .12;
+            } catch (e) {}
+          }
+        } else if (synth) {
+          try {
+            const u = new SpeechSynthesisUtterance(ids.map(id => LINES[id]).join(" "));
+            if (enVoice) u.voice = enVoice; u.lang = enVoice ? enVoice.lang : "en-GB";
+            u.rate = .95; u.pitch = 1.12; u.volume = 1;
+            synth.speak(u);
+          } catch (e) {}
+        }
+      });
     }, delay);
   }
+  const hush = () => { if (synth) synth.cancel(); };
+  window.PL_LINES = LINES; /* used by the voice-clip build script */
   /* phones only allow audio + speech after a tap: unlock both on the first tap */
   let unlocked = false;
   const unlock = () => {
@@ -139,7 +188,7 @@
     keepAwake();
     if (announce) {
       SFX.start();
-      say(`The clock is running! You have ${level().minutes} minutes. Good luck, team!`, 900);
+      say("start_" + level().minutes, 900); loadClips().then(() => { if (clips) [...clips].forEach(id => buffer(id).catch(() => {})); });
     }
   }
 
@@ -153,15 +202,15 @@
     if (await sha(G.salt + guess) === G.locks[i].hash) {
       if (!state.open.includes(i)) state.open.push(i);
       const left = G.locks.length - state.open.length;
-      if (synth) synth.cancel();
+      hush();
       if (left === 0) {
         state.finishedAt = Date.now(); SFX.finale();
-        say(`Fantastic! You opened all ${word(G.locks.length)} locks. You did it!`, 1500);
+        say("finale", 1500);
         if (wake) { try { wake.release(); } catch (e) {} }
       } else {
         SFX.correct();
         const env = envelopeOf(i + 1);
-        say(`Well done! Lock ${word(i + 1)} is open. ${left === 1 ? "Only one lock left!" : word(left)[0].toUpperCase() + word(left).slice(1) + " locks to go."}${env ? ` Open envelope ${env}.` : ""}`, 650);
+        say(["well_" + (i + 1), "togo_" + left].concat(env ? ["env_" + env] : []), 650);
       }
       store.set(state); render();
       const next = $("code-" + (i + 1)); if (next) next.focus();
@@ -177,9 +226,9 @@
     const pen = state.startedAt ? level().hintPenalty : 0;
     if (pen) {
       state.penalty = (state.penalty || 0) + pen * 60000;
-      SFX.hint(); say(`Hint used. You lost ${word(pen)} minutes!`, 1300);
+      SFX.hint(); say("hint_pen", 1300);
       const c = $("clock"); c.classList.remove("hit"); void c.offsetWidth; c.classList.add("hit");
-    } else { SFX.freeHint(); say("Here is a hint.", 350); }
+    } else { SFX.freeHint(); say("hint_free", 350); }
     store.set(state); render(); tick();
   });
   $("startBtn").onclick = () => { startClock(true); render(); const c = $("code-0"); if (c) c.focus(); };
@@ -197,7 +246,7 @@
     if (voiceBtn) { voiceBtn.textContent = "Voice: " + (state.voice ? "on" : "off"); voiceBtn.setAttribute("aria-pressed", state.voice); voiceBtn.disabled = !state.sound; }
   };
   soundBtn.onclick = () => { state.sound = !state.sound; if (!state.sound && synth) synth.cancel(); store.set(state); syncSound(); if (state.sound) SFX.click(); };
-  if (voiceBtn) voiceBtn.onclick = () => { state.voice = !state.voice; if (!state.voice && synth) synth.cancel(); store.set(state); syncSound(); if (state.voice) say("Voice on."); };
+  if (voiceBtn) voiceBtn.onclick = () => { state.voice = !state.voice; if (!state.voice && synth) synth.cancel(); store.set(state); syncSound(); if (state.voice) say("voice_on"); };
   $("resetBtn").onclick = () => { $("resetConfirm").hidden = false; };
   $("resetNo").onclick = () => { $("resetConfirm").hidden = true; };
   $("resetYes").onclick = () => { const keep = state.level; state = fresh(state.sound, state.voice); state.level = keep; store.clear(); if (synth) synth.cancel(); $("resetConfirm").hidden = true; render(); tick(); };
@@ -225,19 +274,19 @@
       const mins = bucket * 5;
       lastBucket = bucket;
       if (mins >= 5 && mins < level().minutes) {
-        if (mins <= 5) { SFX.alarm(); say("Hurry up! Only five minutes left!", 1500); }
-        else { SFX.tick(true); say(`${mins} minutes left.`, 250); }
+        if (mins <= 5) { SFX.alarm(); say("hurry5", 1500); }
+        else { SFX.tick(true); say("left_" + mins, 250); }
       }
     }
     const sec = Math.ceil(left / 1000);
     if (lastSec !== null && sec !== lastSec) {
-      if (sec === 60) { SFX.alarm(); say("One minute left!", 1500); }
-      if (sec <= 10 && sec >= 1) { SFX.tick(sec <= 3); if (sec <= 5) say(word(sec)); }
+      if (sec === 60) { SFX.alarm(); say("min1", 1500); }
+      if (sec <= 10 && sec >= 1) { SFX.tick(sec <= 3); if (sec <= 5) say("count_" + sec); }
     }
     lastSec = sec;
     if (left === 0 && !timeUpSaid) {
       timeUpSaid = true; SFX.timeUp();
-      say(`Time is up! You opened ${word(state.open.length)} of ${word(G.locks.length)} locks. You can keep playing to finish the adventure.`, 1700);
+      say("timeup", 1700);
     }
   }
   function tick() {
