@@ -17,6 +17,23 @@
   if (state.voice === undefined) state.voice = true;
   const level = () => LEVELS.find(l => l.id === state.level) || LEVELS[0];
   const $ = id => document.getElementById(id);
+  const LANG = (G.lang || document.documentElement.lang || "en").slice(0, 2) === "nl" ? "nl" : "en";
+  const T = {
+    en: { tryIt: "Try it", hint: "Show a hint", opensAfter: i => `Opens after lock ${i}.`, codeFor: t => `Code for ${t}`,
+      time: (lv, m, s, pen) => `${lv ? lv + " level · y" : "Y"}our time: ${m} min ${s} s${pen ? " (with hint penalties)" : ""}.`,
+      typeFirst: "Type a code first.", notQuite: "Not quite. Check your puzzle sheet and try again.",
+      level: "Level", choose: "Choose your level", hints: "hints", changeLevel: "To change the level, reset the game.",
+      sound: "Sound", voice: "Voice", on: "on", off: "off",
+      clubT: "Want another adventure, free?", clubP: "Join the Paper Latch Club: a free pirate escape room today and a new family puzzle every month.", clubB: "Get the free game",
+      clubT2: "Liked it? There's more, free.", clubP2: "Join the Paper Latch Club: a new free family puzzle every month, plus ideas for parties and rainy days.", clubB2: "Join the free club" },
+    nl: { tryIt: "Probeer", hint: "Toon een hint", opensAfter: i => `Gaat open na slot ${i}.`, codeFor: t => `Code voor ${t}`,
+      time: (lv, m, s, pen) => `${lv ? "Niveau " + lv + " · j" : "J"}ullie tijd: ${m} min ${s} s${pen ? " (met strafminuten voor hints)" : ""}.`,
+      typeFirst: "Typ eerst een code.", notQuite: "Bijna! Kijk nog eens goed naar je puzzelblad en probeer het opnieuw.",
+      level: "Niveau", choose: "Kies je niveau", hints: "hints", changeLevel: "Ander niveau? Begin het spel dan opnieuw.",
+      sound: "Geluid", voice: "Stem", on: "aan", off: "uit",
+      clubT: "Nog een avontuur, gratis?", clubP: "Word lid van de Paper Latch Club: vandaag een gratis piraten-escaperoom en elke maand een nieuwe puzzel voor het hele gezin.", clubB: "Haal het gratis spel",
+      clubT2: "Leuk gevonden? Er is meer, gratis.", clubP2: "Word lid van de Paper Latch Club: elke maand een nieuwe gratis puzzel, plus ideeën voor feestjes en regenachtige dagen.", clubB2: "Word gratis lid" }
+  }[LANG];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
   async function sha(s) {
@@ -73,19 +90,33 @@
   for (let n = 1; n <= 5; n++) { LINES["count_" + n] = NUM[n] ? NUM[n] + "!" : W2(n)[0].toUpperCase() + W2(n).slice(1) + "!"; LINES["well_" + n] = `Hooray! Lock ${W2(n)} is open!`; }
   ["one","two","three","four"].forEach((w, k) => { LINES["count_" + (k + 1)] = w[0].toUpperCase() + w.slice(1) + "!"; LINES["togo_" + (k + 1)] = k === 0 ? "Just one more lock to go!" : `${w[0].toUpperCase() + w.slice(1)} more locks to go.`; });
   "ABCDE".split("").forEach(L => { LINES["env_" + L] = `Now open envelope ${L}.`; });
+  if (LANG === "nl") {
+    const NNL = { 1: "één", 2: "twee", 3: "drie", 4: "vier", 5: "vijf", 10: "tien", 15: "vijftien", 20: "twintig", 25: "vijfentwintig", 30: "dertig", 35: "vijfendertig", 40: "veertig", 45: "vijfenveertig", 50: "vijftig", 55: "vijfenvijftig", 60: "zestig", 65: "vijfenzestig", 70: "zeventig", 75: "vijfenzeventig" };
+    const cap = w => w[0].toUpperCase() + w.slice(1);
+    for (const k of Object.keys(LINES)) delete LINES[k];
+    Object.assign(LINES, { hurry5: "Nog vijf minuten! Snel, snel, jullie kunnen het!", min1: "Nog één minuut! Opschieten!",
+      hint_pen: "Oei! Die hint kost drie minuten. Geeft niks, ga lekker door!", hint_free: "Hier is een kleine hint voor jullie.",
+      finale: "Het is gelukt! Alle sloten zijn open. Geweldig teamwerk, goed gedaan allemaal!",
+      timeup: "De tijd is om! Maar geen zorgen, jullie mogen gewoon doorspelen en het avontuur afmaken.", voice_on: "Hallo! Ik ben jullie spelhulp." });
+    for (const m of [10, 30, 40, 45, 60, 75]) LINES["start_" + m] = `Daar gaan we! De klok loopt. Jullie hebben ${NNL[m]} minuten. Veel succes, team!`;
+    for (let m = 10; m <= 70; m += 5) LINES["left_" + m] = `Nog ${NNL[m]} minuten. ${m >= 30 ? "Jullie doen het super!" : m >= 20 ? "Ga zo door!" : "Bijna klaar!"}`;
+    for (let n = 1; n <= 5; n++) { LINES["count_" + n] = cap(NNL[n]) + "!"; LINES["well_" + n] = `Hoera! Slot ${NNL[n]} is open!`; }
+    for (let n = 1; n <= 4; n++) LINES["togo_" + n] = n === 1 ? "Nog maar één slot te gaan!" : `Nog ${NNL[n]} sloten te gaan.`;
+    "ABCDE".split("").forEach(L => { LINES["env_" + L] = `Open nu envelop ${L}.`; });
+  }
 
   const synth = window.speechSynthesis;
   let enVoice = null;
   function pickVoice() {
     if (!synth) return;
-    const vs = synth.getVoices().filter(v => /^en(-|_|$)/i.test(v.lang));
-    const pref = [/natural|neural|premium|enhanced/i, /Ava|Serena|Libby|Sonia|Jenny|Aria|Samantha|Karen|Moira|Tessa/i, /Google UK English Female/i, /Google US English/i, /female/i, /en-GB/i, /en-US/i];
+    const vs = synth.getVoices().filter(v => new RegExp("^" + LANG + "(-|_|$)", "i").test(v.lang));
+    const pref = LANG === "nl" ? [/natural|neural|premium|enhanced/i, /Fenna|Colette|Ellen|Claire|Xander|Maarten|Dena/i, /Google Nederlands/i, /female/i, /nl-NL/i, /nl-BE/i] : [/natural|neural|premium|enhanced/i, /Ava|Serena|Libby|Sonia|Jenny|Aria|Samantha|Karen|Moira|Tessa/i, /Google UK English Female/i, /Google US English/i, /female/i, /en-GB/i, /en-US/i];
     for (const p of pref) { const v = vs.find(v => p.test(v.name)); if (v) { enVoice = v; return; } }
     enVoice = vs[0] || null;
   }
   if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
 
-  const VOICE_BASE = (document.currentScript && document.currentScript.src || "").replace(/lock\.js.*$/, "voice/");
+  const VOICE_BASE = (document.currentScript && document.currentScript.src || "").replace(/lock\.js.*$/, LANG === "nl" ? "voice/nl/" : "voice/");
   let clips = null, clipsLoading = null; const buffers = {};
   function loadClips() {
     if (clipsLoading) return clipsLoading;
@@ -120,7 +151,7 @@
         } else if (synth) {
           try {
             const u = new SpeechSynthesisUtterance(ids.map(id => LINES[id]).join(" "));
-            if (enVoice) u.voice = enVoice; u.lang = enVoice ? enVoice.lang : "en-GB";
+            if (enVoice) u.voice = enVoice; u.lang = enVoice ? enVoice.lang : (LANG === "nl" ? "nl-NL" : "en-GB");
             u.rate = .95; u.pitch = 1.12; u.volume = 1;
             synth.speak(u);
           } catch (e) {}
@@ -139,7 +170,7 @@
   };
   document.addEventListener("pointerdown", unlock, { capture: true });
   document.addEventListener("keydown", unlock, { capture: true });
-  const envelopeOf = i => { const m = G.locks[i] && /envelope\s+([A-Z])/i.exec(G.locks[i].sub || ""); return m ? m[1].toUpperCase() : null; };
+  const envelopeOf = i => { const m = G.locks[i] && /envelop(?:e)?\s+([A-Z])/i.exec(G.locks[i].sub || ""); return m ? m[1].toUpperCase() : null; };
 
   /* keep the phone screen awake while the clock runs */
   let wake = null;
@@ -164,12 +195,12 @@
           <div><h2>${i + 1}. ${esc(L.title)}</h2><p class="sub">${esc(L.sub)}</p></div></div>
         ${isOpen ? `<div class="reveal"><p>${esc(L.reveal)}</p></div>` : available ? `
           <form data-i="${i}" autocomplete="off">
-            <input id="code-${i}" name="code" inputmode="${L.numeric ? "numeric" : "text"}" placeholder="${esc(L.ph)}" aria-label="Code for ${esc(L.title)}" autocapitalize="characters" spellcheck="false">
-            <button class="primary" type="submit">Try it</button>
+            <input id="code-${i}" name="code" inputmode="${L.numeric ? "numeric" : "text"}" placeholder="${esc(L.ph)}" aria-label="${esc(T.codeFor(L.title))}" autocapitalize="characters" spellcheck="false">
+            <button class="primary" type="submit">${T.tryIt}</button>
           </form>
           <p class="msg" id="msg-${i}" aria-live="polite"></p>
-          ${state.hints.includes(i) ? `<p class="hint">${esc(L.hint)}</p>` : `<button class="ghost" type="button" data-hint="${i}">${level().hintPenalty ? `Show a hint (−${level().hintPenalty} min)` : "Show a hint"}</button>`}`
-        : `<p class="sub">Opens after lock ${i}.</p>`}`;
+          ${state.hints.includes(i) ? `<p class="hint">${esc(L.hint)}</p>` : `<button class="ghost" type="button" data-hint="${i}">${level().hintPenalty ? `${T.hint} (−${level().hintPenalty} min)` : T.hint}</button>`}`
+        : `<p class="sub">${T.opensAfter(i)}</p>`}`;
       root.appendChild(el);
     });
     $("opened").textContent = state.open.length;
@@ -177,7 +208,7 @@
     $("finale").hidden = state.open.length < G.locks.length;
     if (state.finishedAt && state.startedAt) {
       const s = Math.round((state.finishedAt - state.startedAt + (state.penalty || 0)) / 1000);
-      $("finalTime").textContent = `${level().name} level · your time: ${Math.floor(s / 60)} min ${s % 60} s${state.penalty ? " (with hint penalties)" : ""}.`;
+      $("finalTime").textContent = T.time(G.levels ? level().name : "", Math.floor(s / 60), s % 60, state.penalty);
     }
     $("startBtn").hidden = !!state.startedAt;
     renderLevels();
@@ -197,7 +228,7 @@
     e.preventDefault();
     const i = +f.dataset.i, input = f.querySelector("input"), msg = $("msg-" + i);
     const guess = norm(input.value);
-    if (!guess) { msg.textContent = "Type a code first."; msg.className = "msg bad"; return; }
+    if (!guess) { msg.textContent = T.typeFirst; msg.className = "msg bad"; return; }
     if (!state.startedAt) startClock(false);
     if (await sha(G.salt + guess) === G.locks[i].hash) {
       if (!state.open.includes(i)) state.open.push(i);
@@ -215,7 +246,7 @@
       store.set(state); render();
       const next = $("code-" + (i + 1)); if (next) next.focus();
     } else {
-      msg.textContent = "Not quite. Check your puzzle sheet and try again."; msg.className = "msg bad";
+      msg.textContent = T.notQuite; msg.className = "msg bad";
       f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
       SFX.wrong(); store.set(state);
     }
@@ -242,8 +273,8 @@
     soundBtn.insertAdjacentElement("afterend", voiceBtn);
   }
   const syncSound = () => {
-    soundBtn.textContent = "Sound: " + (state.sound ? "on" : "off"); soundBtn.setAttribute("aria-pressed", state.sound);
-    if (voiceBtn) { voiceBtn.textContent = "Voice: " + (state.voice ? "on" : "off"); voiceBtn.setAttribute("aria-pressed", state.voice); voiceBtn.disabled = !state.sound; }
+    soundBtn.textContent = T.sound + ": " + (state.sound ? T.on : T.off); soundBtn.setAttribute("aria-pressed", state.sound);
+    if (voiceBtn) { voiceBtn.textContent = T.voice + ": " + (state.voice ? T.on : T.off); voiceBtn.setAttribute("aria-pressed", state.voice); voiceBtn.disabled = !state.sound; }
   };
   soundBtn.onclick = () => { state.sound = !state.sound; if (!state.sound && synth) synth.cancel(); store.set(state); syncSound(); if (state.sound) SFX.click(); };
   if (voiceBtn) voiceBtn.onclick = () => { state.voice = !state.voice; if (!state.voice && synth) synth.cancel(); store.set(state); syncSound(); if (state.voice) say("voice_on"); };
@@ -255,10 +286,10 @@
     const box = $("levels"); if (!box) return;
     if (LEVELS.length < 2) { box.hidden = true; return; }
     const locked = !!state.startedAt;
-    box.innerHTML = `<p class="levels-label">${locked ? "Level" : "Choose your level"}</p><div class="levels" role="radiogroup" aria-label="Difficulty level">` +
+    box.innerHTML = `<p class="levels-label">${locked ? T.level : T.choose}</p><div class="levels" role="radiogroup" aria-label="Difficulty level">` +
       LEVELS.map(l => `<button type="button" role="radio" class="level${l.id === state.level ? " on" : ""}" data-level="${l.id}" aria-checked="${l.id === state.level}" ${locked && l.id !== state.level ? "disabled" : ""}>
-        <b>${esc(l.name)}</b><span>${l.minutes} min${l.hintPenalty ? ` · hints −${l.hintPenalty} min` : ""}</span>${l.note ? `<small>${esc(l.note)}</small>` : ""}</button>`).join("") + `</div>` +
-      (locked ? `<p class="sub">To change the level, reset the game.</p>` : "");
+        <b>${esc(l.name)}</b><span>${l.minutes} min${l.hintPenalty ? ` · ${T.hints} −${l.hintPenalty} min` : ""}</span>${l.note ? `<small>${esc(l.note)}</small>` : ""}</button>`).join("") + `</div>` +
+      (locked ? `<p class="sub">${T.changeLevel}</p>` : "");
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-level]"); if (!b || state.startedAt) return;
@@ -306,7 +337,8 @@
     const fin = $("finale"); if (!fin || fin.querySelector(".club-cta")) return;
     const base = (document.currentScript && document.currentScript.src || "").replace(/assets\/lock\.js.*$/, "") || "../";
     const d = document.createElement("div"); d.className = "club-cta";
-    d.innerHTML = `<b>${G.id === "free-pirate" ? "Liked it? There's more, free." : "Want another adventure, free?"}</b><p>${G.id === "free-pirate" ? "Join the Paper Latch Club: a new free family puzzle every month, plus ideas for parties and rainy days." : "Join the Paper Latch Club: a free pirate escape room today and a new family puzzle every month."}</p><a class="btn gold" href="${base}club/">${G.id === "free-pirate" ? "Join the free club" : "Get the free game"}</a>`;
+    const fp = /^free-pirate/.test(G.id);
+    d.innerHTML = `<b>${fp ? T.clubT2 : T.clubT}</b><p>${fp ? T.clubP2 : T.clubP}</p><a class="btn gold" href="${base}${LANG === "nl" ? "nl/club/" : "club/"}">${fp ? T.clubB2 : T.clubB}</a>`;
     fin.appendChild(d);
   })();
   setInterval(tick, 250);

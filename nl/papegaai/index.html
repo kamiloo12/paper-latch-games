@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Papegaai Pickles: sleutel kwijt! · Gratis piraten-escaperoom · Paper Latch Games</title>
+<meta name="description" content="Een gratis piraten-escaperoom om te printen voor kinderen: Papegaai Pickles: sleutel kwijt!, met een slot op je telefoon.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../free-pirate/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Gratis piraten-escaperoom om te printen · 4 sloten</span>
+    <h1>Papegaai Pickles: sleutel kwijt!</h1>
+    <p class="lede">Papegaai Pickles heeft de gouden sleutel van kapitein Tidewell verstopt en weet niet meer waar! Print de gratis PDF, los de vier puzzels op en typ elke code hier. Geen schaar nodig, alleen een potlood.</p>
+    <ul class="facts"><li>Gratis</li><li>6–10 jaar</li><li>1–6 spelers</li><li>ongeveer 30 min</li></ul>
+  </header>
+
+  <div class="row" style="margin:4px 0 14px">
+    <a class="btn gold" href="../../downloads/PapegaaiPickles-GRATIS-A4-NL.pdf" download>Download de PDF (A4)</a>
+    <a class="btn line" href="../../downloads/PapegaaiPickles-GRATIS-Letter-NL.pdf" download>US Letter</a>
+  </div>
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">4</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Sleutel gevonden!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <p class="sub">Vul het diploma op pagina 6 in. Klaar voor het grote avontuur? De schat van kapitein Tidewell heeft 5 sloten, een schatkaart en 3 niveaus.</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "free-pirate-nl", lang: "nl", salt: "PPK-", minutes: 30,
+  locks: [
+    { title: "Het strandslot", sub: "3 cijfers · pagina 2", ph: "bijv. 123", numeric: true,
+      hash: "40221b04ce666d0ca96dd8afb81899153ab3d99237f6340c74eace3a270f49ea",
+      hint: "Tel alleen wat op het droge zand ligt. Sla alles in de zee en in de twee plasjes over. Zet een streepje bij alles wat je telt.",
+      reveal: "Krrraa! Het eerste slot is open. Ga naar pagina 3: de cijfercode." },
+    { title: "Het cijfercodeslot", sub: "4 letters · pagina 3", ph: "een woord",
+      hash: "713c7ffaab2d3fe6b683d3b0a6cb9c3cd23f0d0ed15557795f9c1bd73ff87ca1",
+      hint: "Reken eerst de sommen uit: 13 + 13 = 26. Zoek 26 op in het codewiel: dat is de Z.",
+      reveal: "De gouden sleutel ligt begraven in het zand… maar waar? Ga naar pagina 4: zoek de verschillen." },
+    { title: "Het verschillenslot", sub: "4 letters · pagina 4", ph: "een woord",
+      hash: "6074384c82883bbb7f08d6aec05198601bea2fc33a0a420c15824f6c9d2864bf",
+      hint: "Let op kleuren, groottes en welke kant iets op kijkt. Eén verschil zit op het schip, één in de lucht en twee bij het eiland.",
+      reveal: "Graaf onder de palmboom! Er zit iets aan vast… Ga naar pagina 5: de verwarde touwen." },
+    { title: "Het touwslot", sub: "3 cijfers · pagina 5", ph: "bijv. 123", numeric: true,
+      hash: "e0d94a49fe3db050e11cf0583ac10ae9725b5fe0eba8643c1c7a500bf90acb22",
+      hint: "Pickles is de groene papegaai, de tweede van links. Volg het touw langzaam met een potlood; ga bij elk kruispunt rechtdoor.",
+      reveal: "De kist kraakt open… daar is de gouden sleutel! Pickles zegt: dank je wel!" }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", lang: "nl" });</script>
+</body>
+</html>

@@ -41,6 +41,14 @@ window.PL_GAMES = [
   }
 ];
 
+/* Dutch texts per game. A game with nl.status "live" has a Dutch lock page at nl.path (relative to /nl/). */
+window.PL_NL = {
+  "pirate-treasure": { status: "soon", title: "De schat van kapitein Tidewell", tagline: "Een piratenkapitein begroef haar schat achter vijf sloten. Vind hem voordat het vloed wordt.", ages: "6–12 jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Piratenfeest · het hele jaar" },
+  "birthday-vault": { status: "soon", title: "De verjaardagskluis", tagline: "De Grote Riddlini sloot alle cadeaus op in zijn kluis. Alleen de feestgasten kunnen hem openen.", ages: "6–12 jaar", players: "3–12 spelers", time: "3 niveaus · 30–60 min", season: "Kinderfeestje · het hele jaar" },
+  "new-year": { status: "soon", title: "Aftellen naar het nieuwe jaar", tagline: "De Klokkenmaker sloot de vuurwerkcode op in een kluis met vijf sloten. Kraak hem voor middernacht.", ages: "8+ jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Oud en Nieuw" },
+  "north-pole": { status: "soon", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
+};
+
 /* Inline SVG art, drawn in code so it scales and stays crisp. */
 window.PL_ART = {
   quiz: `<svg viewBox="0 0 320 180" aria-hidden="true">
@@ -105,15 +113,20 @@ window.PL_ART = {
 window.PL_renderGames = function (el, opts) {
   opts = opts || {};
   const base = opts.base || "";
+  const nl = opts.lang === "nl";
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  el.innerHTML = window.PL_GAMES.filter(g => g.id !== opts.exclude).map(g => {
+  const L = nl ? { buy: "Koop de printversie", etsySoon: "Binnenkort op Etsy", soon: "Binnenkort", open: "Ik heb het: open het slot", ribbon: "Binnenkort in het Nederlands" }
+               : { buy: "Get the printable", etsySoon: "On Etsy soon", soon: "Coming soon", open: "I have it: open the lock", ribbon: "Coming soon" };
+  const list = nl ? window.PL_GAMES.filter(g => window.PL_NL[g.id]).map(g => Object.assign({ art: g.art, id: g.id }, window.PL_NL[g.id], { buyUrl: window.PL_NL[g.id].buyUrl || null }))
+                  : window.PL_GAMES;
+  el.innerHTML = list.filter(g => g.id !== opts.exclude).map(g => {
     const live = g.status === "live";
     const buy = g.buyUrl
-      ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">Get the printable</a>`
-      : `<span class="btn muted" aria-disabled="true">${live ? "On Etsy soon" : "Coming soon"}</span>`;
-    const lock = live ? `<a class="btn line" href="${base}${g.path}">${esc(g.lockLabel || "I have it: open the lock")}</a>` : "";
+      ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">${L.buy}</a>`
+      : `<span class="btn muted" aria-disabled="true">${live ? L.etsySoon : L.soon}</span>`;
+    const lock = live ? `<a class="btn line" href="${base}${g.path}">${esc(g.lockLabel || L.open)}</a>` : "";
     return `<article class="card${live ? "" : " is-soon"}">
-      <div class="card-art">${window.PL_ART[g.art] || ""}${live ? "" : '<span class="ribbon">Coming soon</span>'}</div>
+      <div class="card-art">${window.PL_ART[g.art] || ""}${live ? "" : `<span class="ribbon">${L.ribbon}</span>`}</div>
       <div class="card-body">
         <span class="kicker">${esc(g.season)}</span>
         <h3>${esc(g.title)}</h3>

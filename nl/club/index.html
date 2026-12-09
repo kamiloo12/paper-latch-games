@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paper Latch Club · Gratis spellen per e-mail · Paper Latch Games</title>
+<meta name="description" content="Word lid van de Paper Latch Club: nu een gratis piraten-escaperoom om te printen, en elke twee weken een nieuw puzzelidee voor het gezin.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="../#spellen">Spellen</a><a href="../../club/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">De Paper Latch Club · gratis</span>
+    <h1>Gratis spellen voor je gezin, per e-mail</h1>
+    <p class="lede">Word lid en krijg meteen <b>Papegaai Pickles: sleutel kwijt!</b>, een gratis piraten-escaperoom om te printen, met 4 sloten. Daarna elke twee weken: een nieuwe puzzel, een spelidee voor regenachtige dagen of feestjes, en nieuws als er een nieuw avontuur klaarstaat.</p>
+    <ul class="facts"><li>Gratis</li><li>Elke 2 weken</li><li>Afmelden met één klik</li></ul>
+  </header>
+
+  <section class="finale club-box" id="join">
+    <form id="clubForm" class="club-form" hidden novalidate>
+      <label for="clubName">Voornaam (niet verplicht)</label>
+      <input id="clubName" name="fields[name]" autocomplete="given-name" placeholder="bijv. Sanne">
+      <label for="clubEmail">E-mailadres</label>
+      <input id="clubEmail" name="fields[email]" type="email" autocomplete="email" required placeholder="jij@voorbeeld.nl">
+      <label class="consent"><input type="checkbox" id="clubOk" required> Ja, stuur mij gratis spellen en puzzelideeën van Paper Latch Games. Ik kan me altijd afmelden. <a href="../privacy/">Privacy</a></label>
+      <button class="primary" type="submit">Stuur mij het gratis spel</button>
+      <p class="msg" id="clubMsg" aria-live="polite"></p>
+    </form>
+    <div id="clubDirect">
+      <h2>De club gaat binnenkort open</h2>
+      <p class="sub">Tot die tijd kun je het spel van Pickles hier gratis downloaden:</p>
+      <p class="row"><a class="btn gold" href="../../downloads/PapegaaiPickles-GRATIS-A4-NL.pdf" download>Download het gratis spel (A4)</a> <a class="btn line" href="../../downloads/PapegaaiPickles-GRATIS-Letter-NL.pdf" download>US Letter</a></p>
+      <p><a class="btn line" href="../papegaai/">Open het gratis slot</a></p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Wat je krijgt</h2>
+    <ul class="ticks">
+      <li>Een gratis piraten-escaperoom met 4 sloten om vandaag te printen (6–10 jaar, ongeveer 30 minuten)</li>
+      <li>Elke maand een nieuwe gratis minipuzzel</li>
+      <li>Ideeën voor verjaardagen, regenachtige dagen en schoolvakanties</li>
+      <li>Als eerste nieuws over nieuwe spellen. Geen spam, en we delen je e-mailadres nooit.</li>
+    </ul>
+  </section>
+</div>
+<div class="shell">
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a></p>
+  </footer>
+</div>
+<script>
+/* Paper Latch Club signup. Set CLUB_ACTION to the MailerLite form URL of the Dutch (NL) group to switch the form on. */
+const CLUB_ACTION = "";
+(function () {
+  const f = document.getElementById("clubForm"), direct = document.getElementById("clubDirect"), msg = document.getElementById("clubMsg");
+  if (!CLUB_ACTION) return;
+  f.hidden = false; direct.hidden = true;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const email = document.getElementById("clubEmail").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "Controleer je e-mailadres."; msg.className = "msg bad"; return; }
+    if (!document.getElementById("clubOk").checked) { msg.textContent = "Vink het vakje aan, dan mogen we je mailen."; msg.className = "msg bad"; return; }
+    const body = new FormData(f); body.append("ml-submit", "1"); body.append("anticsrf", "true");
+    try {
+      const r = await fetch(CLUB_ACTION, { method: "POST", body });
+      if (!r.ok) throw 0;
+      f.innerHTML = "<h2>Bijna klaar!</h2><p class=\"sub\">Kijk in je inbox en klik op de bevestigingslink. Dan komt het spel van Pickles eraan.</p>";
+    } catch (err) { msg.textContent = "Er ging iets mis. Probeer het over een minuut opnieuw."; msg.className = "msg bad"; }
+  });
+})();
+</script>
+</body>
+</html>
