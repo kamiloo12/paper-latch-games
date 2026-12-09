@@ -40,7 +40,7 @@ node /home/user/paper-latch-games/.claude/skills/graphics-qa/scripts/qa_html.js 
 Viewport = wymiar/2 (renderujemy z deviceScaleFactor 2; inaczej `QA_SCALE=1`).
 Wykrywa: element poza kadrem, przycięty przez `overflow:hidden` (np. zoom), nachodzący na stopkę
 (`.foot`), tekst na tekście, tekst w strefach UI, tekst niemieszczący się w polu, treść większą niż
-kadr, niewczytane/rozciągnięte obrazy, za mały tekst (<20 px przy szer. 1080).
+kadr, obrazek zasłaniający tekst (np. telefon na logo), obrazek bliżej niż 8 px od tekstu, niewczytane/rozciągnięte obrazy, za mały tekst (<20 px przy szer. 1080).
 Wyjątki tylko celowe: `data-qa="bleed"` (zdjęcie na spad), `data-qa="ignore"`.
 **Każdy ERROR = poprawić.** WARN – ocenić na podglądzie.
 
@@ -71,4 +71,6 @@ Dopiero potem: zip / SendUserFile / Canva. W raporcie do właściciela jedna lin
 ## Częste błędy i poprawki
 - Zoom/przycięcie strony gry → pokaż całą stronę (szer. ~318 px przy kadrze 540×675, top 150).
 - Telefon/strona wychodzi pod stopkę → zmniejsz szerokość lub podnieś `top`; dół musi być < 623 px (kadr 540×675).
+- Telefon/strona dotyka logo w rogu (Etsy) → zmniejsz o ~10% lub obniż; zostaw ≥ 15 px odstępu.
+- Tytuł zawija się do 2 linii i spycha treść → skróć tytuł (zwłaszcza w NL, teksty są dłuższe).
 - Tekst w strefie UI rolki → przesuń do środkowych 60% wysokości.

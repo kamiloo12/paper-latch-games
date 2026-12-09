@@ -80,13 +80,36 @@ const W = Math.round(fmt.size[0] / SCALE), H = Math.round(fmt.size[1] / SCALE);
         const ov = area(inter(a.getBoundingClientRect(), c.getBoundingClientRect()));
         if (ov > 0.15 * Math.min(area(a.getBoundingClientRect()), area(c.getBoundingClientRect()))) add('ERROR', 'tekst nachodzi na inny tekst: ' + desc(c), a);
       }
+      // 8b. image/phone/page covering text (e.g. phone over the logo). Opt-out: data-qa="overlay" on the text.
+      const imgs = content.filter(el => el.tagName == 'IMG' || el.tagName == 'svg');
+      for (const t of texts) {
+        if (t.closest('[data-qa="overlay"]')) continue;
+        const tr = t.getBoundingClientRect(), ta = area(tr); if (ta < 4) continue;
+        for (const im of imgs) {
+          if (im.contains(t) || t.contains(im)) continue;
+          const box = (im.closest('.phone,.page') || im);
+          if (box.contains(t)) continue;
+          const ov = area(inter(tr, box.getBoundingClientRect()));
+          const br = box.getBoundingClientRect(), gap = Math.max(br.left - tr.right, tr.left - br.right, br.top - tr.bottom, tr.top - br.bottom);
+          if (ov <= 0.10 * ta && gap < 8) { add('WARN', `obrazek tylko ${Math.max(0, gap).toFixed(0)}px od tekstu (zlewa się): ` + desc(im), t); continue; }
+          if (ov > 0.10 * ta) {
+            // which one is painted on top?
+            const cx = (Math.max(tr.left, box.getBoundingClientRect().left) + Math.min(tr.right, box.getBoundingClientRect().right)) / 2;
+            const cy = (Math.max(tr.top, box.getBoundingClientRect().top) + Math.min(tr.bottom, box.getBoundingClientRect().bottom)) / 2;
+            const topEl = document.elementFromPoint(cx, cy);
+            const textOnTop = topEl && (t.contains(topEl) || topEl.contains(t));
+            add(textOnTop ? 'WARN' : 'ERROR', (textOnTop ? 'tekst leży na obrazku: ' : 'obrazek zasłania tekst: ') + desc(im), t);
+            break;
+          }
+        }
+      }
       // 9. empty canvas edges vs content (page scroll)
       if (document.documentElement.scrollHeight > H + 2 || document.documentElement.scrollWidth > W + 2) add('ERROR', `treść większa niż kadr (${document.documentElement.scrollWidth}×${document.documentElement.scrollHeight} > ${W}×${H})`, document.body);
       return out;
     }, { W, H, safe: fmt.safe, SCALE });
     const uniq = [...new Map(issues.map(i => [i.lvl + i.msg + i.el, i])).values()];
     const e = uniq.filter(i => i.lvl == 'ERROR').length; errors += e;
-    console.log(`${e ? '✗' : '✓'} ${path.basename(f)} [${fmtKey} ${W}×${H}@${SCALE}x] ${e} błędów, ${uniq.length - e} ostrzeżeń`);
+    console.log(`${e ? '✗' : '✓'} ${path.relative(process.cwd(), f)} [${fmtKey} ${W}×${H}@${SCALE}x] ${e} błędów, ${uniq.length - e} ostrzeżeń`);
     for (const i of uniq) console.log(`   ${i.lvl}: ${i.msg} — ${i.el}`);
     await p.close();
   }
