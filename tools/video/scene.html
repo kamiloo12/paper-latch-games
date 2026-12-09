@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Atkinson Hyperlegible',sans-serif;color:#3A2A1F;background:radial-gradient(1.6px 1.6px at 8% 10%,#fff0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 80% 6%,#fff0 50%,transparent 51%),radial-gradient(1.4px 1.4px at 92% 55%,#fff0 50%,transparent 51%),radial-gradient(1.2px 1.2px at 12% 70%,#fff0 50%,transparent 51%),radial-gradient(800px 600px at 90% 0%,rgba(143,176,136,.22),transparent 60%),radial-gradient(800px 700px at 0% 100%,rgba(169,207,230,.5),transparent 60%),linear-gradient(165deg,#F3E9D9,#FAF3E7 70%)}
+.cap{position:absolute;left:70px;right:70px;top:265px;display:grid;gap:14px;justify-items:center;text-align:center;z-index:20}
+.chip{font:700 28px 'Atkinson Hyperlegible';letter-spacing:.16em;text-transform:uppercase;color:#FAF3E7;background:linear-gradient(145deg,#B57A47,#8A5530);padding:8px 22px;border-radius:999px}
+.t{font:800 80px/1.02 'Bricolage Grotesque';letter-spacing:-.02em;text-shadow:0 6px 30px rgba(90,60,35,.22)}.t .g{color:#9A6336}
+.s{font-size:32px;color:#6B5848}
+.viewport{position:absolute;left:0;right:0;top:600px;height:820px;overflow:visible;z-index:5}
+.pg{position:absolute;left:50%;top:0;width:580px;margin-left:-290px;background:#fff;border-radius:14px;box-shadow:0 30px 80px rgba(90,60,35,.22);opacity:0}
+.pg img{width:100%;display:block;border-radius:14px}
+.phone{position:absolute;left:320px;top:578px;width:440px;border-radius:52px;padding:14px;background:linear-gradient(160deg,#6B4A33,#3F2B1E);box-shadow:0 50px 110px rgba(90,60,35,.22),inset 0 0 0 2px rgba(255,255,255,.1);opacity:0;z-index:6}
+.screen{width:412px;height:832px;border-radius:40px;overflow:hidden;background:#FAF3E7}
+iframe{width:390px;height:788px;border:0;transform:scale(1.0564);transform-origin:0 0}
+.bottom{position:absolute;left:0;right:0;bottom:90px;display:none;justify-content:center;align-items:center;gap:16px;font:400 32px Bungee;color:#9A6336;z-index:20}
+.seal{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#B57A47,#8A5530)}
+.url{font:700 32px 'Atkinson Hyperlegible';color:#3A2A1F}
+.end{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(255,251,244,.94);opacity:0;z-index:30}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:25;pointer-events:none}
+</style></head><body>
+<div class="cap"><span class="chip" id="chip" style="visibility:hidden"></span><div class="t" id="t"></div><div class="s" id="s"></div></div>
+<div class="viewport" id="vp"></div>
+<div class="phone" id="phone"><div class="screen"><iframe id="f"></iframe></div></div>
+<div class="flash" id="flash"></div>
+<div class="bottom"><span class="seal"></span>PAPER LATCH GAMES<span class="url">· playpaperlatch.com</span></div>
+<div class="end" id="end"><div style="display:grid;gap:26px;justify-items:center;padding:0 80px"><span class="chip" id="ek"></span><div class="t" id="et"></div><div class="s" id="es"></div><div style="display:flex;gap:16px;align-items:center;font:400 36px Bungee;color:#9A6336;margin-top:30px"><span class="seal"></span>PAPER LATCH GAMES</div><div class="url">playpaperlatch.com</div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+window.caption=(chip,t,s)=>{const c=$('chip');c.style.visibility=chip?'visible':'hidden';c.textContent=chip||'';$('t').innerHTML=t;$('s').textContent=s||'';
+  $('t').animate([{transform:'scale(.82)',opacity:0},{transform:'scale(1.04)',opacity:1,offset:.7},{transform:'scale(1)',opacity:1}],{duration:320,easing:'ease-out'});
+  c.animate([{transform:'translateY(-20px)',opacity:0},{transform:'none',opacity:1}],{duration:260});};
+let cur=null;
+window.page=(src,ox,oy,dur,dir,sc)=>{sc=Math.min(sc||1.04,1.04);const vp=$('vp');const el=document.createElement('div');el.className='pg';el.innerHTML='<img src="'+src+'">';vp.appendChild(el);
+  el.style.transformOrigin='50% 50%';
+  const from=dir>0?'translateX(110%) rotate(6deg)':'translateX(-110%) rotate(-6deg)';
+  el.animate([{transform:from+' scale(1)',opacity:1},{transform:'translateX(0) rotate(0) scale(1)',opacity:1,offset:.22},{transform:'translateX(0) rotate(0) scale('+sc+')',opacity:1}],{duration:dur,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});
+  if(cur){const o=cur;o.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'});setTimeout(()=>o.remove(),300)}cur=el;
+  $('flash').animate([{opacity:.25},{opacity:0}],{duration:180});};
+window.phoneOn=()=>{if(cur){cur.animate([{opacity:1},{opacity:0}],{duration:250,fill:'forwards'})}$('phone').animate([{transform:'translateY(300px) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:450,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'});};
+window.endcard=(k,t,s)=>{$('ek').textContent=k;$('et').innerHTML=t;$('es').textContent=s;$('end').animate([{opacity:0},{opacity:1}],{duration:350,fill:'forwards'});};
+</script></body></html>

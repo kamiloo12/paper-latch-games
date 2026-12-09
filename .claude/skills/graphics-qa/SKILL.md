@@ -31,7 +31,7 @@ Skrypty: `.claude/skills/graphics-qa/scripts/` (w repo paper-latch-games). Forma
 
 Wideo (rolki/TikTok/Etsy): wyciągam min. 6 klatek z każdego filmu (8%, 25%, 42%, 58%, 75%, 92% długości)
 `ffmpeg -ss T -i v.mp4 -frames:v 1 f.png` i puszczam przez krok 2 z formatem `reel` (`--bleed` dla nagrań z kamery).
-Szablon scen wideo: `scratchpad/srv/plg/v2.html` – strona gry 580 px szer. (cała, bez zoomu), napisy od y=265, treść 580–1440, nic ważnego pod 1440 ani w prawym pasie 930+.
+Szablon scen wideo: `tools/video/scene.html` (render: `tools/video/render.sh`, opis w `tools/video/README.md`) – strona gry 580 px szer. (cała, bez zoomu), napisy od y=265, treść 580–1440, nic ważnego pod 1440 ani w prawym pasie 930+.
 
 ## Krok 1 – kontrola układu HTML (gdy grafika jest renderowana z HTML)
 
