@@ -74,7 +74,7 @@ const CLUB_ACTION = "https://assets.mailerlite.com/jsonp/2859307/forms/206410421
     try {
       const r = await fetch(CLUB_ACTION, { method: "POST", body });
       if (!r.ok) throw 0;
-      f.innerHTML = "<h2>Bijna klaar!</h2><p class=\"sub\">Kijk in je inbox en klik op de bevestigingslink om lid te worden. Op het spel hoef je niet te wachten – hier is het:</p><p class=\"row\"><a class=\"btn gold\" href=\"../../downloads/PapegaaiPickles-GRATIS-A4-NL.pdf\" download>Download het gratis spel (A4)</a> <a class=\"btn line\" href=\"../../downloads/PapegaaiPickles-GRATIS-Letter-NL.pdf\" download>US Letter</a></p><p><a class=\"btn line\" href=\"../papegaai/\">Open het gratis slot</a></p>";
+      f.innerHTML = "<h2>Bijna klaar!</h2><p class=\"sub\">Kijk in je inbox en klik op de bevestigingslink om lid te worden (die ene mail is in het Engels: <b>Confirm subscription</b>). Op het spel hoef je niet te wachten – hier is het:</p><p class=\"row\"><a class=\"btn gold\" href=\"../../downloads/PapegaaiPickles-GRATIS-A4-NL.pdf\" download>Download het gratis spel (A4)</a> <a class=\"btn line\" href=\"../../downloads/PapegaaiPickles-GRATIS-Letter-NL.pdf\" download>US Letter</a></p><p><a class=\"btn line\" href=\"../papegaai/\">Open het gratis slot</a></p>";
     } catch (err) { msg.textContent = "Er ging iets mis. Probeer het over een minuut opnieuw."; msg.className = "msg bad"; }
   });
 })();
