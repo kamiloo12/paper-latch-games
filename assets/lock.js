@@ -24,15 +24,15 @@
       typeFirst: "Type a code first.", notQuite: "Not quite. Check your puzzle sheet and try again.",
       level: "Level", choose: "Choose your level", hints: "hints", changeLevel: "To change the level, reset the game.",
       sound: "Sound", voice: "Voice", on: "on", off: "off",
-      clubT: "Want another adventure, free?", clubP: "Join the Paper Latch Club: a free pirate escape room today and a new family puzzle every month.", clubB: "Get the free game",
-      clubT2: "Liked it? There's more, free.", clubP2: "Join the Paper Latch Club: a new free family puzzle every month, plus ideas for parties and rainy days.", clubB2: "Join the free club" },
+      clubT: "Want another adventure, free?", clubP: "Join the Paper Latch Club: a free pirate escape room today and a new free family game every month.", clubB: "Get the free game",
+      clubT2: "Liked it? There's more, free.", clubP2: "Join the Paper Latch Club: a new free family game every month, plus ideas for parties and rainy days.", clubB2: "Join the free club" },
     nl: { tryIt: "Probeer", hint: "Toon een hint", opensAfter: i => `Gaat open na slot ${i}.`, codeFor: t => `Code voor ${t}`,
       time: (lv, m, s, pen) => `${lv ? "Niveau " + lv + " · j" : "J"}ullie tijd: ${m} min ${s} s${pen ? " (met strafminuten voor hints)" : ""}.`,
       typeFirst: "Typ eerst een code.", notQuite: "Bijna! Kijk nog eens goed naar je puzzelblad en probeer het opnieuw.",
       level: "Niveau", choose: "Kies je niveau", hints: "hints", changeLevel: "Ander niveau? Begin het spel dan opnieuw.",
       sound: "Geluid", voice: "Stem", on: "aan", off: "uit",
-      clubT: "Nog een avontuur, gratis?", clubP: "Word lid van de Paper Latch Club: vandaag een gratis piraten-escaperoom en elke maand een nieuwe puzzel voor het hele gezin.", clubB: "Haal het gratis spel",
-      clubT2: "Leuk gevonden? Er is meer, gratis.", clubP2: "Word lid van de Paper Latch Club: elke maand een nieuwe gratis puzzel, plus ideeën voor feestjes en regenachtige dagen.", clubB2: "Word gratis lid" }
+      clubT: "Nog een avontuur, gratis?", clubP: "Word lid van de Paper Latch Club: vandaag een gratis piraten-escaperoom en elke maand een nieuw gratis spel voor het hele gezin.", clubB: "Haal het gratis spel",
+      clubT2: "Leuk gevonden? Er is meer, gratis.", clubP2: "Word lid van de Paper Latch Club: elke maand een nieuw gratis spel, plus ideeën voor feestjes en regenachtige dagen.", clubB2: "Word gratis lid" }
   }[LANG];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
