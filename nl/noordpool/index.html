@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Operatie Noordpool · Slot · Paper Latch Games</title>
+<meta name="description" content="Het slot voor Operatie Noordpool, een kerst-escaperoom om te printen voor het hele gezin, van Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../north-pole/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Kerst · escaperoom voor het gezin</span>
+    <h1>Operatie Noordpool</h1>
+    <p class="lede">De Hoofdelf sloot de sleutel van de slee op in een kist met vijf sloten en ging op vakantie. Los de papieren puzzels op, typ elke code hier en laat de slee vliegen voor middernacht.</p>
+    <ul class="facts"><li>6+ jaar</li><li>2–8 spelers</li><li>40–75 min</li><li>3 niveaus</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">5</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>De slee vliegt!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <p class="sub">Vul het diploma in en schrijf de tijd van jullie team erop.</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "north-pole-nl", lang: "nl", salt: "OPNP-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Leerling-elf", minutes: 75, hintPenalty: 0, note: "6–8 jaar. Met de hulpkaartjes." },
+    { id: "classic", name: "Sleeploeg", minutes: 60, hintPenalty: 0, note: "Gezinnen. Gratis hints.", default: true },
+    { id: "expert", name: "Hoofdelf", minutes: 40, hintPenalty: 3, note: "12+ en ouders. Hints kosten tijd." }
+  ],
+  locks: [
+    { title: "Het cadeaulabelslot", sub: "3 cijfers · envelop A", ph: "bijv. 123", numeric: true,
+      hash: "c93dc8d65abe3632c16b9e3c4244221699997271d7288eee30cfa2191b03267e",
+      hint: "Elk plaatje op de cadeaulabels staat voor één getal. Los eerst het label op met maar één soort plaatje.",
+      reveal: "Klik! Erin: een plattegrond van een stal met acht stallen en een briefje: „De rendieren staan altijd in dezelfde volgorde.” Open envelop B." },
+    { title: "Het stalslot", sub: "5 letters · envelop B", ph: "een woord",
+      hash: "8c183a3fcd67dae2b742ccda91637070db703ecb8eb8a5a81a364ac5bca53ae3",
+      hint: "Zet eerst de rendieren in hun stallen. Zoek dan de rendieren met een N in hun naam en lees de letters op de deuren boven hen, van links naar rechts.",
+      reveal: "Er komt een warme geur naar buiten. Onder het cacaoblik ligt een kaartje vol rijp. Open envelop C." },
+    { title: "Het vorstslot", sub: "6 letters · envelop C", ph: "een woord",
+      hash: "bf7e09303c24ccde161ca93ecf91d75322bee8b2b50fe6864dfc021a4c2c8072",
+      hint: "Zoek elk ijzig teken op de decodeerkaart. De letter op dezelfde plek is jouw letter. Een stip betekent het rooster met stippen.",
+      reveal: "Er valt iets uit de sneeuw: een opgerold kerstlied. Open envelop D." },
+    { title: "Het kerstliedslot", sub: "3 cijfers · envelop D", ph: "bijv. 123", numeric: true,
+      hash: "758690046eef1cfed327539f1553c8bd7547876542816b0a375130430bb25f97",
+      hint: "Tel alle cadeaus van alle twaalf dagen, niet alleen van dag twaalf. De tabel op het blad helpt.",
+      reveal: "Het laatste doosje kraakt open. Erin zitten de dorpskaart en het vliegplan van de Hoofdelf. Open envelop E." },
+    { title: "Het sleeslot", sub: "9 letters · envelop E", ph: "het laatste woord",
+      hash: "679423c34230051117f2f472f18d8ef7bd9faa53bf8c69d83a33d2fd9dbf77a4",
+      hint: "De veilige plekken op de kaart zijn genoemd naar jullie vier eerdere antwoorden. Vlieg ertussen in de volgorde van het vliegplan en schrijf de letters op de sterren langs elk pad op.",
+      reveal: "De sleutel van de slee draait om. Over de hele Noordpool klinken belletjes." }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "north-pole", lang: "nl" });</script>
+</body>
+</html>
