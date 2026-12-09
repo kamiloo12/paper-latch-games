@@ -37,12 +37,13 @@ const W = Math.round(fmt.size[0] / SCALE), H = Math.round(fmt.size[1] / SCALE);
       const ownText = el => [...el.childNodes].some(n => n.nodeType == 3 && n.textContent.trim());
       const content = all.filter(el => el.tagName == 'IMG' || el.tagName == 'svg' || ownText(el));
       const texts = content.filter(ownText);
+      const tbox = el => { let L=1e9,T=1e9,R=-1e9,B=-1e9; for (const n of el.childNodes) if (n.nodeType==3 && n.textContent.trim()) { const rg=document.createRange(); rg.selectNodeContents(n); for (const q of rg.getClientRects()) { L=Math.min(L,q.left);T=Math.min(T,q.top);R=Math.max(R,q.right);B=Math.max(B,q.bottom);} } return L<R ? {left:L,top:T,right:R,bottom:B,width:R-L,height:B-T} : el.getBoundingClientRect(); };
       const footer = document.querySelector('.foot,[data-qa="footer"]');
       const fr = footer && footer.getBoundingClientRect();
       const canvas = { left: 0, top: 0, right: W, bottom: H };
       for (const el of content) {
         if (footer && footer.contains(el)) continue;
-        const r = el.getBoundingClientRect(); if (area(r) < 4) continue;
+        const r = ownText(el) ? tbox(el) : el.getBoundingClientRect(); if (area(r) < 4) continue;
         const isB = bleed(el);
         // 1. off canvas
         const onCanvas = area(inter(r, canvas)) / area(r);
@@ -57,6 +58,7 @@ const W = Math.round(fmt.size[0] / SCALE), H = Math.round(fmt.size[1] / SCALE);
         if (!isB && shown < 0.97) add('ERROR', `przycięte przez kontener (widać ${Math.round(shown * 100)}%)`, el);
         // 3. overlaps footer
         if (fr && area(inter(r, fr)) > 6 && !isB) add('ERROR', 'nachodzi na stopkę', el);
+        if (!ownText(el) && !isB && safe.bottom && r.bottom > H * (1 - safe.bottom) + 4) add('WARN', 'obrazek schodzi w dolną strefę UI (pole odpowiedzi / podpis)', el);
         // 4. safe zones (text only – UI overlays)
         if (ownText(el)) {
           if (safe.top && r.top < H * safe.top) add('ERROR', `tekst w górnej strefie UI (<${Math.round(safe.top * 100)}% wysokości)`, el);
@@ -77,14 +79,14 @@ const W = Math.round(fmt.size[0] / SCALE), H = Math.round(fmt.size[1] / SCALE);
       // 8. text-on-text collisions
       for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
         const a = texts[i], c = texts[j]; if (a.contains(c) || c.contains(a)) continue;
-        const ov = area(inter(a.getBoundingClientRect(), c.getBoundingClientRect()));
-        if (ov > 0.15 * Math.min(area(a.getBoundingClientRect()), area(c.getBoundingClientRect()))) add('ERROR', 'tekst nachodzi na inny tekst: ' + desc(c), a);
+        const ov = area(inter(tbox(a), tbox(c)));
+        if (ov > 0.15 * Math.min(area(tbox(a)), area(tbox(c)))) add('ERROR', 'tekst nachodzi na inny tekst: ' + desc(c), a);
       }
       // 8b. image/phone/page covering text (e.g. phone over the logo). Opt-out: data-qa="overlay" on the text.
       const imgs = content.filter(el => el.tagName == 'IMG' || el.tagName == 'svg');
       for (const t of texts) {
         if (t.closest('[data-qa="overlay"]')) continue;
-        const tr = t.getBoundingClientRect(), ta = area(tr); if (ta < 4) continue;
+        const tr = tbox(t), ta = area(tr); if (ta < 4) continue;
         for (const im of imgs) {
           if (im.contains(t) || t.contains(im)) continue;
           const box = (im.closest('.phone,.page') || im);

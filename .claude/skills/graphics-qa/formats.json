@@ -1,15 +1,239 @@
 {
-  "_doc": "Canvas formats. size = final pixels. safe = zones (fractions of height/width) where platform UI covers the image; key text must stay out. crops = alternate views platforms cut from the image (e.g. reel cover shown 4:5 / 3:4 in grid).",
-  "ig-post":     {"size": [1080, 1350], "label": "Instagram post / karuzela 4:5", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.04}, "crops": {"siatka profilu 3:4": [3, 4]}},
-  "ig-square":   {"size": [1080, 1080], "label": "Instagram post 1:1", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.04}, "crops": {}},
-  "ig-story":    {"size": [1080, 1920], "label": "Instagram/FB relacja 9:16", "safe": {"top": 0.13, "bottom": 0.20, "side": 0.06}, "crops": {}},
-  "reel":        {"size": [1080, 1920], "label": "Rolka / TikTok / Short 9:16", "safe": {"top": 0.13, "bottom": 0.25, "side": 0.06, "right": 0.14}, "crops": {"podgląd w feedzie 4:5": [4, 5], "siatka profilu 3:4": [3, 4]}},
-  "reel-cover":  {"size": [1080, 1920], "label": "Okładka rolki", "safe": {"top": 0.13, "bottom": 0.20, "side": 0.06}, "crops": {"siatka profilu 3:4": [3, 4], "feed 4:5": [4, 5]}},
-  "highlight":   {"size": [1080, 1920], "label": "Okładka wyróżnionej relacji (koło w środku)", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.0}, "crops": {"koło 1:1": [1, 1]}},
-  "pin":         {"size": [1000, 1500], "label": "Pinterest pin 2:3", "safe": {"top": 0.0, "bottom": 0.08, "side": 0.04}, "crops": {}},
-  "fb-post":     {"size": [1080, 1350], "label": "Facebook post 4:5", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.04}, "crops": {"feed desktop 1:1": [1, 1]}},
-  "fb-cover":    {"size": [1640, 624], "label": "Facebook okładka strony", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.13}, "crops": {"mobile 16:9 (środek)": [16, 9]}},
-  "etsy-listing":{"size": [2700, 2025], "label": "Etsy zdjęcie oferty 4:3", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.03}, "crops": {"miniatura Etsy 1:1": [1, 1]}},
-  "etsy-banner": {"size": [3360, 840], "label": "Etsy baner sklepu", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.1}, "crops": {}},
-  "avatar":      {"size": [1080, 1080], "label": "Zdjęcie profilowe (koło)", "safe": {"top": 0.0, "bottom": 0.0, "side": 0.0}, "crops": {"koło 1:1": [1, 1]}}
+ "_doc": "Canvas formats. size = final pixels. safe = zones (fractions of height/width) where platform UI covers the image; key text must stay out. crops = alternate views platforms cut from the image (e.g. reel cover shown 4:5 / 3:4 in grid).",
+ "ig-post": {
+  "size": [
+   1080,
+   1350
+  ],
+  "label": "Instagram post / karuzela 4:5",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.04
+  },
+  "crops": {
+   "siatka profilu 3:4": [
+    3,
+    4
+   ]
+  }
+ },
+ "ig-square": {
+  "size": [
+   1080,
+   1080
+  ],
+  "label": "Instagram post 1:1",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.04
+  },
+  "crops": {}
+ },
+ "ig-story": {
+  "size": [
+   1080,
+   1920
+  ],
+  "label": "Instagram/FB relacja 9:16",
+  "safe": {
+   "top": 0.13,
+   "bottom": 0.2,
+   "side": 0.06
+  },
+  "crops": {}
+ },
+ "reel": {
+  "size": [
+   1080,
+   1920
+  ],
+  "label": "Rolka / TikTok / Short 9:16",
+  "safe": {
+   "top": 0.13,
+   "bottom": 0.25,
+   "side": 0.06,
+   "right": 0.14
+  },
+  "crops": {
+   "podgląd w feedzie 4:5": [
+    4,
+    5
+   ],
+   "siatka profilu 3:4": [
+    3,
+    4
+   ]
+  }
+ },
+ "reel-cover": {
+  "size": [
+   1080,
+   1920
+  ],
+  "label": "Okładka rolki",
+  "safe": {
+   "top": 0.13,
+   "bottom": 0.2,
+   "side": 0.06
+  },
+  "crops": {
+   "siatka profilu 3:4": [
+    3,
+    4
+   ],
+   "feed 4:5": [
+    4,
+    5
+   ]
+  }
+ },
+ "highlight": {
+  "size": [
+   1080,
+   1920
+  ],
+  "label": "Okładka wyróżnionej relacji (koło w środku)",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.0
+  },
+  "crops": {
+   "koło 1:1": [
+    1,
+    1
+   ]
+  }
+ },
+ "pin": {
+  "size": [
+   1000,
+   1500
+  ],
+  "label": "Pinterest pin 2:3",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.08,
+   "side": 0.04
+  },
+  "crops": {}
+ },
+ "fb-post": {
+  "size": [
+   1080,
+   1350
+  ],
+  "label": "Facebook post 4:5",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.04
+  },
+  "crops": {
+   "feed desktop 1:1": [
+    1,
+    1
+   ]
+  }
+ },
+ "fb-cover": {
+  "size": [
+   1640,
+   624
+  ],
+  "label": "Facebook okładka strony",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.13
+  },
+  "crops": {
+   "mobile 16:9 (środek)": [
+    16,
+    9
+   ]
+  }
+ },
+ "etsy-listing": {
+  "size": [
+   2700,
+   2025
+  ],
+  "label": "Etsy zdjęcie oferty 4:3",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.03
+  },
+  "crops": {
+   "miniatura Etsy 1:1": [
+    1,
+    1
+   ]
+  }
+ },
+ "etsy-banner": {
+  "size": [
+   3360,
+   840
+  ],
+  "label": "Etsy baner sklepu",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.1
+  },
+  "crops": {}
+ },
+ "avatar": {
+  "size": [
+   1080,
+   1080
+  ],
+  "label": "Zdjęcie profilowe (koło)",
+  "safe": {
+   "top": 0.0,
+   "bottom": 0.0,
+   "side": 0.0
+  },
+  "crops": {
+   "koło 1:1": [
+    1,
+    1
+   ]
+  }
+ },
+ "etsy-banner-mini": {
+  "size": [
+   1200,
+   160
+  ],
+  "label": "Etsy mini baner",
+  "safe": {
+   "top": 0,
+   "bottom": 0,
+   "side": 0.05
+  },
+  "crops": {}
+ },
+ "etsy-icon": {
+  "size": [
+   1000,
+   1000
+  ],
+  "label": "Etsy ikona sklepu (koło)",
+  "safe": {
+   "top": 0,
+   "bottom": 0,
+   "side": 0
+  },
+  "crops": {
+   "koło 1:1": [
+    1,
+    1
+   ]
+  }
+ }
 }
