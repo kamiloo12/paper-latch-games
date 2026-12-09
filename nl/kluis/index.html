@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De verjaardagskluis · Slot · Paper Latch Games</title>
+<meta name="description" content="Het slot voor De verjaardagskluis, een escaperoom om te printen voor kinderfeestjes, van Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../birthday-vault/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Kinderfeestje · escaperoom voor kinderen</span>
+    <h1>De verjaardagskluis</h1>
+    <p class="lede">De Grote Riddlini sloot alle verjaardagscadeaus op in zijn kluis met vijf toversloten. Los de papieren puzzels op, typ elke code hier en haal de cadeaus terug voordat de kaarsjes opgebrand zijn.</p>
+    <ul class="facts"><li>6–12 jaar</li><li>3–12 spelers</li><li>30–60 min</li><li>3 niveaus</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">5</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Hartelijk gefeliciteerd!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <p class="sub">Vul het diploma in en vier het met het eerste stuk taart!</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "birthday-vault-nl", lang: "nl", salt: "BDV-", minutes: 45,
+  levels: [
+    { id: "easy", name: "Feestbeginner", minutes: 60, hintPenalty: 0, note: "6–8 jaar. Met de hulpkaartjes." },
+    { id: "classic", name: "Feestploeg", minutes: 45, hintPenalty: 0, note: "8–12 jaar. Gratis hints.", default: true },
+    { id: "expert", name: "Kluismeester", minutes: 30, hintPenalty: 3, note: "12+ en ouders. Hints kosten tijd." }
+  ],
+  locks: [
+    { title: "Het feesttafelslot", sub: "3 cijfers · envelop A", ph: "bijv. 123", numeric: true,
+      hash: "2cabd91be8d806e765cc69f0267ab65ba12ef4c1cb686b98d4b3fdc33b1fbf6f",
+      hint: "Tel alleen wat op de kaarsjeskaart staat, in die volgorde: eerst de cupcakes, dan de feesthoedjes, dan de ballonnen.",
+      reveal: "Klik! Een wolkje glitter. Erin: vijf verjaardagskaarsjes met getallen erop. Open envelop B." },
+    { title: "Het kaarsjesslot", sub: "5 letters · envelop B", ph: "een woord",
+      hash: "51e4b07e01d47450f400b4e95c5d67ce35bffd341ce0cb0d2ec854aad9cf154d",
+      hint: "Reken eerst elke som uit (3 + 3 = 6) en zoek dat getal op in de getallensleutel om de letter te vinden.",
+      reveal: "Tadaa! Achter het slot zit een briefje dat er… achterstevoren uitziet? Open envelop C." },
+    { title: "Het spiegelslot", sub: "8 letters · envelop C", ph: "een woord",
+      hash: "1c3f1ea9ba760420123a266c41c439f0a5322f2ced5a049be8f66c083705ab5c",
+      hint: "Houd de pagina tegen een licht raam en lees hem van de achterkant, of houd hem voor een spiegel.",
+      reveal: "Zoef! De kaarsjes gaan aan en laten een kronkeldoolhof zien. Open envelop D." },
+    { title: "Het doolhofslot", sub: "10 letters · envelop D", ph: "een woord",
+      hash: "d87eefcb862926e0bfcd75c27753524b03f1f7782ea3f4b6e38d5f59f3c63e95",
+      hint: "Er is maar één weg van START naar de kluis. Volg hem met een potlood en schrijf alleen de letters op die weg op.",
+      reveal: "VERRASSING! Nog één slot, met het laatste raadsel van Riddlini. Open envelop E." },
+    { title: "Het raadselslot", sub: "8 letters · envelop E", ph: "het antwoord",
+      hash: "f5348bdbad295085d634c9596f5caad3570e6ae2e83a823e697f04494955a523",
+      hint: "Dit vertel je als iemand vraagt hoe oud je bent. Het gaat elke verjaardag omhoog.",
+      reveal: "De kluis zwaait open: de cadeaus zijn terug! Hartelijk gefeliciteerd!" }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "birthday-vault", lang: "nl" });</script>
+</body>
+</html>
