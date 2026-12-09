@@ -26,6 +26,13 @@ window.PL_GAMES = [
     art: "newyear"
   },
   {
+    id: "holiday-bundle", path: null, status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632903728",
+    title: "Holiday Bundle: Christmas & New Year's Eve",
+    tagline: "Operation North Pole and The New Year's Countdown in one download. €15.95 instead of €19.90.",
+    ages: "2 escape rooms", players: "Ages 6+ and 8+", time: "3 levels each", season: "Best value · holidays",
+    art: "bundle"
+  },
+  {
     id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632875875",
     title: "The Birthday Vault",
     tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
@@ -46,11 +53,22 @@ window.PL_NL = {
   "pirate-treasure": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636092357", path: "schat/", title: "De schat van kapitein Tidewell", tagline: "Een piratenkapitein begroef haar schat achter vijf sloten. Vind hem voordat het vloed wordt.", ages: "6–12 jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Piratenfeest · het hele jaar" },
   "birthday-vault": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636091498", path: "kluis/", title: "De verjaardagskluis", tagline: "De Grote Riddlini sloot alle cadeaus op in zijn kluis. Alleen de feestgasten kunnen hem openen.", ages: "6–12 jaar", players: "3–12 spelers", time: "3 niveaus · 30–60 min", season: "Kinderfeestje · het hele jaar" },
   "new-year": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636090279", path: "oud-en-nieuw/", title: "Aftellen naar het nieuwe jaar", tagline: "De Klokkenmaker sloot de vuurwerkcode op in een kluis met vijf sloten. Kraak hem voor middernacht.", ages: "8+ jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Oud en Nieuw" },
+  "holiday-bundle": { status: "live", path: null, buyUrl: null, title: "Kerstpakket: Kerst en Oud en Nieuw", tagline: "Operatie Noordpool en Aftellen naar het Nieuwe Jaar in één download. € 15,95 in plaats van € 19,90.", ages: "2 escaperooms", players: "6+ en 8+ jaar", time: "elk 3 niveaus", season: "Voordeligst · feestdagen" },
   "north-pole": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636087125", path: "noordpool/", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
 };
 
 /* Inline SVG art, drawn in code so it scales and stays crisp. */
 window.PL_ART = {
+  bundle: `<svg viewBox="0 0 320 180" aria-hidden="true">
+    <rect width="160" height="180" fill="#D7E8F1"/><rect x="160" width="160" height="180" fill="#E7EFE2"/>
+    <g fill="#fff"><circle cx="30" cy="30" r="2"/><circle cx="120" cy="22" r="1.6"/><circle cx="60" cy="60" r="1.8"/></g>
+    <path d="M0 146 Q80 128 160 144 V180 H0Z" fill="#fff"/>
+    <g transform="translate(52 44)"><path d="M28 0 L56 46 H40 L62 84 H-6 L16 46 H0Z" fill="#7FA478"/><rect x="23" y="84" width="10" height="14" fill="#8A5530"/><circle cx="28" cy="-4" r="6" fill="#E2A64B"/></g>
+    <g stroke="#E2A64B" stroke-width="3" stroke-linecap="round"><path d="M272 44 l0 -14 M272 44 l10 -10 M272 44 l14 0 M272 44 l10 10 M272 44 l0 14 M272 44 l-10 10 M272 44 l-14 0 M272 44 l-10 -10"/></g>
+    <circle cx="232" cy="104" r="42" fill="#FFFBF4" stroke="#8A5530" stroke-width="6"/>
+    <g stroke="#3A2A1F" stroke-width="5" stroke-linecap="round"><path d="M232 104 V76"/><path d="M232 104 L246 114"/></g><circle cx="232" cy="104" r="5" fill="#B5502F"/>
+    <rect x="132" y="70" width="56" height="40" rx="9" fill="#B57A47" stroke="#8A5530" stroke-width="3"/><path d="M146 72 V62 a14 14 0 0 1 28 0 V72" fill="none" stroke="#8A5530" stroke-width="6" stroke-linecap="round"/><circle cx="160" cy="88" r="5" fill="#FFF7EC"/>
+  </svg>`,
   quiz: `<svg viewBox="0 0 320 180" aria-hidden="true">
     <rect width="320" height="180" fill="#F3E6D2"/>
     <rect y="132" width="320" height="48" fill="#E2CDB0"/>
@@ -124,7 +142,7 @@ window.PL_renderGames = function (el, opts) {
     const buy = g.buyUrl
       ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">${L.buy}</a>`
       : `<span class="btn muted" aria-disabled="true">${live ? L.etsySoon : L.soon}</span>`;
-    const lock = live ? `<a class="btn line" href="${base}${g.path}">${esc(g.lockLabel || L.open)}</a>` : "";
+    const lock = live && g.path ? `<a class="btn line" href="${base}${g.path}">${esc(g.lockLabel || L.open)}</a>` : "";
     return `<article class="card${live ? "" : " is-soon"}">
       <div class="card-art">${window.PL_ART[g.art] || ""}${live ? "" : `<span class="ribbon">${L.ribbon}</span>`}</div>
       <div class="card-body">
