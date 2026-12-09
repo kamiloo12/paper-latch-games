@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aftellen naar het nieuwe jaar · Slot · Paper Latch Games</title>
+<meta name="description" content="Het slot voor Aftellen naar het nieuwe jaar, een escaperoom om te printen voor oudejaarsavond, van Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../new-year/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Oudejaarsavond · escaperoom</span>
+    <h1>Aftellen naar het nieuwe jaar</h1>
+    <p class="lede">De Klokkenmaker sloot de startcode van het vuurwerk op in een kluis met vijf sloten. Los de papieren puzzels op, typ elke code hier en steek het vuurwerk af voor middernacht.</p>
+    <ul class="facts"><li>8+ jaar</li><li>2–10 spelers</li><li>40–75 min</li><li>3 niveaus</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">5</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Gelukkig nieuwjaar!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <p class="sub">Vul het diploma in en schrijf de tijd van jullie team erop.</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "new-year-nl", lang: "nl", salt: "NYCD-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Feestgast", minutes: 75, hintPenalty: 0, note: "8–10 jaar. Met de hulpkaartjes." },
+    { id: "classic", name: "Aftelploeg", minutes: 60, hintPenalty: 0, note: "Gezin en vrienden. Gratis hints.", default: true },
+    { id: "expert", name: "Middernachtmeester", minutes: 40, hintPenalty: 3, note: "12+ en ouders. Hints kosten tijd." }
+  ],
+  locks: [
+    { title: "Het raketslot", sub: "3 cijfers · envelop A", ph: "bijv. 123", numeric: true,
+      hash: "8908fd85051ef5accc69d056fe79cdab52bbb40ac9aeb39078b1a77b4c3c4ea3",
+      hint: "Elke raketrij heeft een eigen regel: de rode rij verdubbelt, de blauwe rij telt de twee vorige raketten op. Gebruik daarna alleen het LAATSTE cijfer van elk ontbrekend getal.",
+      reveal: "Zoef! De eerste grendel schuift open. Erachter: de gastenlijst van het feest van de Klokkenmaker. Open envelop B." },
+    { title: "Het gastenslot", sub: "een naam · envelop B", ph: "een naam",
+      hash: "0a5856a8f4aec1e502b3b9cc9beec139bbc04523d53672e15a96a0f5f5a3b49f",
+      hint: "Begin met wie wanneer kwam: Ben om 20 uur, Lily om 23 uur. De taart kwam om 21 uur. Volg dan de sterretjes.",
+      reveal: "Goed zo! Onder de feesttafel zit een briefje in een vreemde code en een papieren wiel. Open envelop C." },
+    { title: "Het codewielslot", sub: "8 letters · envelop C", ph: "een woord",
+      hash: "49c0ee45bc93ed5a484171b1da4b2a74206e04013834a06a7302bb10d4e1f30f",
+      hint: "De klok vertelt hoeveel stappen je terug moet. Draai het kleine wiel zo dat de A onder de D van het grote wiel staat en lees: grote letter → kleine letter.",
+      reveal: "Poef! Overal confetti. Op de kluisdeur verschijnt een berijpt lijstje met goede voornemens. Open envelop D." },
+    { title: "Het voornemensslot", sub: "5 letters · envelop D", ph: "een woord",
+      hash: "bf5808c83aada56ed095daa22c98a0a325b9b5285e49f830cfd3987bec7931c9",
+      hint: "In elke regel ontbreekt precies één letter. Regel 1 is „Elke dag meer water drinken”. Lees de ontbrekende letters van boven naar beneden.",
+      reveal: "Proost! De laatste deur kraakt. Erop: een aftelrijtje van 8 tot 1. Open envelop E." },
+    { title: "Het startslot", sub: "8 letters · envelop E", ph: "het startwoord",
+      hash: "0e244d0cee02d81d17cf0584e6a1952fd573a581436a1f0f7f4c31d5bc3145b9",
+      hint: "Beantwoord elke vraag en lees dan alleen de eerste letters van je antwoorden, van 8 tot en met 1.",
+      reveal: "3… 2… 1… BOEM! Het vuurwerk kleurt de lucht. Gelukkig nieuwjaar!" }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "new-year", lang: "nl" });</script>
+</body>
+</html>
