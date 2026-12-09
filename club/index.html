@@ -60,7 +60,7 @@
 </div>
 <script>
 /* Paper Latch Club signup. Set CLUB_ACTION to the MailerLite form URL to switch the form on. */
-const CLUB_ACTION = "";
+const CLUB_ACTION = "https://assets.mailerlite.com/jsonp/2859307/forms/206410420727055586/subscribe";
 (function () {
   const f = document.getElementById("clubForm"), direct = document.getElementById("clubDirect"), msg = document.getElementById("clubMsg");
   if (!CLUB_ACTION) return;
@@ -74,7 +74,7 @@ const CLUB_ACTION = "";
     try {
       const r = await fetch(CLUB_ACTION, { method: "POST", body });
       if (!r.ok) throw 0;
-      f.innerHTML = "<h2>Almost there!</h2><p class=\"sub\">Check your inbox and click the confirmation link. Then Pickles' game is on its way.</p>";
+      f.innerHTML = "<h2>Almost there!</h2><p class=\"sub\">Check your inbox and click the confirmation link to join the club. No need to wait for the game – here it is:</p><p class=\"row\"><a class=\"btn gold\" href=\"../downloads/PicklesLostKey-FREE-A4.pdf\" download>Download the free game (A4)</a> <a class=\"btn line\" href=\"../downloads/PicklesLostKey-FREE-Letter.pdf\" download>US Letter</a></p><p><a class=\"btn line\" href=\"../free-pirate/\">Open the free lock</a></p>";
     } catch (err) { msg.textContent = "Something went wrong. Please try again in a minute."; msg.className = "msg bad"; }
   });
 })();
