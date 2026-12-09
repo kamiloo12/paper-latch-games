@@ -3,7 +3,7 @@
    status: "live" (lock page exists) or "soon". buyUrl: Etsy listing, or null until it is listed. */
 window.PL_GAMES = [
   {
-    id: "north-pole", path: "north-pole/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632503320/kerst-escape-room-voor-kinderen-en",
+    id: "north-pole", path: "north-pole/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632503320",
     title: "Operation North Pole",
     tagline: "The Head Elf locked the sleigh key in a five-lock chest. Get the sleigh flying before midnight.",
     ages: "Ages 6+", players: "2–8 players", time: "3 levels · 40–75 min", season: "Christmas",
@@ -19,21 +19,21 @@ window.PL_GAMES = [
   }
 ,
   {
-    id: "new-year", path: "new-year/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632872135/escape-room-voor-oudejaarsavond",
+    id: "new-year", path: "new-year/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632872135",
     title: "The New Year's Countdown",
     tagline: "The Clockmaker locked the fireworks launch code in a five-lock vault. Crack it before midnight.",
     ages: "Ages 8+", players: "2–10 players", time: "3 levels · 40–75 min", season: "New Year's Eve",
     art: "newyear"
   },
   {
-    id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632875875/escape-room-voor-kinderfeestjes",
+    id: "birthday-vault", path: "birthday-vault/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4632875875",
     title: "The Birthday Vault",
     tagline: "The Great Riddlini locked the birthday presents in his vault. Only the party guests can open it.",
     ages: "Ages 6–12", players: "3–12 players", time: "3 levels · 30–60 min", season: "Birthday party · all year",
     art: "birthday"
   },
   {
-    id: "pirate-treasure", path: "pirate-treasure/", status: "live", buyUrl: null,
+    id: "pirate-treasure", path: "pirate-treasure/", status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4635966789",
     title: "Captain Tidewell's Treasure",
     tagline: "A pirate captain buried her treasure behind five locks. Find it before the tide comes in.",
     ages: "Ages 6–12", players: "2–10 players", time: "3 levels · 40–75 min", season: "Pirate party · all year",
@@ -43,10 +43,10 @@ window.PL_GAMES = [
 
 /* Dutch texts per game. A game with nl.status "live" has a Dutch lock page at nl.path (relative to /nl/). */
 window.PL_NL = {
-  "pirate-treasure": { status: "live", path: "schat/", title: "De schat van kapitein Tidewell", tagline: "Een piratenkapitein begroef haar schat achter vijf sloten. Vind hem voordat het vloed wordt.", ages: "6–12 jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Piratenfeest · het hele jaar" },
-  "birthday-vault": { status: "live", path: "kluis/", title: "De verjaardagskluis", tagline: "De Grote Riddlini sloot alle cadeaus op in zijn kluis. Alleen de feestgasten kunnen hem openen.", ages: "6–12 jaar", players: "3–12 spelers", time: "3 niveaus · 30–60 min", season: "Kinderfeestje · het hele jaar" },
-  "new-year": { status: "live", path: "oud-en-nieuw/", title: "Aftellen naar het nieuwe jaar", tagline: "De Klokkenmaker sloot de vuurwerkcode op in een kluis met vijf sloten. Kraak hem voor middernacht.", ages: "8+ jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Oud en Nieuw" },
-  "north-pole": { status: "live", path: "noordpool/", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
+  "pirate-treasure": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636092357", path: "schat/", title: "De schat van kapitein Tidewell", tagline: "Een piratenkapitein begroef haar schat achter vijf sloten. Vind hem voordat het vloed wordt.", ages: "6–12 jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Piratenfeest · het hele jaar" },
+  "birthday-vault": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636091498", path: "kluis/", title: "De verjaardagskluis", tagline: "De Grote Riddlini sloot alle cadeaus op in zijn kluis. Alleen de feestgasten kunnen hem openen.", ages: "6–12 jaar", players: "3–12 spelers", time: "3 niveaus · 30–60 min", season: "Kinderfeestje · het hele jaar" },
+  "new-year": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636090279", path: "oud-en-nieuw/", title: "Aftellen naar het nieuwe jaar", tagline: "De Klokkenmaker sloot de vuurwerkcode op in een kluis met vijf sloten. Kraak hem voor middernacht.", ages: "8+ jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Oud en Nieuw" },
+  "north-pole": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4636087125", path: "noordpool/", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
 };
 
 /* Inline SVG art, drawn in code so it scales and stays crisp. */
