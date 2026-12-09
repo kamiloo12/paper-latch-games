@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De schat van kapitein Tidewell · Slot · Paper Latch Games</title>
+<meta name="description" content="Het slot voor De schat van kapitein Tidewell, een piraten-escaperoom om te printen voor kinderen, van Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../pirate-treasure/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Piratenschattenjacht · escaperoom voor kinderen</span>
+    <h1>De schat van kapitein Tidewell</h1>
+    <p class="lede">Kapitein Tidewell begroef haar schat op het Mango-eiland en deed vijf sloten op de kist. Los de papieren puzzels op, typ elke code hier en open de kist voordat het vloed wordt.</p>
+    <ul class="facts"><li>6–12 jaar</li><li>2–10 spelers</li><li>40–75 min</li><li>3 niveaus</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">60:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">5</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Schat gevonden!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <p class="sub">Vul het piratendiploma in en verdeel de schat, makkers!</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "pirate-treasure-nl", lang: "nl", salt: "PTT-", minutes: 60,
+  levels: [
+    { id: "easy", name: "Scheepsmaatje", minutes: 75, hintPenalty: 0, note: "6–8 jaar. Met de hulpkaartjes." },
+    { id: "classic", name: "Piratenploeg", minutes: 60, hintPenalty: 0, note: "Gezinnen. Gratis hints.", default: true },
+    { id: "expert", name: "Kapitein", minutes: 40, hintPenalty: 3, note: "12+ en ouders. Hints kosten tijd." }
+  ],
+  locks: [
+    { title: "Het weegschaalslot", sub: "3 cijfers · envelop A", ph: "bijv. 123", numeric: true,
+      hash: "71122023ce8e715563bc4bc8ec6e4601376252ddd3312181f6927f323e6dd6e0",
+      hint: "Twee tonnen wegen 8, dus één ton weegt 4. Het anker weegt één ton plus 3. De kist weegt één anker plus 2. Schrijf ze in de volgorde van het label.",
+      reveal: "Klonk! Het eerste slot valt in het zand. Eraan vast: een bundel seinvlaggen. Open envelop B." },
+    { title: "Het vlaggenslot", sub: "5 letters · envelop B", ph: "een woord",
+      hash: "501a9b2da834657d0b5063cb0eeae8c4884a5cac7422614a54139e8ce078ffee",
+      hint: "Zoek elke vlag aan de lijn van het schip op in het codeboek, één voor één, van links naar rechts.",
+      reveal: "Ai ai, kapitein! Maar kijk, papegaai Pickles heeft het volgende briefje verscheurd… Open envelop C." },
+    { title: "Het briefjesslot", sub: "6 letters · envelop C", ph: "een woord",
+      hash: "7043316ad5a9d49f79779b050aeb23990303c0219239efc4de7f083480700d04",
+      hint: "Tel de kleine ankertjes onderaan elke strook: leg 1 anker eerst, dan 2, 3 en 4. Lees nu het briefje.",
+      reveal: "Plons! Een golf spoelt een oude kaart van het Mango-eiland aan. Open envelop D." },
+    { title: "Het kaartslot", sub: "8 letters · envelop D", ph: "een woord",
+      hash: "b26ddc8f0eea448e2956f57af571a24e3c75faac31f0b27287bbea6ec0238f29",
+      hint: "Voor C3: zoek kolom C bovenaan en ga dan omlaag naar rij 3. Doe de vakjes in de volgorde van het lijstje.",
+      reveal: "Krrraa! Pickles vliegt naar de laatste aanwijzing: de kompasstappen van de kapitein. Open envelop E." },
+    { title: "Het kompasslot", sub: "3 cijfers · envelop E", ph: "bijv. 123", numeric: true,
+      hash: "f4e3b100d015f1c75eca631729818469de3fc7653082bf4d7d06791a0b623964",
+      hint: "Begin bij het wrak. Noord is omhoog, oost is rechts, zuid is omlaag. Tel één vakje per stap.",
+      reveal: "De kist kraakt open… overal gouden munten! Jullie hebben de schat van kapitein Tidewell gevonden!" }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "pirate-treasure", lang: "nl" });</script>
+</body>
+</html>
