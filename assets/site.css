@@ -185,3 +185,18 @@ button.ghost { background: transparent; color: var(--muted); border: 1px solid v
   .top nav { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { .shake { animation: none; } .card { transition: none; } .card:hover { transform:none; } }
+
+/* Paper Latch Club signup + simple text pages */
+.club-form { display: grid; gap: 8px; text-align: left; }
+.club-form label { font-weight: 700; font-size: .92rem; color: var(--muted); }
+.club-form input[type=email], .club-form input:not([type]) { width: 100%; font-size: 1.05rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+.club-form .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .9rem; line-height: 1.45; margin: 6px 0 4px; }
+.club-form .consent input { margin-top: 3px; width: 20px; height: 20px; flex: none; accent-color: var(--gold); }
+.ticks { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.ticks li { padding-left: 30px; position: relative; line-height: 1.5; color: var(--snow); }
+.ticks li:before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: #FFF7EC; font: 700 12px/20px var(--body); text-align: center; }
+.prose h2 { font-size: 1.25rem; margin: 22px 0 6px; }
+.prose p { line-height: 1.6; color: var(--snow); margin: 0 0 10px; }
+.club-cta { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--sage-soft); border: 1px solid rgba(95,138,87,.25); text-align: left; }
+.club-cta b { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.club-cta p { margin: 0 0 10px; color: var(--muted); }

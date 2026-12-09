@@ -301,6 +301,14 @@
       announceTime(left);
     }
   }
+  /* invite players to the free club when they finish */
+  (function () {
+    const fin = $("finale"); if (!fin || fin.querySelector(".club-cta")) return;
+    const base = (document.currentScript && document.currentScript.src || "").replace(/assets\/lock\.js.*$/, "") || "../";
+    const d = document.createElement("div"); d.className = "club-cta";
+    d.innerHTML = `<b>${G.id === "free-pirate" ? "Liked it? There's more, free." : "Want another adventure, free?"}</b><p>${G.id === "free-pirate" ? "Join the Paper Latch Club: a new free family puzzle every month, plus ideas for parties and rainy days." : "Join the Paper Latch Club: a free pirate escape room today and a new family puzzle every month."}</p><a class="btn gold" href="${base}club/">${G.id === "free-pirate" ? "Join the free club" : "Get the free game"}</a>`;
+    fin.appendChild(d);
+  })();
   setInterval(tick, 250);
   keepAwake();
   syncSound(); render(); tick();
