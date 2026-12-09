@@ -138,7 +138,7 @@ window.PL_renderGames = function (el, opts) {
                : { buy: "Get the printable", etsySoon: "On Etsy soon", soon: "Coming soon", open: "I have it: open the lock", ribbon: "Coming soon" };
   const list = nl ? window.PL_GAMES.filter(g => window.PL_NL[g.id]).map(g => Object.assign({ art: g.art, id: g.id }, window.PL_NL[g.id], { buyUrl: window.PL_NL[g.id].buyUrl || null }))
                   : window.PL_GAMES;
-  el.innerHTML = list.filter(g => g.id !== opts.exclude).map(g => {
+  el.innerHTML = list.filter(g => g.id !== opts.exclude && g.id !== "holiday-bundle").map(g => {  /* bundles are Etsy-only sets, not separate games */
     const live = g.status === "live";
     const buy = g.buyUrl
       ? `<a class="btn gold" href="${esc(g.buyUrl)}" rel="noopener">${L.buy}</a>`
