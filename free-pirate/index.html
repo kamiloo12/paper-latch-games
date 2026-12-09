@@ -19,10 +19,10 @@
 </div>
 <div class="shell narrow">
   <header class="game-head">
-    <span class="eyebrow">Free printable pirate escape room · 3 locks</span>
+    <span class="eyebrow">Free printable pirate escape room · 4 locks</span>
     <h1>Pickles the Parrot's Lost Key</h1>
-    <p class="lede">Pickles the parrot hid Captain Tidewell's golden key and forgot where! Print the free PDF, solve the three puzzles and type each code here. No scissors needed, just a pencil.</p>
-    <ul class="facts"><li>Free</li><li>Ages 5–10</li><li>1–6 players</li><li>about 20 min</li></ul>
+    <p class="lede">Pickles the parrot hid Captain Tidewell's golden key and forgot where! Print the free PDF, solve the four puzzles and type each code here. No scissors needed, just a pencil.</p>
+    <ul class="facts"><li>Free</li><li>Ages 6–10</li><li>1–6 players</li><li>about 30 min</li></ul>
   </header>
 
   <div class="row" style="margin:4px 0 14px">
@@ -34,7 +34,7 @@
   <div class="bar" role="region" aria-label="Timer">
     <div>
       <div class="clock" id="clock">60:00</div>
-      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">4</span> locks open</div>
     </div>
     <button class="primary" id="startBtn" type="button">Start the clock</button>
   </div>
@@ -44,7 +44,7 @@
   <section class="finale" id="finale" hidden aria-live="polite">
     <h2>Key found!</h2>
     <p id="finalTime">You beat the clock.</p>
-    <p class="sub">Fill in the certificate on page 5. Ready for the big one? Captain Tidewell's Treasure has 5 locks, a treasure map and 3 levels.</p>
+    <p class="sub">Fill in the certificate on page 6. Ready for the big one? Captain Tidewell's Treasure has 5 locks, a treasure map and 3 levels.</p>
     <p><a class="btn gold" href="#more">Find your next adventure</a></p>
   </section>
 
@@ -73,19 +73,23 @@
 </div>
 <script>
 window.GAME = {
-  id: "free-pirate", salt: "PPK-", minutes: 20,
+  id: "free-pirate", salt: "PPK-", minutes: 30,
   locks: [
     { title: "The Beach Lock", sub: "3 digits · page 2", ph: "e.g. 123", numeric: true,
-      hash: "6ab12d1588332926ba88e1c5b7ff4127631dcc95af7cf1644d270008bd84ccdc",
-      hint: "Count each kind of thing with a pencil tick. Write the numbers in the order of the code label: starfish, then shells, then coins.",
+      hash: "40221b04ce666d0ca96dd8afb81899153ab3d99237f6340c74eace3a270f49ea",
+      hint: "Only count what lies on the dry sand. Skip everything in the sea and in the two rock pools. Tick each thing with a pencil as you count it.",
       reveal: "Squawk! The first lock is open. Turn to page 3: the number code." },
     { title: "The Number Code Lock", sub: "4 letters · page 3", ph: "a word",
       hash: "e5f73ab209650746f0f3ee8c35fa0b1f8d5331221e51f99800462c727f557abe",
-      hint: "A is 1, B is 2, C is 3… Find 19 on the code wheel first: it is S.",
-      reveal: "Hooray! The key is hidden in the sand. Turn to page 4: the tangled ropes." },
-    { title: "The Rope Lock", sub: "3 digits · page 4", ph: "e.g. 123", numeric: true,
+      hint: "First do the sums: 9 + 10 = 19. Then find 19 on the code wheel: it is S.",
+      reveal: "The golden key is buried in the sand… but where? Turn to page 4: spot the differences." },
+    { title: "The Differences Lock", sub: "4 letters · page 4", ph: "a word",
+      hash: "6074384c82883bbb7f08d6aec05198601bea2fc33a0a420c15824f6c9d2864bf",
+      hint: "Look closely at the colours, the sizes and which way things point. One difference is on the ship, one in the sky, two near the island.",
+      reveal: "Dig under the palm tree! Something is tied to it… Turn to page 5: the tangled ropes." },
+    { title: "The Rope Lock", sub: "3 digits · page 5", ph: "e.g. 123", numeric: true,
       hash: "e0d94a49fe3db050e11cf0583ac10ae9725b5fe0eba8643c1c7a500bf90acb22",
-      hint: "Put your finger on Pickles' rope and follow it slowly. Don't jump to another rope where they cross!",
+      hint: "Pickles is the green parrot, the second one from the left. Follow the rope slowly with a pencil; at every X keep going straight across.",
       reveal: "The chest creaks open… there is the golden key! Pickles says thank you!" }
   ]
 };
