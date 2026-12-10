@@ -2,7 +2,7 @@
 # Render a vertical social clip (1080x1920) on the safe-zone scene template.
 #
 #   tools/video/render.sh showcase  north-pole|new-year|birthday-vault|pirate-treasure  out.mp4
-#   tools/video/render.sh challenge challenge-north-pole|challenge-new-year|challenge-birthday-vault|free  out.mp4
+#   tools/video/render.sh challenge challenge-north-pole|challenge-new-year|challenge-birthday-vault|challenge-pirate-treasure|free  out.mp4
 #   tools/video/render.sh etsy      out-showcase.mp4  out-etsy.mp4      # 14.6 s, silent, for Etsy listings
 #
 # Game page images (from the paid PDFs) are NOT in this public repo. They live in

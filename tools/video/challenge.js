@@ -4,6 +4,7 @@ const C = {
  'challenge-north-pole': { page: '/hq/north-pole/p-05.png', ox: 50, oy: 45, sub: 'Every picture hides a number. Can your family crack the gift tag code?' },
  'challenge-new-year': { page: '/hq/new-year/p-05.png', ox: 50, oy: 45, sub: 'Every rocket line follows a pattern. Can you find the missing numbers?' },
  'challenge-birthday-vault': { page: '/hq/birthday-vault/p-05.png', ox: 50, oy: 45, sub: 'Count carefully! Can your party crew crack the candle code?' },
+ 'challenge-pirate-treasure': { page: '/hq/pirate-treasure/p-05.png', ox: 50, oy: 45, sub: 'Every scale is balanced. How heavy are the barrel, the anchor and the chest?' },
  'free': { free: true },
 };
 const [,, name, outdir] = process.argv; const g = C[name];

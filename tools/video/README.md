@@ -22,3 +22,4 @@ tools/video/render.sh etsy showcase-north-pole.mp4 etsy-video-north-pole.mp4
 ```
 
 Every rendered clip goes through the `graphics-qa` skill (6 frames, format `reel`) before it is sent anywhere.
+| `music.py` | Seasonal background music synthesised from public-domain melodies (jingle, wish, auld); mixed under the SFX at volume 0.32 with ffmpeg amix. |
