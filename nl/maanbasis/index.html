@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missie Maanbasis · Slot op je telefoon · Paper Latch Games</title>
+<meta name="description" content="Het slot voor Missie Maanbasis, een escaperoom om te printen voor het hele gezin, van Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<style>.art{width:100%;height:auto;border-radius:16px;display:block;margin:6px 0 14px;box-shadow:0 10px 30px rgba(30,42,74,.18)} .ai-note{font-size:.8rem;opacity:.7}</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Menu"><a href="#more">Meer spellen</a><a href="../../moonbase/" lang="en">English</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Spelletjesavond · ruimte-escaperoom</span>
+    <h1>Missie Maanbasis</h1>
+    <img class="art" src="../../moonbase/img/hero.jpg" width="1200" height="675" alt="Een gezellige maanbasis met een robot, een vos, een konijn, een beer en een pinguïn in ruimtepakken onder een sterrenhemel">
+    <p class="lede">Een meteorietenregen heeft de stroom op Maanbasis Luna laten uitvallen! Los de papieren puzzels op, typ elke code hier en start alle vijf systemen weer op voordat de vrachtraket landt.</p>
+    <ul class="facts"><li>7–12 jaar + volwassenen</li><li>2–10 spelers</li><li>40–60 min</li><li>3 niveaus</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">45:00</div>
+      <div class="progress"><b id="opened">0</b> van <span id="total">5</span> sloten open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start de klok</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Missie geslaagd!</h2>
+    <p id="finalTime">Jullie waren de klok te snel af.</p>
+    <img class="art" src="../../moonbase/img/ending.jpg" width="1200" height="900" alt="De bemanning juicht terwijl de vrachtraket naast de verlichte maanbasis landt" loading="lazy">
+    <p class="sub">Alle lampen van Maanbasis Luna branden weer. De vrachtraket Starling landt zachtjes op het platform, met eten, water en de grote verrassing: een doos maankoekjes voor de hele bemanning! De antenne van Bolt straalt feller dan ooit.</p>
+    <p class="sub">Vul het diploma ‘Held van de Maanbasis’ in en vier het. Goed gedaan, bemanning!</p>
+    <p><a class="btn gold" href="#more">Vind je volgende avontuur</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Geluid: aan</button>
+      <button class="ghost" id="resetBtn" type="button">Opnieuw beginnen</button>
+    </div>
+    <p id="resetConfirm" hidden>Alle sloten en de klok terugzetten? <button class="ghost" id="resetYes" type="button">Ja, opnieuw</button> <button class="ghost" id="resetNo" type="button">Verder spelen</button></p>
+    <p>Niets wat je typt verlaat dit apparaat. Geen cookies, geen tracking.</p>
+    <p class="ai-note">Illustraties gemaakt met hulp van AI-beeldtools.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Vond je het leuk?</span>
+      <h2>Meer avonturen van Paper Latch</h2>
+      <p class="lede">Hetzelfde idee, nieuwe verhalen: papieren puzzels op tafel en een slot op je telefoon.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">Alle spellen</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy-winkel</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/paperlatchgames" rel="noopener">Facebook</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Gratis spellenclub</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "moonbase-nl", lang: "nl", salt: "MNB-", minutes: 45,
+  levels: [
+    { id: "easy", name: "Cadetten", minutes: 60, hintPenalty: 0, note: "7–8 jaar. Met de hulpkaartjes." },
+    { id: "classic", name: "Maanploeg", minutes: 45, hintPenalty: 0, note: "8–12 jaar. Gratis hints.", default: true },
+    { id: "expert", name: "Kapitein", minutes: 40, hintPenalty: 3, note: "12+ en ouders. Hints kosten tijd." }
+  ],
+  locks: [
+    { title: "Het zuurstofslot", sub: "3 cijfers · envelop A", ph: "bijv. 123", numeric: true, 
+      hash: "83e57bc45f74499b73cb99a26c67d53a83a3dcb8203cef1e07a74527c5519df6",
+      hint: "Verbind de stersterren 1, 2, 3… op volgorde en kijk welke vorm je tekent. Doe daarna de rondjes en de driehoekjes. Typ de cijfers in de volgorde van het kaartje: ster, rondje, driehoek.",
+      reveal: "Sssst… de zuurstofpomp begint te zoemen. Frisse lucht! Nu knippert de radio. Open envelop B." },
+    { title: "Het radioslot", sub: "8 letters · envelop B", ph: "een woord", 
+      hash: "eb2561887920e5794003800495dd38b8868b7b9656814061f1bf83adc52af10f",
+      hint: "Het eerste groepje is streep, streep. Zoek dat patroon op in de sleutel: dat is M. Doe hetzelfde met elk groepje.",
+      reveal: "‘Starling aan Maanbasis: haal de MAANAUTO en breng de reservezekering!’ Bo pakt de sleutels. Open envelop C." },
+    { title: "Het maanautoslot", sub: "4 cijfers · envelop C", ph: "bijv. 1234", numeric: true, 
+      hash: "e0be48d072300af97eb09fb248557c47606c41e5ed62b3e3aac82ac6e0e571c5",
+      hint: "Begin bij de basis in A1. Rij 1: drie vakjes naar rechts, twee omhoog. Alleen de steen waar de maanauto stopt telt. Elke rij begint waar de vorige stopte.",
+      reveal: "Vroem! De maanauto is terug met de reservezekering, en de zon komt op boven de zonnepanelen. Open envelop D." },
+    { title: "Het zonnepanelenslot", sub: "5 letters · envelop D", ph: "een woord", 
+      hash: "8be6edf4a75179df48a88ccb920085533cf5842aed4853d204ae941d9bc65ed6",
+      hint: "Rij 1 wisselt zon en maan af. Rij 2 krijgt steeds één stip meer. In rij 3 draait de pijl een kwartslag met de klok mee. Rij 4 gaat ster, ster, planeet. In rij 5 komt er steeds een kolom bij.",
+      reveal: "De panelen vangen het zonlicht en de hele basis gaat aan! Nog één ding: het lanceerplatform. Open envelop E." },
+    { title: "Het lanceerslot", sub: "8 letters · envelop E", ph: "een woord", 
+      hash: "21860cb43c74a87f5087b2a4e854caa116f071a3095c9bb0b03a78bcb0dc9638",
+      hint: "Mercurius is 1 en de aarde is 3, dus Venus is 2. Mars komt meteen na de aarde, Jupiter meteen na Mars. Neptunus is de laatste. Saturnus en dan Uranus vullen het gat.",
+      reveal: "LANCEREN! De landingslichten gaan aan en de vrachtraket maakt een perfecte landing." }
+  ]
+};
+</script>
+<script src="../../assets/lock.js"></script>
+<script src="../../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "moonbase", lang: "nl" });</script>
+</body>
+</html>

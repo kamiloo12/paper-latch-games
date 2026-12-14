@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mission Moonbase · Phone lock · Paper Latch Games</title>
+<meta name="description" content="The phone lock for Mission Moonbase, a printable family escape room by Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>.art{width:100%;height:auto;border-radius:16px;display:block;margin:6px 0 14px;box-shadow:0 10px 30px rgba(30,42,74,.18)} .ai-note{font-size:.8rem;opacity:.7}</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a><a href="../nl/maanbasis/" lang="nl">Nederlands</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Family game night · space escape room</span>
+    <h1>Mission Moonbase</h1>
+    <img class="art" src="img/hero.jpg" width="1200" height="675" alt="A cosy moonbase with a robot, a fox, a rabbit, a bear and a penguin in spacesuits under a starry sky">
+    <p class="lede">A meteor shower knocked out the power on Moonbase Luna! Solve the paper puzzles, type each code here and restart all five systems before the supply rocket arrives.</p>
+    <ul class="facts"><li>Ages 7–12 + grown-ups</li><li>2–10 players</li><li>40–60 min</li><li>3 levels</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">45:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Mission complete!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <img class="art" src="img/ending.jpg" width="1200" height="900" alt="The crew cheers as the supply rocket lands next to the brightly lit moonbase" loading="lazy">
+    <p class="sub">Every light on Moonbase Luna shines again. The supply rocket Starling lands softly on the pad, and out come food, water and the big surprise: a box of moon pies for the whole crew! Bolt's antenna glows brighter than ever.</p>
+    <p class="sub">Fill in the Moonbase Hero certificate and celebrate. Well done, crew!</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+    <p class="ai-note">Illustrations made with the help of AI image tools.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy shop</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/paperlatchgames" rel="noopener">Facebook</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Free games club</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "moonbase", salt: "MNB-", minutes: 45,
+  levels: [
+    { id: "easy", name: "Space Cadets", minutes: 60, hintPenalty: 0, note: "Ages 7–8. Use the helper cards." },
+    { id: "classic", name: "Moon Crew", minutes: 45, hintPenalty: 0, note: "Ages 8–12. Free hints.", default: true },
+    { id: "expert", name: "Commander", minutes: 40, hintPenalty: 3, note: "12+ & grown-ups. Hints cost time." }
+  ],
+  locks: [
+    { title: "The Oxygen Lock", sub: "3 digits · envelope A", ph: "e.g. 123", numeric: true, 
+      hash: "83e57bc45f74499b73cb99a26c67d53a83a3dcb8203cef1e07a74527c5519df6",
+      hint: "Join the star-shaped stars 1, 2, 3… in order and look at the shape you drew. Then do the round stars and the triangle stars. Type the digits in the order of the card: star, round, triangle.",
+      reveal: "Hisss… the oxygen pump starts humming. Fresh air! Now the radio is blinking. Open envelope B." },
+    { title: "The Radio Lock", sub: "5 letters · envelope B", ph: "a word", 
+      hash: "2102889a083587ceeb47d31283cb0bc655e327698e5f942f4173bf04bf6b37e9",
+      hint: "The first group is dot, dash, dot. Find that pattern in the key: it is R. Do the same for each group.",
+      reveal: "“Starling to Moonbase: wake up the ROVER and bring the spare fuse!” Bo grabs the keys. Open envelope C." },
+    { title: "The Rover Lock", sub: "4 digits · envelope C", ph: "e.g. 1234", numeric: true, 
+      hash: "e0be48d072300af97eb09fb248557c47606c41e5ed62b3e3aac82ac6e0e571c5",
+      hint: "Start at the base in A1. Line 1: three squares right, two squares up. Only the rock where the rover stops counts. Each line starts where the last one stopped.",
+      reveal: "Vroom! The rover is back with the spare fuse, and the sun is rising over the solar panels. Open envelope D." },
+    { title: "The Solar Panel Lock", sub: "5 letters · envelope D", ph: "a word", 
+      hash: "24811a78af8969c84c7242df804c40f3e64cf0b436cecfd119a710ecb60a1fc8",
+      hint: "Row 1 swaps sun and moon. Row 2 adds one dot. Row 3 turns the arrow a quarter turn clockwise. Row 4 goes star, star, planet. Row 5 fills one more column.",
+      reveal: "The panels catch the sunlight and the whole base lights up! One last thing: the launch pad. Open envelope E." },
+    { title: "The Launch Pad Lock", sub: "8 letters · envelope E", ph: "a word", 
+      hash: "7c3e9103fef43f18d0dac349da3e354b462a8994a268489756a0313810ca1d88",
+      hint: "Mercury is 1 and Earth is 3, so Venus is 2. Mars comes right after Earth, Jupiter right after Mars. Neptune is last. Saturn, then Uranus, fill the gap.",
+      reveal: "BLAST OFF! The landing lights glow and the supply rocket comes in for a perfect landing." }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "moonbase" });</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dino Egg Rescue · Phone lock · Paper Latch Games</title>
+<meta name="description" content="The phone lock for Dino Egg Rescue, a printable kids escape room by Paper Latch Games.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Bungee&display=swap">
+<meta name="theme-color" content="#FAF3E7">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<style>.art{width:100%;height:auto;border-radius:16px;display:block;margin:6px 0 14px;box-shadow:0 10px 30px rgba(60,40,20,.15)} .ai-note{font-size:.8rem;opacity:.7} .level b{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
+    <nav aria-label="Main"><a href="#more">More games</a></nav>
+  </header>
+</div>
+<div class="shell narrow">
+  <header class="game-head">
+    <span class="eyebrow">Birthday party · kids escape room</span>
+    <h1>Dino Egg Rescue</h1>
+    <img class="art" src="img/hero.jpg" width="1200" height="675" alt="Watercolor jungle valley with a friendly long-necked dinosaur, three dino kids and a nest of five colourful eggs">
+    <p class="lede">A storm blew Mama Lula's five eggs all over Volcano Valley. Solve the paper puzzles, type each code here and bring every egg back to the nest before the babies hatch at sunset.</p>
+    <ul class="facts"><li>Ages 5–10</li><li>2–10 players</li><li>30–60 min</li><li>3 levels</li></ul>
+  </header>
+
+  <div id="levels"></div>
+
+  <div class="bar" role="region" aria-label="Timer">
+    <div>
+      <div class="clock" id="clock">45:00</div>
+      <div class="progress"><b id="opened">0</b> of <span id="total">5</span> locks open</div>
+    </div>
+    <button class="primary" id="startBtn" type="button">Start the clock</button>
+  </div>
+
+  <main id="locks"></main>
+
+  <section class="finale" id="finale" hidden aria-live="polite">
+    <h2>Hello, little dinos!</h2>
+    <p id="finalTime">You beat the clock.</p>
+    <img class="art" src="img/ending.jpg" width="1200" height="900" alt="Five baby dinosaurs hatch in the nest while Mama Lula and her friends cheer" loading="lazy">
+    <p class="sub">Crack… crack… CRACK! Five baby dinos hatch and say hello to their rescuers. Fill in the Official Dino Rescuer certificate and celebrate with the first slice of cake!</p>
+    <p><a class="btn gold" href="#more">Find your next adventure</a></p>
+  </section>
+
+  <div class="controls">
+    <div class="row">
+      <button class="ghost" id="soundBtn" type="button" aria-pressed="true">Sound: on</button>
+      <button class="ghost" id="resetBtn" type="button">Reset game</button>
+    </div>
+    <p id="resetConfirm" hidden>Reset all locks and the timer? <button class="ghost" id="resetYes" type="button">Yes, reset</button> <button class="ghost" id="resetNo" type="button">Keep playing</button></p>
+    <p>Nothing you type leaves this device. No cookies, no tracking.</p>
+    <p class="ai-note">Illustrations made with the help of AI image tools.</p>
+  </div>
+</div>
+
+<div class="shell">
+  <section class="more" id="more">
+    <div class="section-head">
+      <span class="eyebrow">Enjoyed the game?</span>
+      <h2>More adventures from Paper Latch</h2>
+      <p class="lede">Same idea, new stories: paper puzzles on the table and a lock on your phone.</p>
+    </div>
+    <div class="grid" id="catalogue"></div>
+  </section>
+  <footer class="site-foot">
+    <p>© 2026 Paper Latch Games · <a href="../">All games</a> · <a href="https://paperlatchgames.etsy.com" rel="noopener">Etsy shop</a> · <a href="https://www.instagram.com/paperlatchgames/" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/paperlatchgames" rel="noopener">Facebook</a> · <a href="https://www.pinterest.com/paperlatchgames/" rel="noopener">Pinterest</a> · <a href="https://www.tiktok.com/@paperlatchgames" rel="noopener">TikTok</a> · <a href="../club/">Free games club</a> · <a href="../privacy/">Privacy</a></p>
+  </footer>
+</div>
+<script>
+window.GAME = {
+  id: "dino-rescue", salt: "DNO-", minutes: 45,
+  levels: [
+    { id: "easy", name: "Hatchlings", minutes: 60, hintPenalty: 0, note: "Ages 5–6. A grown-up reads along. Use the helper cards." },
+    { id: "classic", name: "Explorers", minutes: 45, hintPenalty: 0, note: "Ages 7–8. Free hints.", default: true },
+    { id: "expert", name: "Paleonto­logists", minutes: 30, hintPenalty: 3, note: "Ages 9+. Hints cost time." }
+  ],
+  locks: [
+    { title: "The Bug Garden Lock", sub: "3 numbers · envelope A", ph: "e.g. 123", numeric: true, 
+      hash: "60eccbb34fc7b8d8825a68c73272722afec4c57742ea87ccb1a9f71d17ebc440",
+      hint: "Count only what is on the gate card, in its order: first the ladybugs, then the butterflies, then the snails. Flowers and mushrooms don't count.",
+      reveal: "Click! The garden gate swings open… and under a big leaf is the BLUE egg! One egg safe. Look: muddy footprints! Open envelope B." },
+    { title: "The Footprint Lock", sub: "4 numbers · envelope B", ph: "e.g. 1234", numeric: true, 
+      hash: "e16b33dcb5c0d263ab230cdba0cf222de847299d8dd9d6f2f625f33fbde2e95a",
+      hint: "Start at the nest. Find the first footprints in the key (small, with 5 little dots) and write down that dino's number. Then do the next footprints.",
+      reveal: "The footprints lead to a hollow log, and inside is the YELLOW egg! Two eggs safe. Pip shouts: “Look at the funny shadows at Sunset Rock!” Open envelope C." },
+    { title: "The Shadow Lock", sub: "5 letters · envelope C", ph: "a word", 
+      hash: "9cb9523706485dd831fe539d7a3826cf140fc394661950b621861fadb67b0a9a",
+      hint: "Look for long necks, crests, wings, plates and tails. Dino 1 is Bea: her shadow has a big round crest. One shadow belongs to Mama Lula and is not used.",
+      reveal: "Under the FERNS: the PINK egg! Three eggs safe. But the green egg rolled all the way across the lava field… Open envelope D." },
+    { title: "The Lava Maze Lock", sub: "3 numbers · envelope D", ph: "e.g. 123", numeric: true, 
+      hash: "3040536c37f4a3d9622b3c73becb8e08af84ab8e8241a6157bb1414bc335e00d",
+      hint: "Trace the path from Bonk to the egg with your finger, then with a pencil. When you hit a wall, go back. Only the numbers on the safe path count.",
+      reveal: "You hopped across the lava and found the GREEN egg! And from high in the sky, Zip spotted the ORANGE egg and flew it home. All five eggs are back in the nest! Open envelope E." },
+    { title: "The Egg Code Lock", sub: "5 letters · envelope E", ph: "the word", 
+      hash: "59bec51a54f6021817d266ebd0180639955a3c18595207f5e8c981cf9fd3cbb3",
+      hint: "Find each egg's pattern in the egg key: dots, stripes, zigzag, zigzag, stars. The first one, dots, is H.",
+      reveal: "HELLO, little ones! Crack… crack… CRACK! Five baby dinos hatch. Mama Lula says: thank you, rescuers!" }
+  ]
+};
+</script>
+<script src="../assets/lock.js"></script>
+<script src="../assets/games.js"></script>
+<script>PL_renderGames(document.getElementById("catalogue"), { base: "../", exclude: "dino-rescue" });</script>
+</body>
+</html>
