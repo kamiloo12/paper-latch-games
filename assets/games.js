@@ -63,7 +63,7 @@ window.PL_GAMES = [
     art: "dino-rescue", alt: "A friendly long-necked dinosaur and three dino kids beside a nest of colourful eggs"
   },
   {
-    id: "moonbase", path: "moonbase/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com" /* TODO listing URL */,
+    id: "moonbase", path: "moonbase/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com/listing/4640228666",
     title: "Mission Moonbase",
     tagline: "A meteor shower knocked out the power on Moonbase Luna. Restart five systems before the supply rocket lands.",
     ages: "Ages 7–12 + grown-ups", players: "2–10 players", time: "3 levels · 40–60 min", season: "Family game night · all year",
@@ -81,7 +81,7 @@ window.PL_NL = {
   /* TODO: Etsy listing URLs for these three once live */
   "grand-hotel": { status: "live", buyUrl: "https://paperlatchgames.etsy.com", path: "grand-hotel/", title: "De roof in het Grand Hotel", tagline: "Oudejaarsavond 1925: de Middernachtsaffier is uit de hotelkluis verdwenen. Ontmasker de dief voor zonsopgang.", ages: "Volwassenen en tieners 14+", players: "2–8 spelers", time: "3 niveaus · 60–90 min", season: "Jaren 20 · voor volwassenen", alt: "Een art-decohotel bij nacht met gouden vuurwerk boven de toren" },
   "dino-rescue": { status: "live", buyUrl: "https://paperlatchgames.etsy.com", path: "dino-redding/", title: "Red de dino-eieren", tagline: "Een storm blies de vijf eieren van Mama Lula door de Vulkaanvallei. Breng ze terug voordat de baby's uitkomen.", ages: "5–10 jaar", players: "2–10 spelers", time: "3 niveaus · 30–60 min", season: "Dinofeestje · het hele jaar", alt: "Een vriendelijke langnekdino en drie dinokinderen bij een nest met gekleurde eieren" },
-  "moonbase": { status: "live", buyUrl: "https://paperlatchgames.etsy.com", path: "maanbasis/", title: "Missie Maanbasis", tagline: "Een meteorietenregen legde de stroom op Maanbasis Luna plat. Start vijf systemen voordat de vrachtraket landt.", ages: "7–12 jaar + volwassenen", players: "2–10 spelers", time: "3 niveaus · 40–60 min", season: "Spelletjesavond · het hele jaar", alt: "Een vos, konijn, beer, pinguïn en robotje in ruimtepakken bij een maanbasis" },
+  "moonbase": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4640237889", path: "maanbasis/", title: "Missie Maanbasis", tagline: "Een meteorietenregen legde de stroom op Maanbasis Luna plat. Start vijf systemen voordat de vrachtraket landt.", ages: "7–12 jaar + volwassenen", players: "2–10 spelers", time: "3 niveaus · 40–60 min", season: "Spelletjesavond · het hele jaar", alt: "Een vos, konijn, beer, pinguïn en robotje in ruimtepakken bij een maanbasis" },
   "north-pole": { status: "live", alt: "Twee elfjes en een rendier bij een kist met hangsloten in de sneeuw onder het noorderlicht", buyUrl: "https://paperlatchgames.etsy.com/listing/4636087125", path: "noordpool/", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
 };
 
