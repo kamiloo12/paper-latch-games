@@ -46,17 +46,15 @@ window.PL_GAMES = [
     ages: "Ages 6–12", players: "2–10 players", time: "3 levels · 40–75 min", season: "Pirate party · all year",
     art: "pirate-treasure", alt: "A pirate captain on a small island beside a treasure chest with five padlocks"
   },
-  /* TODO: buyUrl for the 3 games below points to the shop home until their Etsy listings are live.
-     Swap each for its listing URL (also in PL_NL below). */
   {
-    id: "grand-hotel", path: "grand-hotel/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com" /* TODO listing URL */,
+    id: "grand-hotel", path: "grand-hotel/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com/listing/4640242739",
     title: "The Grand Hotel Heist",
     tagline: "New Year's Eve, 1925: the Midnight Sapphire has vanished from the hotel safe. Expose the thief before dawn.",
     ages: "Adults & teens 14+", players: "2–8 players", time: "3 levels · 60–90 min", season: "1920s mystery · for adults",
     art: "grand-hotel", alt: "An Art Deco grand hotel at night with gold fireworks over the tower"
   },
   {
-    id: "dino-rescue", path: "dino-rescue/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com" /* TODO listing URL */,
+    id: "dino-rescue", path: "dino-rescue/", status: "live", isNew: true, buyUrl: "https://paperlatchgames.etsy.com/listing/4640239401",
     title: "Dino Egg Rescue",
     tagline: "A storm blew Mama Lula's five eggs all over Volcano Valley. Bring them home before the babies hatch.",
     ages: "Ages 5–10", players: "2–10 players", time: "3 levels · 30–60 min", season: "Dino party · all year",
@@ -78,9 +76,8 @@ window.PL_NL = {
   "new-year": { status: "live", alt: "Een uil-klokkenmaker bij een kluis in de klokkentoren terwijl vuurwerk het besneeuwde stadje verlicht", buyUrl: "https://paperlatchgames.etsy.com/listing/4636090279", path: "oud-en-nieuw/", title: "Aftellen naar het nieuwe jaar", tagline: "De Klokkenmaker sloot de vuurwerkcode op in een kluis met vijf sloten. Kraak hem voor middernacht.", ages: "8+ jaar", players: "2–10 spelers", time: "3 niveaus · 40–75 min", season: "Oud en Nieuw" },
   "christmas-quiz": { status: "live", alt: "Vrienden en familie met antwoordbladen in een gezellige woonkamer, op de tv een vraagteken", path: "quiz/", buyUrl: "https://paperlatchgames.etsy.com/listing/4636112932", lockLabel: "Ik heb hem: open het quizscherm", title: "De Grote Kerstquiz 2026", tagline: "70 vragen in 7 rondes, een emoji-plaatjesronde en een quizscherm voor je tv. Met Tour de France en Top 2000.", ages: "Kroeg, kantoor en familie", players: "Zoveel teams als je wilt", time: "75–90 min", season: "Kerstquiz" },
   "holiday-bundle": { status: "live", alt: "De omslagen van Noordpool en Oud en Nieuw naast elkaar", path: null, buyUrl: "https://paperlatchgames.etsy.com/listing/4636103726", title: "Kerstpakket: Kerst en Oud en Nieuw", tagline: "Operatie Noordpool en Aftellen naar het Nieuwe Jaar in één download. € 15,95 in plaats van € 19,90.", ages: "2 escaperooms", players: "6+ en 8+ jaar", time: "elk 3 niveaus", season: "Voordeligst · feestdagen" },
-  /* TODO: Etsy listing URLs for these three once live */
-  "grand-hotel": { status: "live", buyUrl: "https://paperlatchgames.etsy.com", path: "grand-hotel/", title: "De roof in het Grand Hotel", tagline: "Oudejaarsavond 1925: de Middernachtsaffier is uit de hotelkluis verdwenen. Ontmasker de dief voor zonsopgang.", ages: "Volwassenen en tieners 14+", players: "2–8 spelers", time: "3 niveaus · 60–90 min", season: "Jaren 20 · voor volwassenen", alt: "Een art-decohotel bij nacht met gouden vuurwerk boven de toren" },
-  "dino-rescue": { status: "live", buyUrl: "https://paperlatchgames.etsy.com", path: "dino-redding/", title: "Red de dino-eieren", tagline: "Een storm blies de vijf eieren van Mama Lula door de Vulkaanvallei. Breng ze terug voordat de baby's uitkomen.", ages: "5–10 jaar", players: "2–10 spelers", time: "3 niveaus · 30–60 min", season: "Dinofeestje · het hele jaar", alt: "Een vriendelijke langnekdino en drie dinokinderen bij een nest met gekleurde eieren" },
+  "grand-hotel": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4640236636", path: "grand-hotel/", title: "De roof in het Grand Hotel", tagline: "Oudejaarsavond 1925: de Middernachtsaffier is uit de hotelkluis verdwenen. Ontmasker de dief voor zonsopgang.", ages: "Volwassenen en tieners 14+", players: "2–8 spelers", time: "3 niveaus · 60–90 min", season: "Jaren 20 · voor volwassenen", alt: "Een art-decohotel bij nacht met gouden vuurwerk boven de toren" },
+  "dino-rescue": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4640240951", path: "dino-redding/", title: "Red de dino-eieren", tagline: "Een storm blies de vijf eieren van Mama Lula door de Vulkaanvallei. Breng ze terug voordat de baby's uitkomen.", ages: "5–10 jaar", players: "2–10 spelers", time: "3 niveaus · 30–60 min", season: "Dinofeestje · het hele jaar", alt: "Een vriendelijke langnekdino en drie dinokinderen bij een nest met gekleurde eieren" },
   "moonbase": { status: "live", buyUrl: "https://paperlatchgames.etsy.com/listing/4640237889", path: "maanbasis/", title: "Missie Maanbasis", tagline: "Een meteorietenregen legde de stroom op Maanbasis Luna plat. Start vijf systemen voordat de vrachtraket landt.", ages: "7–12 jaar + volwassenen", players: "2–10 spelers", time: "3 niveaus · 40–60 min", season: "Spelletjesavond · het hele jaar", alt: "Een vos, konijn, beer, pinguïn en robotje in ruimtepakken bij een maanbasis" },
   "north-pole": { status: "live", alt: "Twee elfjes en een rendier bij een kist met hangsloten in de sneeuw onder het noorderlicht", buyUrl: "https://paperlatchgames.etsy.com/listing/4636087125", path: "noordpool/", title: "Operatie Noordpool", tagline: "De Hoofdelf sloot de sleutel van de arrenslee op in een kist met vijf sloten. Laat de slee vliegen voor middernacht.", ages: "6+ jaar", players: "2–8 spelers", time: "3 niveaus · 40–75 min", season: "Kerst" }
 };
