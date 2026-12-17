@@ -12,8 +12,7 @@ h1,h2,h3,.btn,.top,.facts li{overflow-wrap:anywhere}
 .card-cta{margin-top:auto;padding-top:10px;align-items:center;gap:12px}
 .card h3 a{color:inherit;text-decoration:none}
 .card h3 a:hover{text-decoration:underline}
-.card-cta a:last-child{font-size:.92rem}
-.card-cta .btn{padding:10px 14px}
+.card-cta .btn{flex:1 1 118px;padding:10px 7px;font-size:.92rem}
 .pick{display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:20px;border-radius:20px;background:#e6efdf}
 .pick label{display:grid;gap:4px;flex:1 1 165px;min-width:0;font-weight:bold;color:#31543d}
 .pick select{width:100%;font:inherit;background:var(--panel);border:1px solid #879e85;padding:10px;border-radius:10px;color:var(--snow)}
