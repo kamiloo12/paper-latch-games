@@ -1,0 +1,34 @@
+.inside{margin-bottom:18px}
+.inside h2{margin:8px 0 16px}
+.inside ul{padding-left:20px;margin:0 0 24px}
+.inside li::marker{color:#39654c}
+.looks{display:grid;grid-template-columns:1.55fr repeat(3,1fr);gap:14px}
+.looks:has(>:nth-child(5)){grid-template-columns:1.6fr repeat(4,1fr)}
+.view{font:700 .95rem var(--body);color:inherit;background:none;border:0;cursor:zoom-in;padding:0;min-width:0;display:grid;align-content:start;gap:8px}
+.frame,.zoom{display:grid;place-items:center;overflow:hidden;border-radius:14px;background:#eee7d9;position:relative}
+.frame{height:clamp(182px,22vw,272px)}
+.frame>img,.zoom>img{position:absolute;height:92%;width:92%;object-fit:contain;filter:drop-shadow(1px 3px 4px #40200833)}
+.frame:after{content:'+';position:absolute;bottom:7px;right:7px;width:28px;height:28px;background:#fffdf7;color:#335640;font:600 22px/28px system-ui;border-radius:100%;box-shadow:0 2px 6px #38282033}
+.view:hover .frame{outline:2px solid #91623c}
+.desk{position:absolute;inset:0;background:repeating-linear-gradient(2deg,#502b1010 0 1px,transparent 1px 5px),repeating-linear-gradient(#bb875c,#d7a878 24%,#986438 24.5%,#c58d5f 25%)}
+.desk img{position:absolute;width:37%;height:68%;object-fit:contain;filter:drop-shadow(2px 4px 4px #391e1477);left:7%;top:9%;transform:rotate(-13deg)}
+.desk img:nth-child(2){left:56%;transform:rotate(12deg)}
+.desk img:nth-child(3){left:31%;top:22%;transform:rotate(-3deg)}
+.desk i{position:absolute;bottom:11%;right:5%;width:25%;height:3%;background:linear-gradient(90deg,#fbd7a2 9%,#f3bf4c 9% 85%,#bbb 85% 91%,#994a36 91%);transform:rotate(-23deg);box-shadow:0 2px 3px #44220055}
+.inside dialog{border:0;border-radius:20px;padding:14px;color:inherit;background:var(--panel);width:min(94vw,740px);max-width:96vw;max-height:96dvh}
+.inside dialog::backdrop{background:#21160cbb}
+.inside dialog .row{justify-content:space-between}
+.inside dialog button{padding:8px 14px}
+.zoom{height:min(68dvh,760px);margin:10px 0}
+.zoom:has(.desk){height:auto;aspect-ratio:4/3;max-height:62dvh}
+body:has(dialog[open]){overflow:hidden}
+.read .row{gap:12px}
+@media(max-width:760px){
+.inside{padding:16px}
+.inside .looks,.inside .looks:has(>:nth-child(5)){grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+.looks:has(>:nth-child(5)) .view:first-child{grid-column:1/-1}
+.frame{height:clamp(145px,44vw,255px)}
+.view{font-size:.85rem}
+.inside dialog button{font-size:.86rem;padding:6px 10px}
+}
+@media(max-width:500px){.read .btn{width:100%}}
