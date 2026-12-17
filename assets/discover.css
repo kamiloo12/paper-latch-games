@@ -1,0 +1,45 @@
+.top,.top nav{display:flex;flex-wrap:wrap;align-items:center}
+.top nav{gap:6px 20px}
+.top nav a{padding:10px 0}
+.top nav a[lang]{color:#39654c;text-decoration:underline}
+h1{font-size:clamp(2rem,5vw,3.8rem);text-wrap:balance}
+h1,h2,h3,.btn,.top,.facts li{overflow-wrap:anywhere}
+.btn{white-space:normal;text-align:center;min-height:44px}
+.btn.gold{background:#874e28;color:white}
+.btn.gold:hover{background:#693d20}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,304px),1fr))}
+.card-body{display:flex;flex-direction:column}
+.card-cta{margin-top:auto;padding-top:10px;align-items:center;gap:12px}
+.card h3 a{color:inherit;text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card-cta a:last-child{font-size:.92rem}
+.card-cta .btn{padding:10px 14px}
+.pick{display:flex;flex-wrap:wrap;align-items:end;gap:14px;padding:20px;border-radius:20px;background:#e6efdf}
+.pick label{display:grid;gap:4px;flex:1 1 165px;min-width:0;font-weight:bold;color:#31543d}
+.pick select{width:100%;font:inherit;background:var(--panel);border:1px solid #879e85;padding:10px;border-radius:10px;color:var(--snow)}
+.pick button{border:1px solid #39654c;color:#31543d}
+.demo{display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center}
+video{width:100%;height:auto;border-radius:18px;box-shadow:var(--shadow);background:#39271d}
+.read{max-width:720px;margin:32px auto 60px;font-size:1.12rem}
+.read h2{margin-top:32px;font-size:1.55rem}
+.read img,.product{width:100%;height:auto;border-radius:20px;box-shadow:var(--shadow)}
+.read img{margin:20px 0}
+.note{color:#335640;font-weight:700;font-size:.95rem}
+.story{background:var(--panel);border-radius:18px;padding:24px}
+.story h3{margin:0 0 12px}
+:focus-visible{outline:3px solid #276392;outline-offset:3px}
+@media(max-width:860px){
+ .top{gap:0;padding-block:12px}
+ .top nav{gap:0 14px}
+ .top nav a{font-size:.88rem}
+ .hero-copy{gap:14px}
+ .hero{gap:22px;padding-bottom:30px}
+ .hero-art.illustrated{width:100%;margin:auto}
+ .demo{grid-template-columns:minmax(0,1fr);gap:10px}
+ section.block{padding-block:32px}
+ .hero-cta{gap:8px}
+ .hero-cta .btn{padding:10px 14px}
+}
+.hero-copy,.read,.story,.grid,.card-body,.free-panel>div{min-width:0;overflow-wrap:anywhere}
+.card-art{display:block}
+@media(max-width:420px){.top nav{gap:0 12px}.top nav a{font-size:.84rem}.card-body{padding:16px}.pick{gap:10px}.hero-copy h1{font-size:2rem}}
