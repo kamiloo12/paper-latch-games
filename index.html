@@ -42,8 +42,7 @@
       <span class="eyebrow">Printable escape rooms</span>
       <h1>Turn your kitchen table into <em>an escape room.</em></h1><p class="lede">Print the clues. Solve the mystery together. Enter each code on one phone to discover which envelope to open next.</p>
  <div class="note">English & Dutch included · A4 & US Letter<br>No app or account needed to play</div>
- <div class="hero-cta"><a class="btn gold" href="#games">Find a game</a><a class="btn line" href="#start-free">Play for free</a></div>
- <a href="#how">▶ See how it works · 16 s</a>
+ <div class="hero-cta"><a class="btn gold" href="#games">Find a game</a><a class="btn line" href="#start-free">Play for free</a><a class="btn gold" href="#how" id="watch-demo"><span aria-hidden="true">▶</span>See how this works</a></div>
     </div>
     <div class="hero-art illustrated">
       <figure class="hero-figure">
@@ -131,7 +130,7 @@
       <span class="eyebrow">How it works</span>
       <h2>From printer to “we did it!” in one evening</h2>
     </div>
-    <div class="demo"><video width="720" height="450" controls playsinline preload="none" poster="/assets/art/step-2.jpg" aria-label="How to play"><source src="/assets/demo-en.mp4" type="video/mp4"></video>
+    <div class="demo"><video width="720" height="450" controls playsinline preload="none" poster="/assets/art/step-2.jpg" aria-label="How to play"><source src="/assets/demo-en.mp4?v=2" type="video/mp4"></video>
  <div><h3>Your first lock in three steps</h3><ol><li>Print the PDF and prepare the five envelopes. Allow about 20 minutes.</li><li>Scan the QR code with a phone or tablet and open the first envelope.</li><li>Solve the paper puzzle and enter the code. Use a hint if needed. The lock tells you what to open next.</li></ol><a class="btn line" href="#start-free">Try a free game</a></div></div></section>
 
   <section class="block">
@@ -162,4 +161,14 @@
     <p>No cookies, no tracking, no accounts. Illustrations made with the help of AI image tools.</p>
   </footer>
 </div>
-<script src="/assets/finder.js" defer></script></body></html>
+<script src="/assets/finder.js" defer></script><script>
+document.getElementById('watch-demo').addEventListener('click', function(e) {
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const film = document.querySelector('.demo video');
+  if(!film) return;
+  e.preventDefault();
+  film.scrollIntoView({block:'center'});
+  film.focus({preventScroll:true});
+  film.play().catch(() => {});
+});
+</script></body></html>

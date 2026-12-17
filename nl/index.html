@@ -41,8 +41,7 @@
       <span class="eyebrow">Escaperooms om te printen</span>
       <h1>Maak van je keukentafel <em>een escaperoom.</em></h1><p class="lede">Print de aanwijzingen. Los samen het mysterie op. Voer elke code in op één telefoon en ontdek welke envelop je mag openen.</p>
  <div class="note">Nederlands en Engels inbegrepen · A4 en US Letter<br>Spelen zonder app of account</div>
- <div class="hero-cta"><a class="btn gold" href="#spellen">Kies een spel</a><a class="btn line" href="#gratis">Speel gratis</a></div>
- <a href="#hoe">▶ Bekijk hoe het werkt · 16 s</a>
+ <div class="hero-cta"><a class="btn gold" href="#spellen">Kies een spel</a><a class="btn line" href="#gratis">Speel gratis</a><a class="btn gold" href="#hoe" id="watch-demo"><span aria-hidden="true">▶</span>Bekijk hoe het werkt</a></div>
     </div>
     <div class="hero-art illustrated">
       <figure class="hero-figure">
@@ -129,7 +128,7 @@
       <span class="eyebrow">Zo werkt het</span>
       <h2>Van printer tot „het is gelukt!” in één avond</h2>
     </div>
-    <div class="demo"><video width="720" height="450" controls playsinline preload="none" poster="/assets/art/step-2.jpg" aria-label="Zo speel je"><source src="/assets/demo-nl.mp4" type="video/mp4"></video>
+    <div class="demo"><video width="720" height="450" controls playsinline preload="none" poster="/assets/art/step-2.jpg" aria-label="Zo speel je"><source src="/assets/demo-nl.mp4?v=2" type="video/mp4"></video>
  <div><h3>Je eerste slot in drie stappen</h3><ol><li>Print de pdf en maak de vijf enveloppen klaar. Reken op ongeveer 20 minuten.</li><li>Scan de QR-code met een telefoon of tablet en open de eerste envelop.</li><li>Los de puzzel op papier op en voer de code in. Gebruik zo nodig een hint. Het slot vertelt welke envelop nu open mag.</li></ol><a class="btn line" href="#gratis">Probeer een gratis spel</a></div></div></section>
 
   <section class="block" id="tips"><div class="section-head"><h2>Tips voor je spelletjesavond</h2></div><div class="features"><article class="story"><h3><a href="/nl/tips/escaperoom-kinderfeestje/">Zo organiseer je thuis een escaperoom voor een kinderfeestje</a></h3>Een feestplan voor 3–12 kinderen van 6–12 jaar, met tijd voor taart en een rol voor elke gast.</article><article class="story"><h3><a href="/nl/tips/spelletjesavond/">Welke escaperoom past bij jullie spelletjesavond?</a></h3>Begin bij de jongste speler en de tijd die je hebt. Zo kies je uit drie avonturen voor thuis.</article></div></section><section class="block" id="faq">
@@ -146,4 +145,14 @@
     <p>Geen cookies, geen tracking, geen accounts. Illustraties gemaakt met hulp van AI-beeldtools.</p>
   </footer>
 </div>
-<script src="/assets/finder.js" defer></script></body></html>
+<script src="/assets/finder.js" defer></script><script>
+document.getElementById('watch-demo').addEventListener('click', function(e) {
+  if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const film = document.querySelector('.demo video');
+  if(!film) return;
+  e.preventDefault();
+  film.scrollIntoView({block:'center'});
+  film.focus({preventScroll:true});
+  film.play().catch(() => {});
+});
+</script></body></html>
