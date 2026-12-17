@@ -10,17 +10,19 @@
 .frame>img,.zoom>img{position:absolute;height:92%;width:92%;object-fit:contain;filter:drop-shadow(1px 3px 4px #40200833)}
 .frame:after{content:'+';position:absolute;bottom:7px;right:7px;width:28px;height:28px;background:#fffdf7;color:#335640;font:600 22px/28px system-ui;border-radius:100%;box-shadow:0 2px 6px #38282033}
 .view:hover .frame{outline:2px solid #91623c}
-.desk{position:absolute;inset:0;background:repeating-linear-gradient(2deg,#502b1010 0 1px,transparent 1px 5px),repeating-linear-gradient(#bb875c,#d7a878 24%,#986438 24.5%,#c58d5f 25%)}
-.desk img{position:absolute;width:37%;height:68%;object-fit:contain;filter:drop-shadow(2px 4px 4px #391e1477);left:7%;top:9%;transform:rotate(-13deg)}
-.desk img:nth-child(2){left:56%;transform:rotate(12deg)}
-.desk img:nth-child(3){left:31%;top:22%;transform:rotate(-3deg)}
-.desk i{position:absolute;bottom:11%;right:5%;width:25%;height:3%;background:linear-gradient(90deg,#fbd7a2 9%,#f3bf4c 9% 85%,#bbb 85% 91%,#994a36 91%);transform:rotate(-23deg);box-shadow:0 2px 3px #44220055}
+.desk{position:absolute;inset:0;container-type:size;background:#996644 url("/assets/peek/oak.webp") center/cover no-repeat;isolation:isolate}
+.desk img{position:absolute;width:37%;width:min(37cqw,49cqh);height:auto;max-height:72%;left:25%;top:46%;transform:translate(-50%,-50%) rotate(-10deg);box-shadow:0 1px 2px #220f0588,.5cqw .65cqw 1cqw #28130166;filter:sepia(.06) brightness(.98)}
+.desk img:nth-child(2){left:75%;top:45%;transform:translate(-50%,-50%) rotate(9deg)}
+.desk img:nth-child(3){left:50%;top:55%;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 1px 2px #240e0299,.45cqw .75cqw 1.1cqw #28130170}
+.desk:after{content:"";position:absolute;inset:0;background:linear-gradient(52deg,#47230526,transparent 35%,#fff5ce18 48%,transparent 60%,#41250b1c);pointer-events:none}
+.desk i{display:none}
+@container (aspect-ratio < 1/1){.desk img{width:44cqw;top:41%}.desk img:nth-child(2){top:40%}.desk img:nth-child(3){top:61%}}
 .inside dialog{border:0;border-radius:20px;padding:14px;color:inherit;background:var(--panel);width:min(94vw,740px);max-width:96vw;max-height:96dvh}
 .inside dialog::backdrop{background:#21160cbb}
 .inside dialog .row{justify-content:space-between}
 .inside dialog button{padding:8px 14px}
 .zoom{height:min(68dvh,760px);margin:10px 0}
-.zoom:has(.desk){height:auto;aspect-ratio:4/3;max-height:62dvh}
+.zoom:has(.desk){height:auto;aspect-ratio:4/3;width:min(100%,82dvh);margin-inline:auto}
 body:has(dialog[open]){overflow:hidden}
 .read{max-width:none;margin-inline:0;text-align:left}
 .read .row{gap:12px;justify-content:flex-start}
