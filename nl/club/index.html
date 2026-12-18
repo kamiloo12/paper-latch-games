@@ -22,6 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/discover.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Gratis piratenescaperoom om te printen", "url": "https://playpaperlatch.com/nl/club/", "inLanguage": "nl", "description": "Meld je aan voor de Paper Latch Club en ontvang een gratis piratenspel voor 6–10 jaar. Vier sloten en 30 minuten speeltijd.", "image": "https://playpaperlatch.com/assets/art/pickles.jpg", "publisher": {"@type": "Organization", "name": "Paper Latch Games", "url": "https://playpaperlatch.com/"}}</script>
+<script defer src="/assets/stats.js?v=1"></script>
 </head>
 <body>
 <div class="shell">
@@ -87,6 +88,7 @@ const CLUB_ACTION = "https://assets.mailerlite.com/jsonp/2859307/forms/206410421
     try {
       const r = await fetch(CLUB_ACTION, { method: "POST", body });
       if (!r.ok) throw 0;
+      document.dispatchEvent(new Event("plg-club"));
       f.innerHTML = "<h2>Bijna klaar!</h2><p class=\"sub\">Kijk in je inbox en klik op de bevestigingslink om lid te worden (die ene mail is in het Engels: <b>Confirm subscription</b>). Op het spel hoef je niet te wachten – hier is het:</p><p class=\"row\"><a class=\"btn gold\" href=\"../../downloads/PapegaaiPickles-GRATIS-A4-NL.pdf\" download>Download het gratis spel (A4)</a> <a class=\"btn line\" href=\"../../downloads/PapegaaiPickles-GRATIS-Letter-NL.pdf\" download>US Letter</a></p><p><a class=\"btn line\" href=\"../papegaai/\">Open het gratis slot</a></p>";
     } catch (err) { msg.textContent = "Er ging iets mis. Probeer het over een minuut opnieuw."; msg.className = "msg bad"; }
   });

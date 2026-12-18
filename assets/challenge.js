@@ -65,7 +65,9 @@ function soundLabel(){$('#noise').textContent=L('Sound ','Geluid ')+(state.sound
 soundLabel();
 $('#noise').onclick=()=>{state.sound=!state.sound;soundLabel();if(!state.sound&&ac)ac.suspend().catch(()=>{});else SFX.click()};
 function stop(){clearInterval(timer);playing=false}
+function round(action){document.dispatchEvent(new CustomEvent('plg-round',{detail:{action,game:game[0]}}))}
 function finish(won){
+ round(won?'win':'timeout');
  stop();form.hidden=hint.hidden=tip.hidden=true;retry.hidden=won;shop.hidden=!won;next.hidden=false;
  d.classList.toggle('won',won);$('#miniTitle').textContent=won?L('Unlocked!','Slot open!'):L('Time’s up!','De tijd is om!');
  msg.textContent=won?L('Code ','Code ')+game[2]+'  ·  '+(60-last)+' s':L('Try the same lock again or pick another puzzle.','Probeer dit slot opnieuw of kies een andere puzzel.');
@@ -88,14 +90,14 @@ function start(){
  $('#miniTitle').textContent=title;$('#task').textContent=task;$('#clue').innerHTML=clue;tip.textContent=help;hint.textContent=L('Hint','Tip');
  field.value=msg.textContent='';form.hidden=hint.hidden=$('#clue').hidden=false;tip.hidden=next.hidden=retry.hidden=shop.hidden=true;
  if(!d.open)d.showModal();d.scrollTop=0;$('#noise').focus({preventScroll:true});
- playing=true;last=-1;end=Date.now()+60000;tick();timer=setInterval(tick,150);SFX.start()
+ playing=true;last=-1;end=Date.now()+60000;tick();timer=setInterval(tick,150);round('start');SFX.start()
 }
 field.oninput=()=>{field.value=field.value.replace(/[^0-9]/g,'');msg.textContent='';SFX.click()};
 form.onsubmit=e=>{e.preventDefault();tick();if(!playing)return;
  if(field.value===game[2])return finish(true);
  SFX.wrong();msg.textContent=field.value.length<3?L('Enter three digits.','Vul drie cijfers in.'):L('Still locked. Try again!','Nog op slot. Probeer opnieuw!');
  field.focus();field.select()};
-hint.onclick=()=>{if(!playing)return;tip.hidden=!tip.hidden;hint.textContent=tip.hidden?L('Hint','Tip'):L('Hide hint','Verberg tip');if(!tip.hidden)SFX.freeHint()};
+hint.onclick=()=>{if(!playing)return;tip.hidden=!tip.hidden;hint.textContent=tip.hidden?L('Hint','Tip'):L('Hide hint','Verberg tip');if(!tip.hidden){round('hint');SFX.freeHint()}};
 retry.onclick=start;next.onclick=draw;$('#leave').onclick=()=>d.close();
 d.onclose=()=>{stop();if(ac){ac.close().catch(()=>{});ac=null}};
 trigger.onclick=()=>{document.querySelector('.demo video')?.pause();draw()};trigger.hidden=false;
