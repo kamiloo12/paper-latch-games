@@ -72,7 +72,7 @@ function click(e){
  send('etsy_click',{game,placement:a.closest('dialog')?'puzzle':a.closest('footer')?'footer':a.closest('.card-cta')?'catalog':'product'});
  }else if(u.hostname===host){
  if(/\/club\/$/.test(u.pathname)||['#start-free','#gratis'].includes(u.hash))send('free_interest',{step:u.hash?'section':'club'});
- const locks={'/free-pirate/':'pickles','/nl/papegaai/':'pickles','/starter/':'snowman','/free/':'winter-puzzle'};
+ const locks={'/free-pirate/':'pickles','/nl/papegaai/':'pickles','/starter/':'snowman','/free/':'winter-puzzle','/nl/winterpuzzel/':'winter-puzzle'};
  const game=locks[u.pathname.replace(/index\.html$/,'')];
  if(game)send('free_lock_click',{game});
  const pdf=u.pathname.match(/^\/downloads\/(PicklesLostKey-FREE|PapegaaiPickles-GRATIS|SnowmansLostHat-FREE)-(A4|Letter)(?:-NL)?\.pdf$/);

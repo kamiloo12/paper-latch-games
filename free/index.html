@@ -23,6 +23,15 @@
 .label .slot svg { width:46px; height:46px; }
 .share { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
 .share input { flex: 1 1 200px; font-size: .95rem; letter-spacing: 0; text-transform: none; font-weight: 400; }
+@media(max-width:420px){
+  .eq,.label { gap:6px; padding:10px 6px; }
+  .eq { font-size:1.35rem; }
+  .eq svg,.label .slot svg { width:36px; height:36px; }
+  .label { flex-wrap:wrap; }
+  .label .slot { width:46px; height:46px; }
+  .label span { flex-basis:100%; text-align:center; }
+  .share input { min-width:0; }
+}
 </style>
 </head>
 <body>
@@ -36,7 +45,7 @@
 <div class="shell">
   <header class="top">
     <a class="wordmark" href="../"><span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>Paper Latch</a>
-    <nav aria-label="Main"><a href="#more">Full games</a></nav>
+    <nav aria-label="Main"><a href="#more">Full games</a><a href="/nl/winterpuzzel/" lang="nl">Nederlands</a></nav>
   </header>
 </div>
 <div class="shell narrow">
@@ -47,10 +56,10 @@
   </header>
 
   <section class="puzzle" aria-label="The puzzle">
-    <div class="eq"><svg><use href="#mitten"/></svg>+<svg><use href="#mitten"/></svg>=<span class="res">10</span></div>
-    <div class="eq"><svg><use href="#mug"/></svg>+<svg><use href="#mitten"/></svg>=<span class="res">8</span></div>
-    <div class="eq"><svg><use href="#flake"/></svg>−<svg><use href="#mug"/></svg>=<span class="res">6</span></div>
-    <div class="label"><span>Code label</span><div class="slot"><svg><use href="#flake"/></svg></div><div class="slot"><svg><use href="#mitten"/></svg></div><div class="slot"><svg><use href="#mug"/></svg></div></div>
+    <div class="eq" role="img" aria-label="Mitten plus mitten equals 10"><svg><use href="#mitten"/></svg>+<svg><use href="#mitten"/></svg>=<span class="res">10</span></div>
+    <div class="eq" role="img" aria-label="Mug plus mitten equals 8"><svg><use href="#mug"/></svg>+<svg><use href="#mitten"/></svg>=<span class="res">8</span></div>
+    <div class="eq" role="img" aria-label="Snowflake minus mug equals 6"><svg><use href="#flake"/></svg>−<svg><use href="#mug"/></svg>=<span class="res">6</span></div>
+    <div class="label" role="img" aria-label="Code order: snowflake, mitten, mug"><span>Code label</span><div class="slot"><svg><use href="#flake"/></svg></div><div class="slot"><svg><use href="#mitten"/></svg></div><div class="slot"><svg><use href="#mug"/></svg></div></div>
   </section>
 
   <div id="levels"></div>
