@@ -24,7 +24,7 @@ for (const nl of [false,true]) {
     const label = g.id === 'christmas-quiz' ? local('Open host screen','Open quizscherm') : local('Open phone lock','Open het slot');
     const lock = g.path ? '<a class="btn line" href="'+local('/','/nl/')+esc(g.path)+'">'+label+'</a>' : '';
     return [
-      '<article class="card" data-tags="'+esc(g.tags)+'" data-ages="'+esc(g.ageRange)+'" data-players="'+esc(g.partyRange)+'">',
+      '<article class="card" data-game="'+esc(g.id)+'" data-tags="'+esc(g.tags)+'" data-ages="'+esc(g.ageRange)+'" data-players="'+esc(g.partyRange)+'">',
       '<a class="card-art" href="'+esc(g.details)+'" aria-label="'+esc(g.title)+'"><img src="/assets/art/'+esc(art)+'.jpg" width="800" height="450" alt="'+esc(bundle ? '' : g.alt)+'" loading="lazy"></a>',
       '<div class="card-body"><span class="kicker">'+esc(g.season)+'</span><h3><a href="'+esc(g.details)+'">'+esc(g.title)+'</a></h3><p>'+esc(g.tagline)+'</p><ul class="facts">'+[g.ages,g.players,g.time].map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>',
       '<div class="card-cta"><a class="btn gold" href="'+esc(g.details)+'">'+local('Game details','Spel bekijken')+'</a><a class="btn gold" href="'+esc(g.buyUrl)+'">'+local('View on Etsy','Bekijk op Etsy')+'</a></div>',

@@ -36,11 +36,11 @@ const state={sound:true};
 
   
 const games=[
-['moonbase','maanbasis','643',L('The airlock','De luchtsluis'),L('Find the value of each symbol. Enter them in this order:','Wat is elk symbool waard? Gebruik deze volgorde:'),'<b>★ ● ▲</b><div>★ + ★ = 12<br>★ + ● = 10<br>● + ▲ = 7</div>',L('Two stars make 12. Start by halving 12.','Twee sterren zijn samen 12. Halveer eerst 12.'),'★ = 6 · ● = 10 − 6 = 4 · ▲ = 7 − 4 = 3'],
-['pirate-treasure','schat','592',L('The captain’s map','De kaart van de kapitein'),L('Start at the flag. Move one square per arrow. Write down each number you land on.','Begin bij de vlag. Ga per pijl één vakje verder. Noteer elk cijfer waarop je landt.'),'<div class="map">'+[7,2,8,4,9,5,6,3,'⚑'].map(x=>'<span>'+x+'</span>').join('')+'</div><b>↑ ← ↑</b>',L('The first move takes you straight up to 5.','De eerste stap is recht omhoog naar 5.'),'↑ 5 · ← 9 · ↑ 2'],
-['grand-hotel','grand-hotel','817',L('The hotel safe','De hotelkluis'),L('Three keys were returned. Read their numbers from the earliest return to the latest.','Drie sleutels zijn teruggebracht. Lees de nummers van de vroegste tot de laatste tijd.'),'<div class="tags"><span>7<small>21:05</small></span><span>8<small>19:50</small></span><span>1<small>20:15</small></span></div>',L('Start with the only key returned before 20:00.','Begin met de enige sleutel die vóór 20:00 terugkwam.'),'19:50 → 8 · 20:15 → 1 · 21:05 → 7'],
-['dino-rescue','dino-redding','354',L('The missing eggs','De verdwenen eieren'),L('Each nest started with 8 eggs. These are the eggs left. How many hatched in each nest, from left to right?','Elk nest had 8 eieren. Dit zijn de eieren die over zijn. Hoeveel eieren kwamen per nest uit? Lees van links naar rechts.'),'<div class="nests">'+[5,3,4].map(n=>'<span aria-label="'+n+'">'+'<i></i>'.repeat(n)+'</span>').join('')+'</div>',L('Subtract the eggs left in each nest from 8.','Trek per nest het aantal overgebleven eieren af van 8.'),'8 − 5 = 3 · 8 − 3 = 5 · 8 − 4 = 4'],
-['birthday-vault','kluis','468',L('The magic ribbon','Het toverlint'),L('The magician adds 2 each time. Enter the three missing digits from left to right.','De goochelaar telt er telkens 2 bij op. Vul de drie ontbrekende cijfers van links naar rechts in.'),'<b>2 · ? · ? · ? · 10</b>',L('The first missing digit is 2 + 2.','Het eerste ontbrekende cijfer is 2 + 2.'),'2 → 4 → 6 → 8 → 10']
+['moonbase','643',L('The airlock','De luchtsluis'),L('Find the value of each symbol. Enter them in this order:','Wat is elk symbool waard? Gebruik deze volgorde:'),'<b>★ ● ▲</b><div>★ + ★ = 12<br>★ + ● = 10<br>● + ▲ = 7</div>',L('Two stars make 12. Start by halving 12.','Twee sterren zijn samen 12. Halveer eerst 12.'),'★ = 6 · ● = 10 − 6 = 4 · ▲ = 7 − 4 = 3'],
+['pirate-treasure','592',L('The captain’s map','De kaart van de kapitein'),L('Start at the flag. Move one square per arrow. Write down each number you land on.','Begin bij de vlag. Ga per pijl één vakje verder. Noteer elk cijfer waarop je landt.'),'<div class="map">'+[7,2,8,4,9,5,6,3,'⚑'].map(x=>'<span>'+x+'</span>').join('')+'</div><b>↑ ← ↑</b>',L('The first move takes you straight up to 5.','De eerste stap is recht omhoog naar 5.'),'↑ 5 · ← 9 · ↑ 2'],
+['grand-hotel','817',L('The hotel safe','De hotelkluis'),L('Three keys were returned. Read their numbers from the earliest return to the latest.','Drie sleutels zijn teruggebracht. Lees de nummers van de vroegste tot de laatste tijd.'),'<div class="tags"><span>7<small>21:05</small></span><span>8<small>19:50</small></span><span>1<small>20:15</small></span></div>',L('Start with the only key returned before 20:00.','Begin met de enige sleutel die vóór 20:00 terugkwam.'),'19:50 → 8 · 20:15 → 1 · 21:05 → 7'],
+['dino-rescue','354',L('The missing eggs','De verdwenen eieren'),L('Each nest started with 8 eggs. These are the eggs left. How many hatched in each nest, from left to right?','Elk nest had 8 eieren. Dit zijn de eieren die over zijn. Hoeveel eieren kwamen per nest uit? Lees van links naar rechts.'),'<div class="nests">'+[5,3,4].map(n=>'<span aria-label="'+n+'">'+'<i></i>'.repeat(n)+'</span>').join('')+'</div>',L('Subtract the eggs left in each nest from 8.','Trek per nest het aantal overgebleven eieren af van 8.'),'8 − 5 = 3 · 8 − 3 = 5 · 8 − 4 = 4'],
+['birthday-vault','468',L('The magic ribbon','Het toverlint'),L('The magician adds 2 each time. Enter the three missing digits from left to right.','De goochelaar telt er telkens 2 bij op. Vul de drie ontbrekende cijfers van links naar rechts in.'),'<b>2 · ? · ? · ? · 10</b>',L('The first missing digit is 2 + 2.','Het eerste ontbrekende cijfer is 2 + 2.'),'2 → 4 → 6 → 8 → 10']
 ];
 const trigger=document.querySelector('#try60'),d=document.createElement('dialog');
 d.id='mini60';d.setAttribute('aria-labelledby','miniTitle');
@@ -58,7 +58,8 @@ const $=q=>d.querySelector(q),field=$('input'),msg=$('#message'),hint=$('#hint')
 let bag=[],game,end,timer,last,playing=false;
 function draw(){
  if(!bag.length){bag=games.slice();for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
- if(bag[4]===game)[bag[0],bag[4]]=[bag[4],bag[0]]}
+ const lastIndex=bag.length-1;
+  if(bag[lastIndex]===game)[bag[0],bag[lastIndex]]=[bag[lastIndex],bag[0]]}
  game=bag.pop();start()
 }
 function soundLabel(){$('#noise').textContent=L('Sound ','Geluid ')+(state.sound?L('on','aan'):L('off','uit'));$('#noise').setAttribute('aria-pressed',String(state.sound))}
@@ -68,10 +69,10 @@ function stop(){clearInterval(timer);playing=false}
 function round(action){document.dispatchEvent(new CustomEvent('plg-round',{detail:{action,game:game[0]}}))}
 function finish(won){
  round(won?'win':'timeout');
- stop();form.hidden=hint.hidden=tip.hidden=true;retry.hidden=won;shop.hidden=!won;next.hidden=false;
+ stop();form.hidden=hint.hidden=tip.hidden=true;retry.hidden=won;shop.hidden=!won||!shop.hasAttribute('href');next.hidden=false;
  d.classList.toggle('won',won);$('#miniTitle').textContent=won?L('Unlocked!','Slot open!'):L('Time’s up!','De tijd is om!');
- msg.textContent=won?L('Code ','Code ')+game[2]+'  ·  '+(60-last)+' s':L('Try the same lock again or pick another puzzle.','Probeer dit slot opnieuw of kies een andere puzzel.');
- if(won){$('#task').textContent=game[7];$('#clue').hidden=true;SFX.finale()}else SFX.timeUp();
+ msg.textContent=won?L('Code ','Code ')+game[1]+'  ·  '+(60-last)+' s':L('Try the same lock again or pick another puzzle.','Probeer dit slot opnieuw of kies een andere puzzel.');
+ if(won){$('#task').textContent=game[6];$('#clue').hidden=true;SFX.finale()}else SFX.timeUp();
  next.focus({preventScroll:true})
 }
 function tick(){
@@ -83,10 +84,12 @@ function tick(){
  if(!left)finish(false);else if(left<=10)SFX.tick(left<=3)
 }
 function start(){
- stop();d.classList.remove('won');const [id,nid,,title,task,clue,help]=game;
+ stop();d.classList.remove('won');const [id,,title,task,clue,help]=game;
  $('.scene img').src='/assets/art/'+id+'.jpg';
- const link=document.querySelector('.card-cta a[href="'+L('/games/'+id+'/', '/nl/spellen/'+nid+'/')+'"]');
- shop.href=link.nextElementSibling.href;
+ // Resolve the localized store link independently of button order.
+ const link=document.querySelector('#catalogue [data-game="'+id+'"] a[href^="https://paperlatchgames.etsy.com/listing/"]');
+ if(link)shop.href=link.href;
+ else shop.removeAttribute('href');
  $('#miniTitle').textContent=title;$('#task').textContent=task;$('#clue').innerHTML=clue;tip.textContent=help;hint.textContent=L('Hint','Tip');
  field.value=msg.textContent='';form.hidden=hint.hidden=$('#clue').hidden=false;tip.hidden=next.hidden=retry.hidden=shop.hidden=true;
  if(!d.open)d.showModal();d.scrollTop=0;$('#noise').focus({preventScroll:true});
@@ -94,7 +97,7 @@ function start(){
 }
 field.oninput=()=>{field.value=field.value.replace(/[^0-9]/g,'');msg.textContent='';SFX.click()};
 form.onsubmit=e=>{e.preventDefault();tick();if(!playing)return;
- if(field.value===game[2])return finish(true);
+ if(field.value===game[1])return finish(true);
  SFX.wrong();msg.textContent=field.value.length<3?L('Enter three digits.','Vul drie cijfers in.'):L('Still locked. Try again!','Nog op slot. Probeer opnieuw!');
  field.focus();field.select()};
 hint.onclick=()=>{if(!playing)return;tip.hidden=!tip.hidden;hint.textContent=tip.hidden?L('Hint','Tip'):L('Hide hint','Verberg tip');if(!tip.hidden){round('hint');SFX.freeHint()}};
