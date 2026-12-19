@@ -2,9 +2,11 @@
 'use strict';
 const host='playpaperlatch.com', key='plg-analytics-v1', lang=document.documentElement.lang.startsWith('nl')?'nl':'en', L=(en,nl)=>lang==='nl'?nl:en;
 if(location.hostname!==host)return;
-const paths=["/games/north-pole/","/games/christmas-quiz/","/games/new-year/","/games/holiday-bundle/","/games/birthday-vault/","/games/pirate-treasure/","/games/grand-hotel/","/games/dino-rescue/","/games/moonbase/","/tips/birthday-escape-room/","/tips/family-game-night/","/","/club/","/nl/spellen/noordpool/","/nl/spellen/quiz/","/nl/spellen/oud-en-nieuw/","/nl/spellen/kerstpakket/","/nl/spellen/kluis/","/nl/spellen/schat/","/nl/spellen/grand-hotel/","/nl/spellen/dino-redding/","/nl/spellen/maanbasis/","/nl/tips/escaperoom-kinderfeestje/","/nl/tips/spelletjesavond/","/nl/","/nl/club/","/privacy/","/nl/privacy/"];
 const path=location.pathname.replace(/index\.html$/,'');
-if(!paths.includes(path))return;
+// Public storefront routes only. Newly published guides use the same template.
+const storefront=/^\/(?:nl\/)?(?:(?:club|privacy)\/|tips\/[a-z0-9-]+\/)?$|^\/(?:games|nl\/spellen)\/[a-z0-9-]+\/$/;
+if(!storefront.test(path)||!document.querySelector('footer'))return;
+if(path.includes('/tips/') && document.querySelector('link[rel="canonical"]')?.href!=='https://'+host+path)return;
 const games={"4632503320":"north-pole","4634378221":"christmas-quiz","4632872135":"new-year","4632903728":"holiday-bundle","4632875875":"birthday-vault","4635966789":"pirate-treasure","4640242739":"grand-hotel","4640239401":"dino-rescue","4640228666":"moonbase","4636087125":"north-pole","4636112932":"christmas-quiz","4636090279":"new-year","4636103726":"holiday-bundle","4636091498":"birthday-vault","4636092357":"pirate-treasure","4640236636":"grand-hotel","4640240951":"dino-rescue","4640237889":"moonbase"};
 const blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
 let enabled=false,ready=false,loading=false,pending=[];
@@ -13,7 +15,7 @@ const settings=document.createElement('button');
 settings.className='btn line';settings.type='button';
 const panel=document.createElement('aside');
 panel.id='plg-choice';panel.setAttribute('aria-label',L('Optional statistics','Optionele statistieken'));
-panel.innerHTML='<span>'+L('May we use Umami to count visits and game activity? No analytics cookies. Your codes stay private.','Mogen we met Umami bezoeken en spelactiviteit tellen? Geen analytische cookies. Je codes blijven privé.')+' <a href="'+L('/privacy/','/nl/privacy/')+'">Privacy</a></span><div><button class="btn line" type="button">'+L('No thanks','Nee, bedankt')+'</button><button class="btn line" type="button">'+L('Allow','Toestaan')+'</button></div>';
+panel.innerHTML='<span>'+L('May we use Umami to count visits, clicks, club form responses and mini puzzle activity? No analytics cookies. Your codes stay private.','Mogen we met Umami bezoeken, klikken, reacties op het clubformulier en minipuzzelactiviteit tellen? Geen analytische cookies. Je codes blijven privé.')+' <a href="'+L('/privacy/','/nl/privacy/')+'">Privacy</a></span><div><button class="btn line" type="button">'+L('No thanks','Nee, bedankt')+'</button><button class="btn line" type="button">'+L('Allow','Toestaan')+'</button></div>';
 const style=document.createElement('style');
 style.textContent='#plg-choice:not([hidden]){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(760px,94vw);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px 18px;font:15px/1.35 var(--body);color:var(--snow);background:var(--panel);box-shadow:0 4px 26px #36240830;border-radius:18px;border:1px solid var(--line);max-height:42dvh;overflow:auto}#plg-choice span{flex:1 1 300px}#plg-choice div{display:flex;gap:8px}#plg-choice button{padding:9px 13px;font-size:15px;min-height:44px}body:has(#plg-choice:not([hidden])){padding-bottom:185px}';
 document.head.append(style);document.body.append(panel);document.querySelector('footer').append(settings);
@@ -25,7 +27,7 @@ try{
 }catch{}
 const source=new URLSearchParams(location.search).get('utm_source')?.toLowerCase();
 if(['google','pinterest','instagram','facebook','youtube','etsy','tiktok'].includes(source))ref='https://'+source+'.com/';
-const events=['puzzle_start','puzzle_hint','puzzle_win','puzzle_timeout','etsy_click','free_interest','free_download','video_start','video_half','video_finish','club_success'];
+const events=['puzzle_start','puzzle_hint','puzzle_win','puzzle_timeout','etsy_click','free_interest','free_lock_click','free_download','video_start','video_half','video_finish','club_success'];
 window.plgFilter=(type,p)=>{
  if(!enabled||type!=='event'||(p.name&&!events.includes(p.name)))return false;
  const clean={website:p.website,hostname:host,url:path,referrer:ref,language:lang};
@@ -61,7 +63,7 @@ document.addEventListener('plg-round',e=>{
  const {action,game}=e.detail||{};
  if(['start','win','timeout','hint'].includes(action)&&Object.values(games).includes(game))send('puzzle_'+action,{game});
 });
-document.addEventListener('plg-club',()=>send('club_success'));
+document.addEventListener('plg-club',()=>send('club_success',{step:'form_response'}));
 function click(e){
  const a=e.target.closest('a[href]');if(!a||!enabled)return;
  const u=new URL(a.href);
@@ -70,7 +72,11 @@ function click(e){
  send('etsy_click',{game,placement:a.closest('dialog')?'puzzle':a.closest('footer')?'footer':a.closest('.card-cta')?'catalog':'product'});
  }else if(u.hostname===host){
  if(/\/club\/$/.test(u.pathname)||['#start-free','#gratis'].includes(u.hash))send('free_interest',{step:u.hash?'section':'club'});
- if(u.pathname.startsWith('/downloads/')&&/\.pdf$/i.test(u.pathname))send('free_download',{format:u.pathname.includes('A4')?'A4':'Letter'});
+ const locks={'/free-pirate/':'pickles','/nl/papegaai/':'pickles','/starter/':'snowman','/free/':'winter-puzzle'};
+ const game=locks[u.pathname.replace(/index\.html$/,'')];
+ if(game)send('free_lock_click',{game});
+ const pdf=u.pathname.match(/^\/downloads\/(PicklesLostKey-FREE|PapegaaiPickles-GRATIS|SnowmansLostHat-FREE)-(A4|Letter)(?:-NL)?\.pdf$/);
+ if(pdf)send('free_download',{game:pdf[1].startsWith('Snowmans')?'snowman':'pickles',format:pdf[2],step:'click'});
  }
 }
 document.addEventListener('click',click,true);document.addEventListener('auxclick',e=>{if(e.button===1)click(e)},true);
