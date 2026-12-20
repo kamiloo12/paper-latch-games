@@ -10,15 +10,57 @@ if(path.includes('/tips/') && document.querySelector('link[rel="canonical"]')?.h
 const games={"4632503320":"north-pole","4634378221":"christmas-quiz","4632872135":"new-year","4632903728":"holiday-bundle","4632875875":"birthday-vault","4635966789":"pirate-treasure","4640242739":"grand-hotel","4640239401":"dino-rescue","4640228666":"moonbase","4636087125":"north-pole","4636112932":"christmas-quiz","4636090279":"new-year","4636103726":"holiday-bundle","4636091498":"birthday-vault","4636092357":"pirate-treasure","4640236636":"grand-hotel","4640240951":"dino-rescue","4640237889":"moonbase"};
 const blocked=navigator.globalPrivacyControl===true||navigator.doNotTrack==='1';
 let enabled=false,ready=false,loading=false,pending=[];
-function read(){try{const p=JSON.parse(localStorage.getItem(key));if(p&&p.until>Date.now())return p.choice}catch{}}
+function read(){
+ try{
+  const p=JSON.parse(localStorage.getItem(key));
+  if(p && Number.isFinite(p.until) && p.until>Date.now() && ['yes','no'].includes(p.choice))return p.choice;
+ }catch{}
+}
 const settings=document.createElement('button');
-settings.className='btn line';settings.type='button';
-const panel=document.createElement('aside');
-panel.id='plg-choice';panel.setAttribute('aria-label',L('Optional statistics','Optionele statistieken'));
-panel.innerHTML='<span>'+L('May we use Umami to count visits, clicks, club form responses and mini puzzle activity? No analytics cookies. Your codes stay private.','Mogen we met Umami bezoeken, klikken, reacties op het clubformulier en minipuzzelactiviteit tellen? Geen analytische cookies. Je codes blijven privé.')+' <a href="'+L('/privacy/','/nl/privacy/')+'">Privacy</a></span><div><button class="btn line" type="button">'+L('No thanks','Nee, bedankt')+'</button><button class="btn line" type="button">'+L('Allow','Toestaan')+'</button></div>';
+settings.id='plg-settings';
+settings.type='button';
+settings.setAttribute('aria-haspopup','dialog');
+settings.textContent=L('Cookie & privacy settings','Cookie- en privacyinstellingen');
+const panel=document.createElement('dialog');
+panel.id='plg-choice';
+panel.setAttribute('aria-labelledby','plg-title');
+panel.setAttribute('aria-describedby','plg-info plg-storage');
+panel.innerHTML=`
+ <h2 id="plg-title">${L('Allow optional statistics?','Sta je statistieken toe?')}</h2>
+ <p id="plg-info">${L('May we use Umami to count visits, clicks, club form submissions and mini puzzle activity? Your codes and email address stay out of these statistics.','Mogen we met Umami bezoeken, klikken, verstuurde clubformulieren en het gebruik van minipuzzels tellen? Je codes en e-mailadres komen niet in de statistieken.')}</p>
+ <p id="plg-storage">${L('No analytics cookies. This browser remembers your choice for up to 180 days. You can play either way.','Geen analytische cookies. Deze browser onthoudt je keuze maximaal 180 dagen. Je kunt altijd spelen.')}
+ <a href="${L('/privacy/','/nl/privacy/')}">${L('Privacy notice','Privacyverklaring')}</a></p>
+ <p id="plg-status" hidden></p>
+ <div><button type="button">${L('Decline','Weigeren')}</button><button type="button">${L('Allow','Toestaan')}</button></div>`;
+const status=panel.querySelector('#plg-status');
 const style=document.createElement('style');
-style.textContent='#plg-choice:not([hidden]){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:20;width:min(760px,94vw);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;padding:14px 18px;font:15px/1.35 var(--body);color:var(--snow);background:var(--panel);box-shadow:0 4px 26px #36240830;border-radius:18px;border:1px solid var(--line);max-height:42dvh;overflow:auto}#plg-choice span{flex:1 1 300px}#plg-choice div{display:flex;gap:8px}#plg-choice button{padding:9px 13px;font-size:15px;min-height:44px}body:has(#plg-choice:not([hidden])){padding-bottom:185px}';
-document.head.append(style);document.body.append(panel);document.querySelector('footer').append(settings);
+style.textContent=`
+#plg-settings{justify-self:center;width:auto;background:none;border:0;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font:inherit;padding:10px 6px}
+#plg-choice{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(460px,92vw);max-height:88vh;max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:clamp(18px,5vw,30px);border:1px solid #d5c7b5;border-radius:20px;box-shadow:0 12px 50px #39231638;color:#392718;background:#fffaf1;text-align:left}
+#plg-choice:not([open]){display:none}
+#plg-choice::backdrop{background:rgba(38,25,15,.48)}
+#plg-choice h2{margin:0;font:800 clamp(22px,5vw,28px)/1.15 var(--display);color:inherit;letter-spacing:-.02em}
+#plg-choice p{margin:14px 0 0;font:16px/1.45 var(--body);color:inherit}
+#plg-choice #plg-storage,#plg-choice #plg-status{font-size:14px;color:#614b38}
+#plg-choice a{color:#24533b;text-decoration:underline}
+#plg-choice div{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#plg-choice button{border:0;border-radius:24px;padding:12px 4px;min-height:46px;color:white;background:#345d46;font:700 16px/1.2 var(--body);cursor:pointer}
+#plg-choice button:hover{background:#244631}
+#plg-choice :focus-visible,#plg-settings:focus-visible{outline:3px solid #a34a15;outline-offset:3px}
+@media(max-width:310px){#plg-choice div{grid-template-columns:1fr}}`;
+document.head.append(style);
+document.body.append(panel);
+document.querySelector('footer').append(settings);
+function openSettings(){
+ if(blocked || panel.open)return;
+ if(typeof panel.showModal==='function')panel.showModal();
+ else panel.setAttribute('open','');
+}
+function dismiss(){
+ if(!panel.open)return;
+ if(typeof panel.close==='function')panel.close();
+ else panel.removeAttribute('open');
+}
 let ref='';
 try{
  const domain=new URL(document.referrer).hostname;
@@ -41,19 +83,32 @@ function send(name,data={}){
 }
 function apply(choice){
  enabled=!blocked&&choice==='yes';
- panel.hidden=blocked||!!choice;
- settings.textContent=L('Statistics: ','Statistieken: ')+(enabled?L('on','aan'):L('off','uit'));
- if(blocked){settings.textContent=L('Statistics off (browser preference)','Statistieken uit (browserinstelling)');settings.disabled=true}
+ status.hidden=!choice;
+ status.textContent=enabled?L('Your current choice is to allow statistics.','Je staat statistieken nu toe.'):L('You currently decline statistics.','Je weigert statistieken op dit moment.');
+ if(blocked){
+  settings.textContent=L('Statistics off (browser preference)','Statistieken uit (browserinstelling)');
+  settings.disabled=true;
+ }
+ if(!choice&&!blocked&&!path.endsWith('/privacy/'))openSettings();
+ else dismiss();
  if(!enabled){pending=[];return}
  if(loading)return;
  loading=true;
  const s=document.createElement('script');
  s.src='https://cloud.umami.is/script.js';s.referrerPolicy='no-referrer';
- Object.assign(s.dataset,{websiteId:'2fceda97-a602-4b7b-bbbc-a67283c586ab',autoTrack:'false',performance:'false',errors:'false',excludeSearch:'true',excludeHash:'true',beforeSend:'plgFilter'});
- s.onload=()=>{if(!window.umami)return;ready=true;if(enabled){try{window.umami.track()?.catch?.(()=>{})}catch{}pending.splice(0).forEach(args=>send(...args))}};
+ Object.assign(s.dataset,{websiteId:'2fceda97-a602-4b7b-bbbc-a67283c586ab',autoPageview:'false',performance:'false',errors:'false',excludeSearch:'true',excludeHash:'true',beforeSend:'plgFilter'});
+ s.onerror=()=>{loading=false;pending=[];s.remove()};
+ s.onload=()=>{
+  if(!window.umami){s.onerror();return}
+  ready=true;
+  if(enabled){
+   try{window.umami.track()?.catch?.(()=>{})}catch{}
+   pending.splice(0).forEach(args=>send(...args));
+  }
+ };
  document.head.append(s);
 }
-settings.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
+settings.onclick=openSettings;
 panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
  const choice=i?'yes':'no';try{localStorage.setItem(key,JSON.stringify({choice,until:Date.now()+180*864e5}))}catch{}
  apply(choice);

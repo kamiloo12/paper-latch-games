@@ -9,12 +9,16 @@ const challenge = new vm.Script(fs.readFileSync('assets/challenge.js','utf8'));
 function run(path, navigator = {}, choice) {
   const log = [], scripts = [], buttons = [{},{}], events = {};
   const location = new URL('https://playpaperlatch.com'+path+'?private=secret#secret');
+  let panel, settings;
   const document = {
     documentElement: {lang:path.startsWith('/nl/')?'nl':'en'},
-    createElement:()=>({dataset:{},setAttribute(){},querySelectorAll:()=>buttons}),
+    createElement:()=>({
+      dataset:{}, setAttribute(){}, querySelector:()=>({}), querySelectorAll:()=>buttons,
+      open:false, showModal(){this.open=true}, close(){this.open=false}
+    }),
     head:{append(s){if(s.src) scripts.push(s)}},
-    body:{append(){}},
-    querySelector:q=>q==='footer'?{append(){}}:q.startsWith('link')?{href:location.origin+path}:null,
+    body:{append(el){panel=el}},
+    querySelector:q=>q==='footer'?{append(el){settings=el}}:q.startsWith('link')?{href:location.origin+path}:null,
     addEventListener:(name,fn)=>events[name]=fn
   };
   const window = {addEventListener(){},umami:{track(name,data){
@@ -26,9 +30,13 @@ function run(path, navigator = {}, choice) {
   function click(href) {
     events.click({target:{closest:()=>({href:new URL(href,location).href,closest:()=>null})}});
   }
-  return {log,scripts,buttons,events,click};
+  return {log,scripts,buttons,events,click,panel,settings};
 }
 const consent = {choice:'yes',until:Date.now()+60000};
+assert(!run('/',{},consent).panel.open);
+assert(!run('/nl/',{},{...consent,choice:'no'}).panel.open);
+assert(run('/',{},{...consent,choice:'invalid'}).panel.open);
+assert(run('/',{},{...consent,until:1}).panel.open);
 for (const path of [...locks,'/starter/']) {
   assert.equal(run(path,{},consent).scripts.length,0,path);
 }
@@ -40,10 +48,18 @@ for (const path of [...marketing,'/tips/new-guide/','/nl/tips/nieuw-artikel/']) 
   const r = run(path);
   assert.equal(r.scripts.length,0,path);
   assert.equal(typeof r.buttons[0].onclick,'function',path);
+  assert.equal(r.panel.open,!path.endsWith('/privacy/'),path);
+  r.settings.onclick();
+  assert(r.panel.open);
   r.buttons[0].onclick();
+  assert(!r.panel.open);
   assert.equal(r.scripts.length,0,path);
+  r.settings.onclick();
+  assert(r.panel.open);
   r.buttons[1].onclick();
   assert.equal(r.scripts.length,1,path);
+  assert(!r.panel.open);
+  assert.equal(r.scripts[0].dataset.autoPageview,'false');
   assert.equal(r.scripts[0].dataset.beforeSend,'plgFilter');
   r.scripts[0].onload();
   assert.equal(r.log[0].url,path);
