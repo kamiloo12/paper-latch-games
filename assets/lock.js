@@ -12,7 +12,7 @@
   };
   const LEVELS = G.levels || [{ id: "classic", name: "Classic", minutes: G.minutes || 60, hintPenalty: 0 }];
   const DEFAULT_LEVEL = (LEVELS.find(l => l.default) || LEVELS[0]).id;
-  const fresh = (s, v) => ({ open: [], startedAt: null, finishedAt: null, hints: [], penalty: 0, level: DEFAULT_LEVEL, sound: s === undefined ? true : s, voice: v === undefined ? true : v });
+  const fresh = (s, v) => ({ attempts: {}, open: [], startedAt: null, finishedAt: null, hints: [], penalty: 0, level: DEFAULT_LEVEL, sound: s === undefined ? true : s, voice: v === undefined ? true : v });
   let state = Object.assign(fresh(), store.get() || {});
   if (state.voice === undefined) state.voice = true;
   const level = () => LEVELS.find(l => l.id === state.level) || LEVELS[0];
@@ -182,6 +182,35 @@
   const ICON_LOCKED = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   const ICON_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>';
 
+  // Expert guests must match the suspect to the room in the printed alibi grid.
+  const alibi = i => i === 2 && /^grand-hotel(-nl)?$/.test(G.id) && level().id === "expert";
+  const alibiHash = "8712736fe6f822906ca02a7ae88598ac8bfc96a7253a5fd7191c67d0910053d3";
+  const roomLabel = LANG === "nl" ? "Ook nodig: het kamernummer van de dief (3 cijfers)." : "Also enter the thief’s room number (3 digits).";
+  const remaining = i => Math.max(0, Math.ceil(((state.attempts[i]?.until || 0) - Date.now()) / 1000));
+  function syncWait() {
+    const f = document.querySelector("#locks form[data-i]");
+    if (!f) return;
+    const i = +f.dataset.i, seconds = remaining(i);
+    const button = f.querySelector("button");
+    const msg = $("msg-" + i);
+    if (seconds) {
+      button.disabled = true;
+      const label = (LANG === "nl" ? "Wacht " : "Wait ") + seconds + " s";
+      if (button.textContent !== label) button.textContent = label;
+      const suggest = state.attempts[i].count >= 5 && !state.hints.includes(i);
+      const note = LANG === "nl"
+        ? "Nog niet goed. Bekijk de aanwijzingen opnieuw." + (suggest ? " Wil je een hint? Gebruik de knop hieronder." : "")
+        : "Not quite. Check the clues again. " + (suggest ? "Need a hint? Use the button below." : "");
+      if (msg.textContent !== note) msg.textContent = note;
+      msg.className = "msg bad";
+    } else if (button.disabled) {
+      button.disabled = false;
+      button.textContent = T.tryIt;
+      msg.textContent = LANG === "nl" ? "Probeer het opnieuw." : "Try again.";
+      msg.className = "msg";
+    }
+  }
+
   function render() {
     const root = $("locks"); root.innerHTML = "";
     G.locks.forEach((L, i) => {
@@ -196,6 +225,7 @@
         ${isOpen ? `<div class="reveal"><p>${esc(L.reveal)}</p></div>` : available ? `
           <form data-i="${i}" autocomplete="off">
             <input id="code-${i}" name="code" inputmode="${L.numeric ? "numeric" : "text"}" placeholder="${esc(L.ph)}" aria-label="${esc(T.codeFor(L.title))}" autocapitalize="characters" spellcheck="false">
+            ${alibi(i) ? `<label for="room-${i}" style="flex-basis:100%">${roomLabel}</label><input id="room-${i}" name="room" inputmode="numeric" placeholder="000" autocomplete="off">` : ""}
             <button class="primary" type="submit">${T.tryIt}</button>
           </form>
           <p class="msg" id="msg-${i}" aria-live="polite"></p>
@@ -212,6 +242,7 @@
     }
     $("startBtn").hidden = !!state.startedAt;
     renderLevels();
+    syncWait();
   }
 
   function startClock(announce) {
@@ -227,10 +258,21 @@
     const f = e.target.closest("form[data-i]"); if (!f) return;
     e.preventDefault();
     const i = +f.dataset.i, input = f.querySelector("input"), msg = $("msg-" + i);
+    if (!f.isConnected || f.dataset.busy || remaining(i) || state.open.includes(i)) return;
     const guess = norm(input.value);
     if (!guess) { msg.textContent = T.typeFirst; msg.className = "msg bad"; return; }
+    const room = alibi(i) ? f.elements.room.value.trim() : "";
+    if (alibi(i) && !/^\d{3}$/.test(room)) {
+      msg.textContent = roomLabel; msg.className = "msg bad"; return;
+    }
     if (!state.startedAt) startClock(false);
-    if (await sha(G.salt + guess) === G.locks[i].hash) {
+    f.dataset.busy = "1";
+    let digest;
+    try { digest = await sha(G.salt + guess + room); }
+    finally { delete f.dataset.busy; }
+    if (!f.isConnected) return;
+    if (digest === (alibi(i) ? alibiHash : G.locks[i].hash)) {
+      delete state.attempts[i];
       if (!state.open.includes(i)) state.open.push(i);
       const left = G.locks.length - state.open.length;
       hush();
@@ -248,7 +290,10 @@
     } else {
       msg.textContent = T.notQuite; msg.className = "msg bad";
       f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
-      SFX.wrong(); store.set(state);
+      const count = (state.attempts[i]?.count || 0) + 1;
+      const delay = count >= 5 ? 60000 : count === 3 ? 30000 : 0;
+      state.attempts[i] = { count, until: Date.now() + delay };
+      SFX.wrong(); store.set(state); syncWait();
     }
   });
   document.addEventListener("click", e => {
@@ -321,6 +366,7 @@
     }
   }
   function tick() {
+    syncWait();
     const clock = $("clock"), LIMIT = level().minutes * 60000;
     if (!state.startedAt) { clock.textContent = String(level().minutes).padStart(2, "0") + ":00"; clock.classList.remove("low"); return; }
     const left = Math.max(0, LIMIT - ((state.finishedAt || Date.now()) - state.startedAt) - (state.penalty || 0));
